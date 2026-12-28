@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>超级薅羊毛 · 川的个人网站</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eef4ff;background:radial-gradient(900px 500px at 15% -10%,#2b5cff66,transparent),radial-gradient(800px 500px at 90% 0,#00d4a055,transparent),#070b1d;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 50px}h1{font-size:30px;margin:8px 0}.sub{color:#b9c7e8;line-height:1.6}.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);border-radius:20px;box-shadow:0 12px 40px #0006}
+.bar{padding:14px;margin:16px 0}.bar input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:16px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid #ffffff33;background:#ffffff12;color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer}.chip.on{background:linear-gradient(90deg,#2b8cff,#00c896);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.card{padding:16px}.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:#ffb02033;color:#ffd27a}.card h3{margin:10px 0 6px;font-size:17px;line-height:1.4}.card p{color:#c4d2f2;font-size:14px;line-height:1.6;margin:5px 0}.code{display:flex;gap:8px;margin-top:10px}.code b{flex:1;background:#0007;border:1px dashed #ffffff44;border-radius:10px;padding:9px;text-align:center;letter-spacing:1px}.code button,.src{border:0;border-radius:10px;padding:9px 13px;background:linear-gradient(90deg,#2b8cff,#00c896);color:#fff;cursor:pointer;text-decoration:none;font-size:14px}.src{display:inline-block;margin-top:10px;background:#ffffff18}.foot{color:#93a7d4;font-size:13px;line-height:1.7;margin-top:22px}a{color:#7cc4ff}
+</style></head><body><div class="wrap">
+<a href="../">← 回川的个人网站</a><h1>🧧 超级薅羊毛空间 · 公开版</h1>
+<p class="sub">全网红包、外卖券、免费活动清单快照：<b>2026-12-28</b>（空间当日 09:21 搜集）。每日更新在 Muse「超级薅羊毛空间」，公开版为快照。金额、口令均<b>待核实</b>，以各 App 卡包和活动页为准，领不到别硬凑。</p>
+<div class="glass bar"><input id="q" placeholder="搜索：美团 / 红包 / 免费…"><div class="chips" id="chips"></div></div>
+<div class="grid" id="grid"></div><p class="foot" id="count"></p>
+<p class="foot">口令类：打开对应 App，在顶部搜索框输入口令领券，是否到账看卡包。地域/银行类活动有定位或卡种限制，点来源看规则。</p></div>
+<script>
+const D=[
+["waimai","美团外卖","美团外卖通用大额优惠券","996996","搜口令领券，金额以卡包为准","有效期到 2027年12月（来源标注，待核实）","https://finance.sina.com.cn/roll/2026-12-12/doc-inkcvyhi2944372.shtml"],
+["waimai","美团","美团天天神券","999234","搜口令领券，金额以卡包为准","有效期到 2027年12月（来源标注，待核实）","https://finance.sina.com.cn/roll/2026-12-12/doc-inkcvyhi2944372.shtml"],
+["waimai","美团","新人首单大额优惠券","999321","搜口令领券，金额以卡包为准","有效期到 2027年12月（来源标注，待核实）","https://finance.sina.com.cn/roll/2026-12-12/doc-inkcvyhi2944372.shtml"],
+["waimai","美团外卖","美团外卖老用户大额优惠券","999345","搜口令领券，金额以卡包为准","有效期到 2027年12月（来源标注，待核实）","https://finance.sina.com.cn/roll/2026-12-12/doc-inkcvyhi2944372.shtml"],
+["waimai","淘宝闪购","淘宝闪购外卖券","993232","搜口令领券，金额以卡包为准","有效期到 2027年12月（来源标注，待核实）","https://finance.sina.com.cn/roll/2026-12-12/doc-inkcvyhi2944372.shtml"],
+["waimai","淘宝闪购","淘宝闪购叠加外卖券","958895","搜口令领券，金额以卡包为准","有效期到 2027年12月（来源标注，待核实）","https://finance.sina.cn/2026-12-01/detail-inkaqvsk7581750.d.html"],
+["waimai","京东","京东外卖优惠券","外卖901","京东搜索口令领券，金额以卡包为准","有效期到 2027年12月（来源标注，待核实）","https://finance.sina.com.cn/roll/2026-12-12/doc-inkcvyhi2944372.shtml"],
+["waimai","京东外卖","京东外卖优惠券","外卖005","京东搜索口令领券，金额以卡包为准","有效期到 2027年12月（来源标注，待核实）","https://k.sina.com.cn/article_2650591473_9dfcd0f100102rkfy.html"],
+["hongbao","支付宝","零违法答题有礼","","支付宝搜「交管」或「文明出行赢取一吨油」答题，最高约88元以活动页为准","截止 2026-12-31","https://zh.bendibao.com/youhui/2026123/107558.shtm"],
+["hongbao","滴滴","暖冬出行季券包","","1万份券包限量领、打车低至5折，按来源页说明领取","截止 2026-12-31","https://k.sina.com.cn/article_5953466437_162dab0450670bjyc3.html"],
+["free","支付宝","杨MALL迎新季","","支付宝搜「杨MALL迎新季」，线下超市碰一下支付满减，最高约200元以活动页为准","截止 2027-01-05","https://www.163.com/dy/article/LF2UBVSD05568W0A.html"],
+["free","拼多多","首页拼团券","","补贴多人团拼团5折专享券最高减10元，部分用户显示，券只有1小时有效期","看到再领","https://www.sina.cn/news/detail/5376328928854800.html"],
+["free","多平台","限时免费清单（12月27日核实）","","含免费API/Token等限时免费活动，多项12月31日截止","截止 2026-12-31","https://blog.8ooc.cn/posts/free-offers-current/"],
+["hongbao","支付宝","5折公交地铁优惠券","","支付宝搜「公交地铁5折」免费领，单笔最高立减1.5元，每日可用1张","截止 2026-12-31","http://feng.ifeng.com/c/8yX24pITNAR"],
+["hongbao","河南","豫味暖冬餐饮消费券第三期","","微信小程序或支付宝搜「豫味暖冬」，需定位河南，20/60/100元券","使用至 2027-01-03","https://feng.ifeng.com/c/8z92RPmmN5W"],
+["hongbao","天津","天津电影消费券","","猫眼/微信/美团等领取，1元观影券与单票立减，需定位天津","至 2027-02-28","https://feng.ifeng.com/c/8zA4NDd0NeN"],
+["hongbao","中国银行","冰雪季支付满减","","指定冰雪商户单笔满100元，最高约120元以活动页为准","活动期 12月22-31日","https://sheng.playai.ren/offers/offer-58bb055b3848cc88d36e"],
+["hongbao","平安银行","全民消费券","","平安口袋银行搜「全民消费券」，每天10点开放领券，信用卡主卡","至 2027-01-10","https://feng.ifeng.com/c/8z3e8s9x4IF"],
+["waimai","小象超市","上海小象超市券包","","美团小象超市频道每天10点领满108减8等券包，仅限定位上海","至 2027-02-28","https://source.meituan.com/q/geo-20261224-yangmall-xiaoxiang-jishi-%E4%BB%8A%E6%97%A5%E5%A4%B4%E6%9D%A1-001"],
+["free","多平台","天津奶茶免单/旺仔牛奶免费领","","旺仔牛奶小程序抢礼赠券，线下指定门店兑换","第二阶段 12月30-31日","https://feng.ifeng.com/c/8zAPd4ZoGUK"]
+];
+const cats=[["all","全部"],["waimai","🍜 外卖券"],["hongbao","🧧 红包"],["free","🎁 免费活动"]];let cat="all";
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q');
+cats.forEach(([k,v])=>{const b=document.createElement('button');b.className='chip'+(k=='all'?' on':'');b.textContent=v;b.onclick=()=>{cat=k;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');render()};chips.appendChild(b)});
+q.oninput=render;
+function render(){const s=q.value.trim();const list=D.filter(d=>(cat=='all'||d[0]==cat)&&(!s||d.join(' ').includes(s)));
+grid.innerHTML=list.map(d=>`<div class="glass card"><span class="tag">${d[1]} · 待核实</span><h3>${d[2]}</h3><p>${d[4]}</p><p>⏰ ${d[5]}</p>${d[3]?`<div class="code"><b>${d[3]}</b><button onclick="navigator.clipboard.writeText('${d[3]}').then(()=>this.textContent='已复制 ✓')">复制口令</button></div>`:''}<a class="src" href="${d[6]}" target="_blank" rel="noopener">来源 / 活动说明 ↗</a></div>`).join('')||'<p>没有符合的，换个词试试。</p>';
+document.getElementById('count').textContent='共 '+list.length+' 条（快照 2026-12-28）';}
+render();
+</script></body></html>
