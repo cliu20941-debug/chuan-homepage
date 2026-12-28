@@ -435,8 +435,8 @@
   snowLabel();
   sb.onclick=function(e){e.stopPropagation();snowOn=!snowOn;localStorage.setItem('chuan_snow',snowOn?'1':'0');snowLabel()};
 
-  // 音乐：抖音热歌每日轮换（静态版按日期种子抽选；可播用公开音频源，原曲跳转抖音搜索）
-  var hot=['一笑江湖','科目三','奢香夫人','向云端','我记得','诀别书','笼','精卫','半生雪','起风了','孤勇者','踏山河','少年','错位时空','白月光与朱砂痣','千千万万'];
+  // 音乐：抖音热歌每日轮换（榜单日期2026-12-28，QQ/抖音热歌榜最新；静态版按日期种子抽选；可播用公开音频源，原曲跳转抖音搜索）
+  var hot=['失心 - 张真源','白日梦醒 - 陈小春','甲乙丙丁','如果爱忘了','美好予你','人生怎么选都有遗憾','还是错过他','不要忘记我爱你','海屿你','一个人想着一个人','座位','少一点天份','隔着月亮','承认','怎敌','不在','失眠了','Peach','解药','冬叶'];
   var today=new Date(),ds=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   var seed=0;for(var i=0;i<ds.length;i++)seed=(seed*31+ds.charCodeAt(i))>>>0;
   function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
@@ -445,7 +445,7 @@
   function load(i,auto){
     cur=(i+order.length)%order.length;var t=order[cur];
     audio.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-'+t.a+'.mp3';
-    info.textContent=ds+' 今日热歌《'+t.n+'》· 点播放听公开音频版，原曲点下方抖音搜索';
+    info.textContent=ds+' 今日热歌《'+t.n+'》（榜单2026-12-28）· 点播放听公开音频版，原曲点下方抖音搜索';
     link.href='https://www.douyin.com/search/'+encodeURIComponent(t.n+' 热歌');
     if(auto)audio.play().catch(function(){});
   }
