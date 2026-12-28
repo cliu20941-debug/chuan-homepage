@@ -123,9 +123,9 @@
   #noticeMsg{color:#7dd3fc;font-size:13px;min-height:20px;margin-top:8px}
   .pin-badge{color:#fbbf24;font-size:12px}
   @media(max-width:640px){.vgrid{grid-template-columns:1fr}}
-  #backendBtn{position:fixed;top:12px;right:12px;z-index:300;border:1px solid rgba(255,255,255,.55);background:linear-gradient(145deg,rgba(56,189,248,.85),rgba(37,99,235,.85));backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:12px 22px;cursor:pointer;font-size:16px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.45);min-height:48px}
-  #loginBox{position:fixed;inset:0;z-index:310;display:none;align-items:center;justify-content:center;background:rgba(3,6,12,.62);backdrop-filter:blur(16px) saturate(160%);padding:16px}
-  #loginBox.open{display:flex}
+  #backendBtn{position:fixed;top:12px;right:12px;z-index:1000;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:1px solid rgba(255,255,255,.55);background:linear-gradient(145deg,rgba(56,189,248,.85),rgba(37,99,235,.85));backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:12px 22px;cursor:pointer;font-size:16px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.45);min-height:48px}
+  #loginBox{position:fixed;inset:0;z-index:1001;display:none;align-items:center;justify-content:center;background:rgba(3,6,12,.62);backdrop-filter:blur(16px) saturate(160%);padding:16px}
+  #loginBox.open{display:flex!important}
   #loginBox .box{background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.4);border-radius:28px;padding:26px;width:min(92vw,400px);text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 28px 70px rgba(0,0,0,.55)}
   #loginBox h3{font-size:22px;margin-bottom:8px}
   .pwdwrap{position:relative;margin:12px 0}
@@ -330,14 +330,16 @@
 
 <script>
 (function(){
-  // 本机计数
-  var n=parseInt(localStorage.getItem('chuan_visits')||'0')+1;
-  localStorage.setItem('chuan_visits',n);
-  var last=localStorage.getItem('chuan_last')||'第一次来';
+  // 本机计数（存储被浏览器拦截时也不能影响后端按钮）
+  var n=1,last='第一次来',now=new Date();
+  try{
+    n=parseInt(localStorage.getItem('chuan_visits')||'0')+1;
+    localStorage.setItem('chuan_visits',n);
+    last=localStorage.getItem('chuan_last')||'第一次来';
+    localStorage.setItem('chuan_last',now.toLocaleString('zh-CN'));
+  }catch(e){}
   window._visitCount='第 '+n+' 次（上次：'+last+'）';
-  var now=new Date();
   window._visitTime=now.toLocaleString('zh-CN');
-  localStorage.setItem('chuan_last',now.toLocaleString('zh-CN'));
   window._visitTz=Intl.DateTimeFormat().resolvedOptions().timeZone||'未知';
   window._visitUa=navigator.userAgent;
   window._visitScr=screen.width+'×'+screen.height+' · '+navigator.language+' · '+(navigator.onLine?'在线':'离线');
@@ -544,7 +546,8 @@
     if(window.loadVisitor)loadVisitor();
   }
   function openAdmin(){
-    if(sessionStorage.getItem('chuan_admin')!=='1'){showLogin();return;}
+    var logged=false;try{logged=sessionStorage.getItem('chuan_admin')==='1'}catch(e){}
+    if(!logged){showLogin();return;}
     buildAdmin();overlay.style.display='block';overlay.classList.add('open');document.body.style.overflow='hidden';
   }
   function closeAdmin(){overlay.classList.remove('open');overlay.style.display='none';document.getElementById('adminSlot').innerHTML='';window._vLoaded=0;document.body.style.overflow='';}
@@ -845,6 +848,40 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
   // 头像点击小彩蛋：弹一下
   var aw=document.querySelector('.avatar-wrap');
   if(aw){aw.addEventListener('click',function(){aw.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-14px) scale(1.06) rotate(2deg)'},{transform:'translateY(0) scale(1)'}],{duration:550,easing:'cubic-bezier(.2,1.4,.3,1)'})})}
+})();
+</script>
+<script>
+(function(){
+  // 后端按钮兜底：主脚本被拦截/报错时，点后端也要能弹出登录框
+  function forceLogin(){
+    var box=document.getElementById('loginBox');if(!box)return;
+    var first=true;try{first=!localStorage.getItem('chuan_admin_hash')}catch(e){}
+    var t=document.getElementById('loginTitle'),h=document.getElementById('loginHint'),g=document.getElementById('loginGo'),c=document.getElementById('confirmWrap');
+    if(t)t.textContent=first?'🔐 首次设置后端密码':'🔐 后端登录';
+    if(h)h.textContent=first?'川，第一次进后端：自己设一个密码（至少6位），以后用这个密码登录。密码只存在这台设备。':'只有站长川能进，输入你设的后端密码。';
+    if(g)g.textContent=first?'设置密码并进入后端':'登录进入后端';
+    if(c)c.style.display=first?'block':'none';
+    box.classList.add('open');box.style.display='flex';
+  }
+  var btn=document.getElementById('backendBtn');
+  if(btn){
+    btn.addEventListener('click',function(){
+      setTimeout(function(){
+        var box=document.getElementById('loginBox'),ov=document.getElementById('adminOverlay');
+        var loginOpen=box&&(box.classList.contains('open')||getComputedStyle(box).display!=='none');
+        var adminOpen=ov&&(ov.classList.contains('open')||getComputedStyle(ov).display!=='none');
+        if(!loginOpen&&!adminOpen)forceLogin();
+      },80);
+    },true);
+  }
+  if(new URLSearchParams(location.search).get('admin')==='1'){
+    setTimeout(function(){
+      var box=document.getElementById('loginBox'),ov=document.getElementById('adminOverlay');
+      var loginOpen=box&&(box.classList.contains('open')||getComputedStyle(box).display!=='none');
+      var adminOpen=ov&&(ov.classList.contains('open')||getComputedStyle(ov).display!=='none');
+      if(!loginOpen&&!adminOpen)forceLogin();
+    },300);
+  }
 })();
 </script>
 </body>
