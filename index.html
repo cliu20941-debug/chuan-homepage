@@ -170,7 +170,7 @@
 
 <button id="backendBtn">🔐 后端</button>
 <canvas id="snow"></canvas><button id="snowBtn">❄ 雪花开</button>
-<div id="music"><h4>🎵 抖音热歌 · 每日更新</h4><div class="msub" id="musicInfo">今日热歌加载中…</div><div class="mrow"><button id="mPlay">▶ 去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button><button class="ghost" id="mNext">下一首</button></div><div class="msub" style="margin-top:8px">原曲版权原因，点播放去抖音听原版，不再放别的歌冒充。</div></div>
+<div id="music"><h4>🎵 抖音热歌 · 每日更新</h4><div class="msub" id="musicInfo">今日热歌加载中…</div><div class="mrow"><button id="mPlay">▶ 站内播放</button><button class="ghost" id="mDouyin">去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button><button class="ghost" id="mNext">下一首</button></div><div class="msub" id="musicStatus" style="margin-top:8px">点站内播放试QQ音乐匿名接口播原曲（免费歌）；播不了（VIP/版权）就点抖音/QQ听原版，不放别的歌冒充。</div><audio id="mAudio" preload="none"></audio></div>
 <div id="loginBox"><div class="box"><h3 id="loginTitle">🔐 后端登录</h3><p style="color:#c4d2f2;font-size:13px;line-height:1.6" id="loginHint">只有站长川能进。密码只存在这台设备浏览器（哈希），静态站是本地门禁，真后端权限需以后接服务器。</p><div class="pwdwrap"><input type="password" id="loginPwd" placeholder="管理员密码（至少6位）" autocomplete="current-password"><button type="button" id="togglePwd">显示</button></div><div class="pwdwrap" id="confirmWrap" style="display:none"><input type="password" id="loginPwd2" placeholder="再输入一次确认密码" autocomplete="new-password"></div><div id="loginMsg"></div><button class="go" id="loginGo">登录</button><button class="cancel" id="loginCancel">取消</button></div></div>
 <div id="adminOverlay"><div class="inner"><div class="bar"><h2>🛠️ 川的后端</h2><button id="adminClose">关闭</button><button id="adminLogout">退出登录</button></div><div id="adminSlot"></div></div></div>
 <div class="wrap">
@@ -435,7 +435,7 @@
   snowLabel();
   sb.onclick=function(e){e.stopPropagation();snowOn=!snowOn;localStorage.setItem('chuan_snow',snowOn?'1':'0');snowLabel()};
 
-  // 音乐：抖音热歌每日随机（榜单2026-12-28，20首）；原曲版权原因不站内播放，点播放去抖音听原版，另可QQ音乐搜歌
+  // 音乐：抖音热歌每日随机（榜单2026-12-28，20首）；站内试QQ音乐匿名接口播原曲，播不了跳抖音/QQ
   var hot=['失心 - 张真源','白日梦醒 - 陈小春','甲乙丙丁','如果爱忘了','美好予你','人生怎么选都有遗憾','还是错过他','不要忘记我爱你','海屿你','一个人想着一个人','座位','少一点天份','隔着月亮','承认','怎敌','不在','失眠了','Peach','解药','冬叶'];
   var today=new Date(),ds=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   var seed=0;for(var i=0;i<ds.length;i++)seed=(seed*31+ds.charCodeAt(i))>>>0;
@@ -444,9 +444,23 @@
   var cur=0,info=document.getElementById('musicInfo');
   function show(i){cur=(i+order.length)%order.length;var t=order[cur];info.textContent=ds+' 今日热歌《'+t.n+'》（榜单2026-12-28 · 共20首，第'+(cur+1)+'首）'}
   show(0);
-  document.getElementById('mPlay').onclick=function(e){e.stopPropagation();window.open('https://www.douyin.com/search/'+encodeURIComponent(order[cur].n),'_blank','noopener')};
+  var audio=document.getElementById('mAudio'),statusEl=document.getElementById('musicStatus'),playBtn=document.getElementById('mPlay'),playing=false;
+  function jsonp(payload){return new Promise(function(resolve,reject){var cb='qqcb'+Date.now()+Math.floor(Math.random()*99999);var sc=document.createElement('script');var timer=setTimeout(function(){cleanup();reject(new Error('timeout'))},12000);function cleanup(){clearTimeout(timer);delete window[cb];sc.remove()}window[cb]=function(d){cleanup();resolve(d)};sc.onerror=function(){cleanup();reject(new Error('load'))};sc.src='https://u.y.qq.com/cgi-bin/musicu.fcg?format=jsonp&callback='+cb+'&data='+encodeURIComponent(JSON.stringify(payload));document.body.appendChild(sc)})}
+  async function tryPlay(){if(playing&&!audio.paused){audio.pause();playBtn.textContent='▶ 站内播放';return}if(audio.src&&audio.dataset.song===order[cur].n){audio.play();playBtn.textContent='⏸ 暂停';playing=true;return}
+    statusEl.textContent='正在试QQ音乐匿名接口找《'+order[cur].n+'》原曲…';playBtn.textContent='⏳ 查找中';
+    try{var q=order[cur].n;var d=await jsonp({comm:{ct:24,cv:0},req:{module:'music.search.SearchCgiService',method:'DoSearchForQQMusicDesktop',param:{query:q,page_num:1,num_per_page:5,search_type:0}}});
+      var list=((((d.req||{}).data||{}).body||{}).song||{}).list||[];if(!list.length)throw new Error('nosearch');
+      var song=list[0],mid=song.mid;var guid=String(Math.floor(1000000000+Math.random()*9000000000));
+      var d2=await jsonp({comm:{ct:24,cv:0,uin:0},req:{module:'vkey.GetVkeyServer',method:'CgiGetVkey',param:{guid:guid,songmid:[mid],songtype:[0],uin:'0',loginflag:1,platform:'20',filename:['C400'+mid+'.m4a']}}});
+      var data=(d2.req||{}).data||{},info=(data.midurlinfo||[])[0]||{},purl=info.purl||'',sip=(data.sip||[])[0]||'https://ws.stream.qqmusic.qq.com/';
+      if(!purl)throw new Error('nopurl');
+      audio.src=sip+purl;audio.dataset.song=q;await audio.play();playing=true;playBtn.textContent='⏸ 暂停';statusEl.textContent='正在站内播放QQ音乐原曲《'+song.name+'》';
+    }catch(err){playing=false;playBtn.textContent='▶ 站内播放';statusEl.textContent='这首匿名接口播不了（可能是VIP/版权），点「去抖音听原曲」或「QQ音乐搜歌」听原版。'}}
+  audio.onended=function(){playing=false;playBtn.textContent='▶ 站内播放'};
+  playBtn.onclick=function(e){e.stopPropagation();tryPlay()};
+  document.getElementById('mDouyin').onclick=function(e){e.stopPropagation();window.open('https://www.douyin.com/search/'+encodeURIComponent(order[cur].n),'_blank','noopener')};
   document.getElementById('mQQ').onclick=function(e){e.stopPropagation();window.open('https://y.qq.com/n/ryqq/search?w='+encodeURIComponent(order[cur].n),'_blank','noopener')};
-  document.getElementById('mNext').onclick=function(e){e.stopPropagation();show(cur+1)};
+  document.getElementById('mNext').onclick=function(e){e.stopPropagation();audio.pause();playing=false;playBtn.textContent='▶ 站内播放';show(cur+1)};
 })();
 </script>
 
