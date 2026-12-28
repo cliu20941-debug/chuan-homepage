@@ -155,10 +155,17 @@
   #music button.ghost{background:rgba(255,255,255,.16)}
   #music input[type=range]{flex:1;min-width:70px}
   #music a{color:#7dd3fc;font-size:12px}
+
+  #loadWenan{max-width:86vw;margin-top:14px;color:#cfe3ff;font-size:15px;line-height:1.7;font-style:italic;text-align:center}
+  .wenan-card{margin-top:28px;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:28px;backdrop-filter:blur(14px)}
+  .wenan-card h2{font-size:24px}.wenan-text{margin:18px 0 8px;font-size:24px;line-height:1.7;font-family:Georgia,'Songti SC',serif}
+  .wenan-meta{color:#93a4bc;font-size:13px}.wenan-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .wenan-btns button,.wenan-btns a{border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(90deg,#38bdf8,#22c55e);color:#04101f;font-weight:700;text-decoration:none;cursor:pointer}
+  .wenan-btns .ghost{background:rgba(255,255,255,.14);color:#fff}
 </style>
 </head>
 <body>
-<div id="loader"><img id="loaderAvatar" alt=""><div id="loadbar"><div id="loadfill"></div></div><div id="loadpct">0%</div><div id="loadtxt">正在加载...</div></div>
+<div id="loader"><img id="loaderAvatar" alt=""><div id="loadbar"><div id="loadfill"></div></div><div id="loadpct">0%</div><div id="loadtxt">正在加载...</div><div id="loadWenan"></div></div>
 <div id="popup"><div class="box"><h3>📣 公告</h3><p id="popupText">川的个人网站开张啦！这里整理了川常用的工具、薅羊毛入口和 AI 服务，点卡片直达。超级薅羊毛空间每天 09:20 自动搜集红包、外卖券和免费活动，09:30 推送，记得来领。</p><button id="popupOk">我知道了</button></div></div>
 
 <button id="backendBtn">🔐 后端</button>
@@ -216,6 +223,8 @@
     </div>
   </div>
 
+  
+  <section class="wenan-card reveal" id="wenanSection"><h2>🌧️ 今日文案</h2><div class="wenan-text" id="wenanText"></div><div class="wenan-meta" id="wenanMeta"></div><div class="wenan-btns"><button id="wenanNext">换一条</button><button class="ghost" id="wenanCopy">复制</button><button class="ghost" id="wenanFav">收藏</button><a class="ghost" href="wenan/">文案空间 →</a></div><div class="wenan-meta" id="wenanMsg" style="margin-top:10px"></div></section>
   <div class="sec-label">热门站点</div>
   <div class="grid4">
     <a class="card" href="yangmao/"><div class="ico" style="background:linear-gradient(145deg,#f472b6,#e11d48)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div><h3>超级薅羊毛空间</h3><p>全网红包、外卖券、免费活动 · 公开版点开就能用</p></a>
@@ -451,6 +460,17 @@
   audio.onended=function(){load(cur+1,true)};
   var started=false;
   document.addEventListener('click',function(){if(!started){started=true;if(audio.paused)audio.play().catch(function(){})}},{once:false});
+})();
+</script>
+
+<script>
+(function(){var W=[{"text": "时间稀释的，真的只是痛苦吗。", "cat": "忧郁", "source": "川的抖音昵称"}, {"text": "暗透了，才看得见星光。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "回不去的路，我比谁都清楚。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "融雪没有留下一句话，大地却已泪流满面。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "我的演技一定很好，好到难过都没人知道。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "最难过的不是不曾遇见，而是遇见了又匆匆失去。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "翻遍通讯录，却发现没有一个可以打扰的人。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "少年心动是仲夏夜的荒原，割不完，烧不尽。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "突然鼻子一酸，才发现自己小到什么都做不了。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "月亮坠入雾里，我坠入想你的夜里。", "cat": "思念", "source": "文案库原创"}, {"text": "雨下了一整夜，心事也潮了一整夜。", "cat": "忧郁", "source": "文案库原创"}, {"text": "我们把告别说得很轻，回忆却重得走不动。", "cat": "遗憾", "source": "文案库原创"}, {"text": "后来风停了，我也学会了不回头。", "cat": "成长", "source": "文案库原创"}, {"text": "城市灯火通明，却没有一盏为我留。", "cat": "孤独", "source": "文案库原创"}, {"text": "想念是无声的雪，落满了没说出口的话。", "cat": "思念", "source": "文案库原创"}, {"text": "青春是一场大雨，即使感冒了，还想再淋一次。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "我把心事折成纸船，放进凌晨的河。", "cat": "忧郁", "source": "文案库原创"}, {"text": "有些人光是遇见，就已经是上上签。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "夜深了，连影子都比我安静。", "cat": "孤独", "source": "文案库原创"}, {"text": "风吹散了云，也吹散了没说完的话。", "cat": "遗憾", "source": "文案库原创"}, {"text": "我站在人群里，像一片迟到的雪。", "cat": "孤独", "source": "文案库原创"}, {"text": "旧照片会褪色，旧心动不会。", "cat": "思念", "source": "文案库原创"}, {"text": "把眼泪藏进笑里，是长大的第一课。", "cat": "成长", "source": "文案库原创"}, {"text": "海很远，梦很近，醒来还是一个人。", "cat": "忧郁", "source": "文案库原创"}, {"text": "你路过我的青春，像雨路过屋檐。", "cat": "青春", "source": "文案库原创"}, {"text": "凌晨三点的天花板，听过我所有心事。", "cat": "孤独", "source": "文案库原创"}, {"text": "如果思念有声音，今夜一定震耳欲聋。", "cat": "思念", "source": "网络短句·佚名"}, {"text": "我们都在等一个不会回来的人。", "cat": "遗憾", "source": "文案库原创"}, {"text": "雪落无声，心碎也无声。", "cat": "忧郁", "source": "文案库原创"}, {"text": "长大后才懂，沉默也是一种回答。", "cat": "成长", "source": "文案库原创"}, {"text": "我收集了一整个冬天的冷，只为等一句晚安。", "cat": "思念", "source": "文案库原创"}, {"text": "青春散场时，连风都带着告别。", "cat": "青春", "source": "文案库原创"}, {"text": "心里的雨停了，眼睛却还在下。", "cat": "忧郁", "source": "文案库原创"}, {"text": "一个人走夜路久了，连月亮都成了朋友。", "cat": "孤独", "source": "文案库原创"}, {"text": "愿你走出半生，归来仍是少年。", "cat": "成长", "source": "网络短句·佚名"}, {"text": "把遗憾酿成酒，敬那个回不去的夏天。", "cat": "遗憾", "source": "文案库原创"}];function pick(){return W[Math.floor(Math.random()*W.length)]}var cur=pick();
+var lw=document.getElementById('loadWenan');if(lw)lw.textContent='“'+cur.text+'”';
+function show(w){cur=w;document.getElementById('wenanText').textContent='“'+w.text+'”';document.getElementById('wenanMeta').textContent=w.cat+' · '+w.source}
+show(pick());
+document.getElementById('wenanNext').onclick=function(){show(pick())};
+document.getElementById('wenanCopy').onclick=function(){var m=document.getElementById('wenanMsg');if(navigator.clipboard)navigator.clipboard.writeText(cur.text).then(function(){m.textContent='已复制'});else m.textContent=cur.text};
+document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localStorage.getItem('chuan_wenan_fav')||'[]');if(f.indexOf(cur.text)<0)f.push(cur.text);localStorage.setItem('chuan_wenan_fav',JSON.stringify(f));document.getElementById('wenanMsg').textContent='已收藏，共'+f.length+'条'};
 })();
 </script>
 </body>
