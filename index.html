@@ -170,7 +170,7 @@
 
 <button id="backendBtn">🔐 后端</button>
 <canvas id="snow"></canvas><button id="snowBtn">❄ 雪花开</button>
-<div id="music"><h4>🎵 抖音热歌 · 每日更新</h4><div class="msub" id="musicInfo">点一下页面随机播放今日热歌</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mNext">下一首</button><input type="range" id="mVol" min="0" max="100" value="60"></div><div style="margin-top:8px"><a id="mDouyin" href="#" target="_blank" rel="noopener">在抖音搜这首歌 →</a></div><audio id="mAudio" preload="none"></audio></div>
+<div id="music"><h4>🎵 抖音热歌 · 每日更新</h4><div class="msub" id="musicInfo">今日热歌加载中…</div><div class="mrow"><button id="mPlay">▶ 去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button><button class="ghost" id="mNext">下一首</button></div><div class="msub" style="margin-top:8px">原曲版权原因，点播放去抖音听原版，不再放别的歌冒充。</div></div>
 <div id="loginBox"><div class="box"><h3 id="loginTitle">🔐 后端登录</h3><p style="color:#c4d2f2;font-size:13px;line-height:1.6" id="loginHint">只有站长川能进。密码只存在这台设备浏览器（哈希），静态站是本地门禁，真后端权限需以后接服务器。</p><div class="pwdwrap"><input type="password" id="loginPwd" placeholder="管理员密码（至少6位）" autocomplete="current-password"><button type="button" id="togglePwd">显示</button></div><div class="pwdwrap" id="confirmWrap" style="display:none"><input type="password" id="loginPwd2" placeholder="再输入一次确认密码" autocomplete="new-password"></div><div id="loginMsg"></div><button class="go" id="loginGo">登录</button><button class="cancel" id="loginCancel">取消</button></div></div>
 <div id="adminOverlay"><div class="inner"><div class="bar"><h2>🛠️ 川的后端</h2><button id="adminClose">关闭</button><button id="adminLogout">退出登录</button></div><div id="adminSlot"></div></div></div>
 <div class="wrap">
@@ -435,31 +435,18 @@
   snowLabel();
   sb.onclick=function(e){e.stopPropagation();snowOn=!snowOn;localStorage.setItem('chuan_snow',snowOn?'1':'0');snowLabel()};
 
-  // 音乐：抖音热歌每日轮换（榜单日期2026-12-28，QQ/抖音热歌榜最新；静态版按日期种子抽选；可播用公开音频源，原曲跳转抖音搜索）
+  // 音乐：抖音热歌每日随机（榜单2026-12-28，20首）；原曲版权原因不站内播放，点播放去抖音听原版，另可QQ音乐搜歌
   var hot=['失心 - 张真源','白日梦醒 - 陈小春','甲乙丙丁','如果爱忘了','美好予你','人生怎么选都有遗憾','还是错过他','不要忘记我爱你','海屿你','一个人想着一个人','座位','少一点天份','隔着月亮','承认','怎敌','不在','失眠了','Peach','解药','冬叶'];
   var today=new Date(),ds=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   var seed=0;for(var i=0;i<ds.length;i++)seed=(seed*31+ds.charCodeAt(i))>>>0;
   function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-  var order=hot.map(function(n,i){return{n:n,k:rnd(),a:i+1}}).sort(function(a,b){return a.k-b.k});
-  var cur=0,audio=document.getElementById('mAudio'),info=document.getElementById('musicInfo'),playBtn=document.getElementById('mPlay'),link=document.getElementById('mDouyin');
-  function load(i,auto){
-    cur=(i+order.length)%order.length;var t=order[cur];
-    audio.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-'+t.a+'.mp3';
-    info.textContent=ds+' 今日热歌《'+t.n+'》（榜单2026-12-28）· 点播放听公开音频版，原曲点下方抖音搜索';
-    link.href='https://www.douyin.com/search/'+encodeURIComponent(t.n+' 热歌');
-    if(auto)audio.play().catch(function(){});
-  }
-  load(0,false);
-  function toggle(){if(audio.paused){audio.play().catch(function(){info.textContent='浏览器拦了自动播放，点播放键试试'})}else audio.pause()}
-  playBtn.onclick=function(e){e.stopPropagation();toggle()};
-  document.getElementById('mNext').onclick=function(e){e.stopPropagation();load(cur+1,true)};
-  document.getElementById('mVol').oninput=function(){audio.volume=this.value/100};
-  audio.volume=.6;
-  audio.onplay=function(){playBtn.textContent='⏸ 暂停'};
-  audio.onpause=function(){playBtn.textContent='▶ 播放'};
-  audio.onended=function(){load(cur+1,true)};
-  var started=false;
-  document.addEventListener('click',function(){if(!started){started=true;if(audio.paused)audio.play().catch(function(){})}},{once:false});
+  var order=hot.map(function(n){return{n:n,k:rnd()}}).sort(function(a,b){return a.k-b.k});
+  var cur=0,info=document.getElementById('musicInfo');
+  function show(i){cur=(i+order.length)%order.length;var t=order[cur];info.textContent=ds+' 今日热歌《'+t.n+'》（榜单2026-12-28 · 共20首，第'+(cur+1)+'首）'}
+  show(0);
+  document.getElementById('mPlay').onclick=function(e){e.stopPropagation();window.open('https://www.douyin.com/search/'+encodeURIComponent(order[cur].n),'_blank','noopener')};
+  document.getElementById('mQQ').onclick=function(e){e.stopPropagation();window.open('https://y.qq.com/n/ryqq/search?w='+encodeURIComponent(order[cur].n),'_blank','noopener')};
+  document.getElementById('mNext').onclick=function(e){e.stopPropagation();show(cur+1)};
 })();
 </script>
 
