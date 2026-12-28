@@ -360,6 +360,11 @@
     +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label style="border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 16px;cursor:pointer;background:rgba(255,255,255,.14)">上传本地图片<input type="file" id="bgFile" accept="image/*" style="display:none"></label>'
     +'<button id="bgSave">保存背景设置</button><button id="bgRandomNow">换一张随机图看看</button></div>'
     +'<div id="bgPreview"></div><div id="bgMsg"></div></div>'
+    +'<div style="margin-top:22px;position:relative;z-index:1"><h3 style="margin:0 0 8px">🎵 音乐上传（你自己传歌）</h3>'
+    +'<div class="sub">上传你自己的 mp3/m4a/wav/ogg 等音频，存在这台设备浏览器（IndexedDB），小球播放器优先播你上传的歌；没上传时播抖音热歌。换设备/清浏览器数据会没，其他访客听不到你上传的歌。</div>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><label style="border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 16px;cursor:pointer;background:rgba(255,255,255,.14)">上传音乐（可多选）<input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple style="display:none"></label>'
+    +'<button id="musicClearAll">清空上传的音乐</button></div>'
+    +'<div id="musicMsg" class="sub" style="margin-top:8px"></div><div id="musicList" style="margin-top:8px"></div></div>'
     +'<div id="adminList" style="margin-top:12px"></div>'
     +'<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1"><button id="adminReset">恢复工具默认</button><button id="adminChangePwd">修改密码</button><button id="adminClear">清除本地数据</button></div></div>';
     document.getElementById('vCount').textContent=window._visitCount||'—';
@@ -389,7 +394,7 @@
     document.getElementById('adminClear').onclick=function(){
       if(!confirm('清除这台设备的后端密码、工具设置和访问次数？'))return;
       ['chuan_admin_hash','chuan_tools','chuan_visits','chuan_last','chuan_notice','chuan_bg'].forEach(function(k){store(k,null)});
-      sessionStorage.removeItem('chuan_admin');closeAdmin();apply();applyNotice();if(window.applyBg)applyBg();alert('已清除，下次进后端重新设密码');
+      sessionStorage.removeItem('chuan_admin');if(window.ChuanMusicDB)ChuanMusicDB.clear().then(function(){if(window.onLocalMusicChanged)onLocalMusicChanged()});closeAdmin();apply();applyNotice();if(window.applyBg)applyBg();alert('已清除（含上传的音乐），下次进后端重新设密码');
     };
 
     // 背景设置绑定
@@ -424,6 +429,49 @@
         msg.textContent='✅ 背景已保存，这台设备打开主页就是这个背景';
       };
       document.getElementById('bgRandomNow').onclick=function(){if(window.applyBg)applyBg(true);msg.textContent='🎲 已换一张随机背景看看（保存为随机模式后每次打开都换）'};
+    })();
+    // 音乐上传绑定（IndexedDB，登录后才生成）
+    (function(){
+      var msg=document.getElementById('musicMsg'),listEl=document.getElementById('musicList');
+      function fmt(n){return n>1048576?(n/1048576).toFixed(1)+'MB':Math.round(n/1024)+'KB'}
+      async function renderMusic(){
+        listEl.innerHTML='';
+        if(!window.ChuanMusicDB){msg.textContent='播放器还没准备好，刷新页面再试';return;}
+        var tracks=await ChuanMusicDB.list();
+        if(!tracks.length){msg.textContent='还没上传音乐，小球现在播抖音热歌。';return;}
+        msg.textContent='已上传 '+tracks.length+' 首，小球优先播这些歌。';
+        tracks.forEach(function(t,i){
+          var row=document.createElement('div');
+          row.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15)';
+          var name=document.createElement('span');name.style.flex='1';name.style.minWidth='140px';
+          name.textContent=(i+1)+'. '+t.name+'（'+fmt(t.size||0)+'）';
+          var play=document.createElement('button');play.textContent='▶ 播这首';
+          play.onclick=function(){if(window.playLocalTrack)playLocalTrack(t.id);msg.textContent='正在播《'+t.name+'》，点左下角小球可暂停/下一首';};
+          var del=document.createElement('button');del.textContent='删除';
+          del.onclick=async function(){if(!confirm('删除《'+t.name+'》？'))return;await ChuanMusicDB.remove(t.id);if(window.onLocalMusicChanged)await onLocalMusicChanged();renderMusic();};
+          row.appendChild(name);row.appendChild(play);row.appendChild(del);listEl.appendChild(row);
+        });
+      }
+      document.getElementById('musicFile').onchange=async function(){
+        var files=[].slice.call(this.files||[]);this.value='';
+        if(!files.length)return;
+        var ok=0,fail=[];
+        for(var i=0;i<files.length;i++){
+          var f=files[i];
+          if(f.size>80*1024*1024){fail.push(f.name+' 太大（超过80MB）');continue;}
+          try{await ChuanMusicDB.add(f);ok++;}catch(e){fail.push(f.name+' 存不下');}
+        }
+        if(window.onLocalMusicChanged)await onLocalMusicChanged();
+        await renderMusic();
+        msg.textContent='✅ 已上传 '+ok+' 首'+(fail.length?'；没存上的：'+fail.join('、'):'')+'，小球优先播你上传的歌。';
+      };
+      document.getElementById('musicClearAll').onclick=async function(){
+        if(!confirm('清空全部上传的音乐？'))return;
+        await ChuanMusicDB.clear();
+        if(window.onLocalMusicChanged)await onLocalMusicChanged();
+        renderMusic();
+      };
+      renderMusic();
     })();
     applyNotice();renderAdmin();
     if(window.loadVisitor)loadVisitor();
@@ -490,15 +538,40 @@
   snowLabel();
   sb.onclick=function(e){e.stopPropagation();snowOn=!snowOn;localStorage.setItem('chuan_snow',snowOn?'1':'0');snowLabel()};
 
-  // 音乐：QQ音乐小球 + Meting小网站接口(api.qijieya.cn 网易云源)站内播原曲 + 自动播放
+  // 音乐：QQ音乐小球 + 优先播后端上传的本地音乐(IndexedDB) + 无上传时Meting热歌 + 自动播放
+  window.ChuanMusicDB=(function(){
+    function open(){return new Promise(function(res,rej){
+      var req=indexedDB.open('chuan-music',1);
+      req.onupgradeneeded=function(){req.result.createObjectStore('tracks',{keyPath:'id'})};
+      req.onsuccess=function(){res(req.result)};req.onerror=function(){rej(req.error)};
+    })}
+    function tx(mode,fn){return open().then(function(db){return new Promise(function(res,rej){
+      var t=db.transaction('tracks',mode),store=t.objectStore('tracks'),out;
+      var r=fn(store);if(r)r.onsuccess=function(){out=r.result};
+      t.oncomplete=function(){db.close();res(out)};t.onerror=function(){db.close();rej(t.error)};
+    })})}
+    return {
+      list:function(){return tx('readonly',function(st){return st.getAll()}).then(function(a){return (a||[]).sort(function(x,y){return x.added-y.added})})},
+      add:function(file){return tx('readwrite',function(st){st.put({id:Date.now()+'-'+Math.random().toString(36).slice(2,8),name:file.name,size:file.size,type:file.type,added:Date.now(),blob:file})})},
+      remove:function(id){return tx('readwrite',function(st){st.delete(id)})},
+      clear:function(){return tx('readwrite',function(st){st.clear()})}
+    };
+  })();
   var hot=['失心 - 张真源','白日梦醒 - 陈小春','甲乙丙丁','如果爱忘了','美好予你','人生怎么选都有遗憾','还是错过他','不要忘记我爱你','海屿你','一个人想着一个人','座位','少一点天份','隔着月亮','承认','怎敌','不在','失眠了','Peach','解药','冬叶'];
   var today=new Date(),ds=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   var seed=0;for(var i=0;i<ds.length;i++)seed=(seed*31+ds.charCodeAt(i))>>>0;
   function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
   var order=hot.map(function(n){return{n:n,k:rnd()}}).sort(function(a,b){return a.k-b.k});
-  var cur=0,info=document.getElementById('musicInfo'),audio=document.getElementById('mAudio'),statusEl=document.getElementById('musicStatus'),playBtn=document.getElementById('mPlay'),ball=document.getElementById('mBall'),cover=document.getElementById('mCover'),musicBox=document.getElementById('music');
-  function show(i){cur=(i+order.length)%order.length;info.textContent=ds+' 今日热歌《'+order[cur].n+'》（榜单2026-12-28 · 共20首，第'+(cur+1)+'首）'}
-  show(0);
+  var cur=0,localTracks=[],localCur=0,localUrl='';
+  var info=document.getElementById('musicInfo'),audio=document.getElementById('mAudio'),statusEl=document.getElementById('musicStatus'),playBtn=document.getElementById('mPlay'),ball=document.getElementById('mBall'),cover=document.getElementById('mCover'),musicBox=document.getElementById('music');
+  function isLocal(){return localTracks.length>0}
+  function cleanName(n){return n.replace(/\.[^.]+$/,'')}
+  function curName(){return isLocal()?cleanName(localTracks[localCur].name):order[cur].n}
+  function show(){
+    if(isLocal())info.textContent='我的音乐《'+cleanName(localTracks[localCur].name)+'》（你上传的 · 共'+localTracks.length+'首，第'+(localCur+1)+'首）';
+    else info.textContent=ds+' 今日热歌《'+order[cur].n+'》（榜单2026-12-28 · 共20首，第'+(cur+1)+'首）';
+  }
+  show();
   ball.onclick=function(e){e.stopPropagation();musicBox.classList.toggle('open')};
   function setPlaying(on){ball.classList.toggle('spin',on);playBtn.textContent=on?'⏸ 暂停':'▶ 播放'}
   async function fetchSong(name){
@@ -512,27 +585,67 @@
     }
     return null;
   }
-  async function tryPlay(){
-    if(!audio.paused){audio.pause();setPlaying(false);return}
+  async function playCurrent(){
+    show();
+    if(isLocal()){
+      var t=localTracks[localCur];
+      if(audio.dataset.song!=='local:'+t.id){
+        if(localUrl)URL.revokeObjectURL(localUrl);
+        localUrl=URL.createObjectURL(t.blob);
+        audio.src=localUrl;audio.dataset.song='local:'+t.id;
+        cover.style.display='none';
+      }
+      try{await audio.play();setPlaying(true);statusEl.textContent='正在播放你上传的《'+cleanName(t.name)+'》'}
+      catch(e){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。'}
+      return;
+    }
     if(audio.src&&audio.dataset.song===order[cur].n){try{await audio.play();setPlaying(true)}catch(e){}return}
     statusEl.textContent='正在找《'+order[cur].n+'》原曲…';playBtn.textContent='⏳ 查找中';
     var song=await fetchSong(order[cur].n);
-    if(!song){setPlaying(false);statusEl.textContent='这首小网站接口暂时播不了，点「去抖音听原曲」或「QQ音乐搜歌」听原版。';return}
+    if(!song){setPlaying(false);statusEl.textContent='这首小网站接口暂时播不了，点「去抖音听原曲」或「QQ音乐搜歌」听原版。也可以进后端上传你自己的歌。';return}
     audio.src=song.url;audio.dataset.song=order[cur].n;
     if(song.pic){cover.src=song.pic;cover.style.display='block'}
     try{await audio.play();setPlaying(true);statusEl.textContent='正在播放原曲《'+song.name+'》- '+song.artist}
     catch(e){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。'}
   }
-  audio.onended=function(){setPlaying(false);show(cur+1);tryPlay()};
+  function tryPlay(){
+    if(!audio.paused){audio.pause();setPlaying(false);return}
+    playCurrent();
+  }
+  function next(auto){
+    audio.pause();audio.removeAttribute('src');delete audio.dataset.song;
+    if(isLocal())localCur=(localCur+1)%localTracks.length;else cur=(cur+1)%order.length;
+    show();playCurrent();
+  }
+  audio.onended=function(){setPlaying(false);next(true)};
   audio.onpause=function(){setPlaying(false)};
   audio.onplay=function(){setPlaying(true)};
   playBtn.onclick=function(e){e.stopPropagation();tryPlay()};
-  document.getElementById('mDouyin').onclick=function(e){e.stopPropagation();window.open('https://www.douyin.com/search/'+encodeURIComponent(order[cur].n),'_blank','noopener')};
-  document.getElementById('mQQ').onclick=function(e){e.stopPropagation();window.open('https://y.qq.com/n/ryqq/search?w='+encodeURIComponent(order[cur].n),'_blank','noopener')};
-  document.getElementById('mNext').onclick=function(e){e.stopPropagation();audio.pause();audio.removeAttribute('src');delete audio.dataset.song;show(cur+1);tryPlay()};
-  // 自动播放：打开页面先试，浏览器拦截则第一次点击任意处自动播
-  tryPlay();
-  document.addEventListener('pointerdown',function once(){if(audio.paused)tryPlay()},{once:true});
+  document.getElementById('mDouyin').onclick=function(e){e.stopPropagation();window.open('https://www.douyin.com/search/'+encodeURIComponent(curName()),'_blank','noopener')};
+  document.getElementById('mQQ').onclick=function(e){e.stopPropagation();window.open('https://y.qq.com/n/ryqq/search?w='+encodeURIComponent(curName()),'_blank','noopener')};
+  document.getElementById('mNext').onclick=function(e){e.stopPropagation();next(false)};
+  window.playLocalTrack=function(id){
+    var idx=localTracks.findIndex(function(t){return t.id===id});
+    if(idx<0)return;
+    localCur=idx;audio.pause();audio.removeAttribute('src');delete audio.dataset.song;show();playCurrent();
+  };
+  window.onLocalMusicChanged=async function(){
+    var wasLocal=isLocal(),playingId=audio.dataset.song||'';
+    try{localTracks=await ChuanMusicDB.list()}catch(e){localTracks=[]}
+    if(localCur>=localTracks.length)localCur=0;
+    // 当前正在播的本地歌被删/清空，或刚上传了第一批歌：切到新列表第一首
+    var curStillThere=isLocal()&&localTracks.some(function(t){return 'local:'+t.id===playingId});
+    if(isLocal()&&!curStillThere&&playingId.indexOf('local:')===0){audio.pause();audio.removeAttribute('src');delete audio.dataset.song;show();playCurrent();return}
+    if(!isLocal()&&wasLocal){audio.pause();audio.removeAttribute('src');delete audio.dataset.song;show();statusEl.textContent='上传的音乐已清空，回到抖音热歌。';return}
+    show();
+    if(isLocal()&&!wasLocal)statusEl.textContent='已上传你的音乐，小球优先播这些，点播放开始。';
+  };
+  // 启动：先读上传的本地音乐，有就优先播；自动播放尝试，拦截则第一次点击自动播
+  (async function(){
+    try{localTracks=await ChuanMusicDB.list()}catch(e){localTracks=[]}
+    show();playCurrent();
+  })();
+  document.addEventListener('pointerdown',function once(){if(audio.paused)playCurrent()},{once:true});
 })();
 </script>
 
