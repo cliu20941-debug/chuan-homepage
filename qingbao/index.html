@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球情报站 · 川的个人网站</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eef4ff;background:radial-gradient(900px 600px at 50% -10%,#1c4ed866,transparent),#040816;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 50px}h1{font-size:30px;margin:8px 0}.sub{color:#b9c7e8;line-height:1.6}a{color:#7cc4ff}
+#stage{position:relative;height:min(72vw,560px);min-height:340px}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(18px);border-radius:20px;box-shadow:0 14px 44px #0008}
+#info{position:absolute;left:12px;right:12px;bottom:12px;padding:16px;display:none;max-width:460px}#info h3{margin:0 0 6px}#info p{margin:4px 0;color:#cfe0ff;line-height:1.6;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid #ffffff33;background:#ffffff12;color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.card{padding:15px;cursor:pointer}.card h3{margin:4px 0}.card p{color:#c4d2f2;font-size:14px;line-height:1.6}.foot{color:#93a7d4;font-size:13px;line-height:1.7;margin-top:20px}
+</style></head><body><div class="wrap">
+<a href="../">← 回川的个人网站</a><h1>🌍 全球情报站 · 公开版</h1>
+<p class="sub">拖动旋转地球，点发光标记看信息卡。公开版为快照（2026-12-28），标记为城市/地标常识与当日热点占位，实时动态在 Muse「全球情报站」空间。</p>
+<div id="stage"><canvas id="c"></canvas><div id="info" class="glass"></div></div>
+<div class="chips" id="chips"></div><div class="grid" id="grid"></div>
+<p class="foot">说明：地球为轻量 Canvas 绘制，手机打开不黑屏；信息卡内容标注日期，不代表实时新闻，重要信息请查官方来源。</p></div>
+<script>
+const P=[
+["北京",39.9,116.4,"中国首都","2026-12-28 快照：京沪高铁直达等交通热点见当日晨报；晴冷天气为主（以气象台为准）。"],
+["上海",31.2,121.5,"中国经济中心","长三角枢纽城市，薅羊毛清单里有上海小象超市券包（定位上海可领）。"],
+["广州",23.1,113.3,"粤港澳大湾区","大湾区餐饮消费活动较多，银行信用卡餐饮优惠常覆盖广州。"],
+["东京",35.7,139.7,"日本首都","东亚重要枢纽；境外优惠注意地域限制，内地通常领不了。"],
+["新加坡",1.35,103.8,"东南亚枢纽","国际航运与金融中心，时区与北京相同（UTC+8）。"],
+["迪拜",25.2,55.3,"阿联酋","中东航空枢纽，时区 UTC+4。"],
+["伦敦",51.5,-0.12,"英国首都","川的伦敦黄昏视频取景灵感地：泰晤士河、伦敦眼、大本钟。"],
+["巴黎",48.85,2.35,"法国首都","欧洲文化中心，时区 UTC+1（夏令时 UTC+2）。"],
+["纽约",40.7,-74,"美国东岸","全球金融中心，时区 UTC-5（夏令时 UTC-4）。"],
+["洛杉矶",34,-118.2,"美国西岸","好莱坞所在地，时区 UTC-8（夏令时 UTC-7）。"],
+["悉尼",-33.9,151.2,"澳大利亚","南半球大城市，12月是夏季，时区 UTC+10/+11。"],
+["国际空间站",0,0,"ISS 轨道","空间站约每90分钟绕地球一圈，实时位置请查官方追踪站（公开版不显示实时坐标）。"]
+];
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),info=document.getElementById('info');
+let rot=2.0,tilt=0.35,drag=null,moved=0,sel=-1;
+function resize(){const r=cv.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;draw()}
+addEventListener('resize',resize);
+function proj(lat,lon){const la=lat*Math.PI/180,lo=lon*Math.PI/180+rot;let x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);
+let y2=y*Math.cos(tilt)-z*Math.sin(tilt),z2=y*Math.sin(tilt)+z*Math.cos(tilt);return[x,y2,z2]}
+function draw(){const W=cv.width,H=cv.height,R=Math.min(W,H)*0.42,cx=W/2,cy=H/2;ctx.clearRect(0,0,W,H);
+// stars
+ctx.fillStyle='#ffffff88';for(let i=0;i<90;i++){const x=(i*197.3)%W,y=(i*131.7)%H;ctx.fillRect(x,y,1.6,1.6)}
+const g=ctx.createRadialGradient(cx-R*.4,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,'#7cc4ff');g.addColorStop(.55,'#1c6dd9');g.addColorStop(1,'#0a2a6b');
+ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#9fd8ff';ctx.lineWidth=2;ctx.stroke();
+// graticule
+ctx.strokeStyle='#ffffff2e';ctx.lineWidth=1;
+for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let lon=-180;lon<=180;lon+=4){const[x,y,z]=proj(lat,lon);if(z<0)continue;const px=cx+x*R,py=cy-y*R;lon==-180?ctx.moveTo(px,py):ctx.lineTo(px,py)}ctx.stroke()}
+for(let lon=-180;lon<180;lon+=30){ctx.beginPath();let started=false;for(let lat=-90;lat<=90;lat+=4){const[x,y,z]=proj(lat,lon);if(z<0){started=false;continue}const px=cx+x*R,py=cy-y*R;started?ctx.lineTo(px,py):ctx.moveTo(px,py);started=true}ctx.stroke()}
+// rough continents hint: dots grid land-ish bands (stylized)
+ctx.fillStyle='#39d98a55';
+P.forEach((p,i)=>{if(i==P.length-1)return;const[x,y,z]=proj(p[1],p[2]);if(z<=0.02)return;const px=cx+x*R,py=cy-y*R;
+ctx.beginPath();ctx.arc(px,py,i==sel?9:6,0,7);ctx.fillStyle=i==sel?'#ffd166':'#ff5d8f';ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();
+ctx.fillStyle='#fff';ctx.font=`${Math.max(12,R*0.045)}px system-ui`;ctx.fillText(p[0],px+10,py+4);p._x=px;p._y=py;p._z=z});
+}
+function show(i){sel=i;const p=P[i];info.style.display='block';info.innerHTML=`<h3>📍 ${p[0]} · ${p[3]}</h3><p>${p[4]}</p><p>坐标 ${p[1]}, ${p[2]} · 快照 2026-12-28</p>`;draw()}
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);rot+=dx*0.008;tilt=Math.max(-1.1,Math.min(1.1,tilt+dy*0.005));drag=[e.clientX,e.clientY];draw()});
+cv.addEventListener('pointerup',e=>{drag=null;if(moved>6)return;const r=cv.getBoundingClientRect(),d=cv.width/r.width,mx=(e.clientX-r.left)*d,my=(e.clientY-r.top)*d;
+let best=-1,bd=1e9;P.forEach((p,i)=>{if(p._z>0.02&&p._x!=null){const dd=(p._x-mx)**2+(p._y-my)**2;if(dd<bd){bd=dd;best=i}}});
+if(best>=0&&bd<(46*d)**2)show(best);else{info.style.display='none';sel=-1;draw()}});
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+P.forEach((p,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=p[0];b.onclick=()=>{rot=-p[2]*Math.PI/180;tilt=p[1]*Math.PI/180*0.7;show(i)};chips.appendChild(b);
+const c=document.createElement('div');c.className='glass card';c.innerHTML=`<h3>📍 ${p[0]}</h3><p><b>${p[3]}</b></p><p>${p[4]}</p>`;c.onclick=()=>{rot=-p[2]*Math.PI/180;show(i);scrollTo({top:0,behavior:'smooth'})};grid.appendChild(c)});
+resize();show(0);
+</script></body></html>
