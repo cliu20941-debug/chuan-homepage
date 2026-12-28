@@ -634,7 +634,7 @@
   function isLocal(){return localTracks.length>0}
   function cleanName(n){return n.replace(/\.[^.]+$/,'')}
   function curName(){return isLocal()?cleanName(localTracks[localCur].name):order[cur].n}
-  var neteaseIds={'失心 - 张真源':'3676572357','白日梦醒 - 陈小春':'3464770835','甲乙丙丁':'3399839173','如果爱忘了':'285321','美好予你':'1981227265'};
+  var neteaseIds={'失心 - 张真源':'3676572357','白日梦醒 - 陈小春':'3464770835','甲乙丙丁':'3399839173','如果爱忘了':'285321','美好予你':'1981227265','人生怎么选都有遗憾':'2153119154','还是错过他':'2736591718','不要忘记我爱你':'32507737','海屿你':'1973665667','一个人想着一个人':'25714102','座位':'2674096278','少一点天份':'29790225','隔着月亮':'2640689415','承认':'308150','怎敌':'2026587305','不在':'541511427','失眠了':'3347295437','Peach':'3443425551','解药':'3463306214','冬叶':'3676230147'};
   function updateNetease(){
     var f=document.getElementById('neteaseFrame');if(!f)return;
     var id=isLocal()?'3676572357':(neteaseIds[order[cur].n]||'3676572357');
@@ -655,10 +655,16 @@
     try{var v=(localStorage.getItem('chuan_music_api')||'').trim();if(v&&/^https:\/\//.test(v))return v.replace(/\?.*$/,'')}catch(e){}
     return 'https://music-api.gdstudio.xyz/api.php';
   }
+  async function fetchT(url,ms){
+    var c=('AbortController' in window)?new AbortController():null;
+    var t=c?setTimeout(function(){c.abort()},ms):null;
+    try{var r=await fetch(url,c?{signal:c.signal}:undefined);if(t)clearTimeout(t);return r}
+    catch(e){if(t)clearTimeout(t);throw e}
+  }
   async function gdUrl(id){
-    for(var br of [320,128]){
+    for(var br of [128,320]){
       try{
-        var r=await fetch(musicApiBase()+'?types=url&source=netease&id='+id+'&br='+br);
+        var r=await fetchT(musicApiBase()+'?types=url&source=netease&id='+id+'&br='+br,10000);
         var d=await r.json();
         if(d&&d.url&&d.br>0)return d.url;
       }catch(e){}
@@ -669,7 +675,7 @@
   async function gdSearch(name){
     var parts=name.split(' - '),title=parts[0],artist=parts[1]||'';
     try{
-      var r=await fetch(musicApiBase()+'?types=search&source=netease&name='+encodeURIComponent(name)+'&count=10&pages=1');
+      var r=await fetchT(musicApiBase()+'?types=search&source=netease&name='+encodeURIComponent(name)+'&count=10&pages=1',10000);
       var arr=await r.json();if(!arr||!arr.length)return null;
       var bad=/伴奏|翻唱|cover|live|dj|slowed|氛围|钢琴|纯音乐|karaoke/i;
       var hit=arr.find(function(a){return norm(a.name)===norm(title)&&(!artist||a.artist.join('/').indexOf(artist)>=0)&&!bad.test(a.name)})
@@ -679,15 +685,14 @@
       return url?{url:url,name:hit.name,artist:hit.artist.join('/'),via:'GD音乐台'}:null;
     }catch(e){return null}
   }
+  // 2026-12-29实测20首: injahow/qijieya Meting 1-2秒302直链全通; GD全通但单次约13秒,只作兜底且不阻塞播放; i-meto已404移除
   async function fetchCandidates(name){
     var out=[],known=hotIds[name];
     if(known){
-      var u=await gdUrl(known[0]);
-      if(u)out.push({url:u,name:name.split(' - ')[0],artist:known[1],via:'GD音乐台'});
-      // Meting备用直链(按同一原曲ID)
-      ['https://api.injahow.cn/meting/','https://api.i-meto.com/meting/api','https://api.qijieya.cn/meting/'].forEach(function(b){
-        out.push({url:b+'?server=netease&type=url&id='+known[0],name:name.split(' - ')[0],artist:known[1],via:'Meting备用'});
+      ['https://api.injahow.cn/meting/','https://api.qijieya.cn/meting/'].forEach(function(b){
+        out.push({url:b+'?server=netease&type=url&id='+known[0],name:name.split(' - ')[0],artist:known[1],via:'Meting接口'});
       });
+      out.push({gdId:known[0],name:name.split(' - ')[0],artist:known[1],via:'GD音乐台'});
       return out;
     }
     var g=await gdSearch(name);if(g)out.push(g);
@@ -713,9 +718,10 @@
     var cands=await fetchCandidates(order[cur].n);
     for(var i=0;i<cands.length;i++){
       var song=cands[i];
+      if(song.gdId&&!song.url){statusEl.textContent='备用接口也慢，正在用GD音乐台找《'+song.name+'》…';song.url=await gdUrl(song.gdId);if(!song.url)continue}
       audio.src=song.url;audio.dataset.song=order[cur].n;
       try{
-        await Promise.race([audio.play(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},12000)})]);
+        await Promise.race([audio.play(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},20000)})]);
         setPlaying(true);statusEl.textContent='正在播放原曲《'+song.name+'》- '+song.artist+'（'+song.via+'）';return;
       }catch(e){
         if(e&&e.name==='NotAllowedError'){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。';return}
