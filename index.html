@@ -119,6 +119,8 @@
   .admin .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;position:relative;z-index:1}
   .admin .row label{flex:1}
   .admin button{border:1px solid rgba(255,255,255,.3);background:rgba(56,189,248,.18);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+  #noticeEdit{width:100%;box-sizing:border-box;min-height:110px;border-radius:16px;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,36,.65);color:#fff;padding:14px;font-size:15px;line-height:1.7;resize:vertical}
+  #noticeMsg{color:#7dd3fc;font-size:13px;min-height:20px;margin-top:8px}
   .pin-badge{color:#fbbf24;font-size:12px}
   @media(max-width:640px){.vgrid{grid-template-columns:1fr}}
   #backendBtn{position:fixed;top:12px;right:12px;z-index:300;border:1px solid rgba(255,255,255,.55);background:linear-gradient(145deg,rgba(56,189,248,.85),rgba(37,99,235,.85));backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:12px 22px;cursor:pointer;font-size:16px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.45);min-height:48px}
@@ -157,7 +159,7 @@
 </head>
 <body>
 <div id="loader"><img id="loaderAvatar" alt=""><div id="loadbar"><div id="loadfill"></div></div><div id="loadpct">0%</div><div id="loadtxt">正在加载...</div></div>
-<div id="popup"><div class="box"><h3>📣 公告</h3><p>川的个人网站换上液态玻璃啦！工具链接瑶已逐个检查过，能用的点卡片直达；标「在 Muse 里打开」的在 Muse 里找瑶。</p><button id="popupOk">我知道了</button></div></div>
+<div id="popup"><div class="box"><h3>📣 公告</h3><p id="popupText">川的个人网站开张啦！这里整理了川常用的工具、薅羊毛入口和 AI 服务，点卡片直达。超级薅羊毛空间每天 09:20 自动搜集红包、外卖券和免费活动，09:30 推送，记得来领。</p><button id="popupOk">我知道了</button></div></div>
 
 <button id="backendBtn">🔐 后端</button>
 <canvas id="snow"></canvas><button id="snowBtn">❄ 雪花开</button>
@@ -177,7 +179,7 @@
   <div class="love">热爱 <span>编程</span></div>
   <div class="love-line"></div>
 
-  <div class="notice"><span class="horn">📣</span><b>公告：</b>川的个人网站开张啦！这里整理了川常用的工具、薅羊毛入口和 AI 服务，点卡片直达。超级薅羊毛空间每天 09:20 自动搜集红包、外卖券和免费活动，09:30 推送，记得来领。</div>
+  <div class="notice"><span class="horn">📣</span><b>公告：</b><span id="noticeText">川的个人网站开张啦！这里整理了川常用的工具、薅羊毛入口和 AI 服务，点卡片直达。超级薅羊毛空间每天 09:20 自动搜集红包、外卖券和免费活动，09:30 推送，记得来领。</span></div>
 
   
   <div class="panel visitor" id="visitorPanel" style="display:none">
@@ -199,6 +201,15 @@
   <div class="panel admin" id="adminPanel">
     <h2>🛠️ 后端管理</h2>
     <div class="sub">已登录。访客信息只在这里显示；工具开关/置顶设置存在这台设备浏览器。静态站为本地门禁，真权限和全站生效需后端服务器。</div><div id="visitorSlot"></div>
+    <div style="margin-top:18px;position:relative;z-index:1">
+      <h3 style="margin:0 0 8px">📣 公告编辑</h3>
+      <div class="sub">改完点保存，公告栏和公告弹窗都会显示新内容。注意：静态站限制，编辑只对当前设备浏览器生效，其他访客看到的仍是默认公告；真全站生效需以后接后端服务器。</div>
+      <textarea id="noticeEdit" maxlength="500" placeholder="输入公告内容"></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+        <button id="noticeSave">保存公告</button><button id="noticeReset">恢复默认公告</button>
+      </div>
+      <div id="noticeMsg"></div>
+    </div>
     <div id="adminList" style="margin-top:12px"></div>
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1">
       <button id="adminReset">恢复工具默认</button><button id="adminChangePwd">修改密码</button><button id="adminClear">清除本地数据</button>
@@ -311,6 +322,26 @@
       row.appendChild(pin);row.appendChild(hide);list.appendChild(row);
     });
   }
+  var DEFAULT_NOTICE='川的个人网站开张啦！这里整理了川常用的工具、薅羊毛入口和 AI 服务，点卡片直达。超级薅羊毛空间每天 09:20 自动搜集红包、外卖券和免费活动，09:30 推送，记得来领。';
+  function getNotice(){try{return localStorage.getItem('chuan_notice')||DEFAULT_NOTICE}catch(e){return DEFAULT_NOTICE}}
+  function applyNotice(){
+    var t=getNotice();
+    var n=document.getElementById('noticeText');if(n)n.textContent=t;
+    var pp=document.getElementById('popupText');if(pp)pp.textContent=t;
+    var ta=document.getElementById('noticeEdit');if(ta)ta.value=t;
+  }
+  applyNotice();
+  document.getElementById('noticeSave').onclick=function(){
+    var ta=document.getElementById('noticeEdit'),msg=document.getElementById('noticeMsg');
+    var t=ta.value.trim();
+    if(!t){msg.textContent='⚠️ 公告不能为空';return;}
+    try{localStorage.setItem('chuan_notice',t)}catch(e){}
+    applyNotice();msg.textContent='✅ 公告已保存，这台设备打开主页就能看到新公告';
+  };
+  document.getElementById('noticeReset').onclick=function(){
+    try{localStorage.removeItem('chuan_notice')}catch(e){}
+    applyNotice();document.getElementById('noticeMsg').textContent='✅ 已恢复默认公告';
+  };
   var overlay=document.getElementById('adminOverlay');
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null}}
   function openAdmin(){
@@ -321,7 +352,7 @@
     var v=document.getElementById('visitorPanel');v.style.display='block';v.classList.add('in');v.style.opacity='1';
     document.getElementById('visitorSlot').appendChild(v);
     if(window.loadVisitor)loadVisitor();
-    renderAdmin();overlay.classList.add('open');document.body.style.overflow='hidden';
+    applyNotice();renderAdmin();overlay.classList.add('open');document.body.style.overflow='hidden';
   }
   function closeAdmin(){overlay.classList.remove('open');document.body.style.overflow='';}
   async function hash(t){
@@ -368,8 +399,8 @@
   };
   document.getElementById('adminClear').onclick=function(){
     if(!confirm('清除这台设备的后端密码、工具设置和访问次数？'))return;
-    ['chuan_admin_hash','chuan_tools','chuan_visits','chuan_last'].forEach(function(k){store(k,null)});
-    sessionStorage.removeItem('chuan_admin');closeAdmin();apply();alert('已清除，下次进后端重新设密码');
+    ['chuan_admin_hash','chuan_tools','chuan_visits','chuan_last','chuan_notice'].forEach(function(k){store(k,null)});
+    sessionStorage.removeItem('chuan_admin');closeAdmin();apply();applyNotice();alert('已清除，下次进后端重新设密码');
   };
   if(new URLSearchParams(location.search).get('admin')==='1') openAdmin();
   var taps=0,timer=null;
