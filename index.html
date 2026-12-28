@@ -107,6 +107,20 @@
   #popup button{border-radius:999px;background:linear-gradient(145deg,rgba(125,211,252,.9),rgba(37,99,235,.75));
     box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 28px rgba(56,189,248,.35)}
   .card.dead{cursor:default;opacity:.92}
+
+  /* 访客信息 + 管理面板 */
+  .visitor,.admin{text-align:left}
+  .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+  .vitem{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;position:relative;z-index:1}
+  .vitem span{display:block;font-size:12px;color:#93a4bc}
+  .vitem b{display:block;margin-top:4px;font-size:15px;word-break:break-all}
+  .admin{display:none}
+  .admin.open{display:block}
+  .admin .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;position:relative;z-index:1}
+  .admin .row label{flex:1}
+  .admin button{border:1px solid rgba(255,255,255,.3);background:rgba(56,189,248,.18);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+  .pin-badge{color:#fbbf24;font-size:12px}
+  @media(max-width:640px){.vgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -128,6 +142,33 @@
 
   <div class="notice"><span class="horn">📣</span><b>公告：</b>川的个人网站开张啦！这里整理了川常用的工具、薅羊毛入口和 AI 服务，点卡片直达。超级薅羊毛空间每天 09:20 自动搜集红包、外卖券和免费活动，09:30 推送，记得来领。</div>
 
+  
+  <div class="panel visitor reveal">
+    <h2>👀 访客信息</h2>
+    <div class="sub">你这次访问的信息（浏览器端实时查询，只显示给你自己）</div>
+    <div class="vgrid">
+      <div class="vitem"><span>IP 地址</span><b id="vIp">查询中…</b></div>
+      <div class="vitem"><span>地理位置</span><b id="vGeo">查询中…</b></div>
+      <div class="vitem"><span>运营商 / 网络</span><b id="vIsp">查询中…</b></div>
+      <div class="vitem"><span>时区</span><b id="vTz">—</b></div>
+      <div class="vitem"><span>浏览器 / 设备</span><b id="vUa">—</b></div>
+      <div class="vitem"><span>屏幕 / 语言</span><b id="vScr">—</b></div>
+      <div class="vitem"><span>访问时间</span><b id="vTime">—</b></div>
+      <div class="vitem"><span>本机访问次数</span><b id="vCount">—</b></div>
+    </div>
+    <div class="sub" style="margin-top:14px">说明：本站是静态站，没有真后端，所以这里只能看到你自己的信息；站长看所有访客记录需要以后接服务器。</div>
+  </div>
+
+  <div class="panel admin" id="adminPanel">
+    <h2>🛠️ 管理面板</h2>
+    <div class="sub">本地演示版：开关/置顶工具，设置存在这台设备的浏览器里。真权限和全站生效需要后端服务器。</div>
+    <div id="adminList" style="margin-top:12px"></div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1">
+      <button id="adminReset">恢复默认</button>
+      <button id="adminClose">关闭面板</button>
+    </div>
+  </div>
+
   <div class="sec-label">热门站点</div>
   <div class="grid4">
     <a class="card dead" onclick="return false" title="在 Muse 里打开"><div class="ico">🧧</div><h3>超级薅羊毛空间</h3><p>全网红包、外卖券、免费活动每日搜集 · 在 Muse 里打开</p></a>
@@ -140,7 +181,7 @@
     <h2>站点索引</h2>
     <div class="sub">按场景快速直达 · 来源于江江</div>
 
-    <div class="cat"><h4>工具与资源</h4><div class="grid4"><a class="card" href="https://ai.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🤖</div><h3>AI 网关</h3><p>来源于江江 · 多模型聚合，OpenAI 兼容接口</p></a><a class="card" href="https://pan.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🔍</div><h3>PanSou搜索</h3><p>来源于江江 · 资源搜索聚合</p></a><a class="card" href="https://pan2.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">💾</div><h3>网盘搜索</h3><p>来源于江江 · 夸克/阿里/百度/迅雷一搜即得</p></a><a class="card" href="https://img.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🖼️</div><h3>图床</h3><p>来源于江江 · 图片上传与存储 · 需登录</p></a><a class="card" href="https://win.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🖥️</div><h3>装机站</h3><p>来源于江江 · PE 装机 / 系统镜像 / 装机工具</p></a><a class="card" href="https://jx.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🎬</div><h3>短视频去水印</h3><p>来源于江江 · 常见平台去水印工具</p></a><a class="card" href="https://github.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🐙</div><h3>GitHub 加速</h3><p>来源于江江 · 测速选最快线路加速下载</p></a><a class="card" href="https://box.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">📦</div><h3>无人仓库</h3><p>来源于江江 · 书源、音源、订阅自助获取</p></a></div></div><div class="cat"><h4>资源与下载</h4><div class="grid4"><a class="card" href="https://ysk.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">📺</div><h3>影视库</h3><p>来源于江江 · 影视资源库 · 注册需内测码</p></a><a class="card" href="https://tv.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🎞️</div><h3>影视软件下载</h3><p>来源于江江 · 影视相关软件资源</p></a><a class="card" href="https://acg.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🌸</div><h3>ACG 资源页</h3><p>来源于江江 · 动漫游戏相关资源</p></a><a class="card" href="https://yp.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">☁️</div><h3>云盘储存地</h3><p>来源于江江 · 常用资源与下载集合</p></a></div></div><div class="cat"><h4>娱乐与账号</h4><div class="grid4"><a class="card" href="https://shua.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">👣</div><h3>刷呗</h3><p>来源于江江 · 刷步数 + QQ音乐会员时长 · 需注册码注册</p></a><a class="card" href="https://qqnc.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🌾</div><h3>QQ农场助手</h3><p>来源于江江 · QQ农场自动化管理 · 需登录</p></a><a class="card" href="https://key.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🔑</div><h3>注册码领取</h3><p>来源于江江 · 注册码自助领取</p></a><a class="card" href="https://yy.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🎵</div><h3>网易云音源</h3><p>来源于江江 · 来源于江江 · 音源代理 wy.江江.com:8080，注册页点这里</p></a></div></div><div class="banner">
+    <div class="cat"><h4>工具与资源</h4><div class="grid4"><a class="card" href="https://ai.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🤖</div><h3>AI 网关</h3><p>来源于江江 · 多模型聚合，OpenAI 兼容接口</p></a><a class="card" href="https://pan.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🔍</div><h3>PanSou搜索</h3><p>来源于江江 · 资源搜索聚合</p></a><a class="card" href="https://pan2.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">💾</div><h3>网盘搜索</h3><p>来源于江江 · 夸克/阿里/百度/迅雷一搜即得</p></a><a class="card" href="https://img.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🖼️</div><h3>图床</h3><p>来源于江江 · 图片上传与存储 · 需登录</p></a><a class="card" href="https://win.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🖥️</div><h3>装机站</h3><p>来源于江江 · PE 装机 / 系统镜像 / 装机工具</p></a><a class="card" href="https://jx.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🎬</div><h3>短视频去水印</h3><p>来源于江江 · 常见平台去水印工具</p></a><a class="card" href="https://github.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🐙</div><h3>GitHub 加速</h3><p>来源于江江 · 测速选最快线路加速下载</p></a><a class="card" href="https://box.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">📦</div><h3>无人仓库</h3><p>来源于江江 · 书源、音源、订阅自助获取</p></a></div></div><div class="cat"><h4>资源与下载</h4><div class="grid4"><a class="card" href="https://ysk.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">📺</div><h3>影视库</h3><p>来源于江江 · 影视资源库 · 注册需内测码</p></a><a class="card" href="https://tv.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🎞️</div><h3>影视软件下载</h3><p>来源于江江 · 影视相关软件资源</p></a><a class="card" href="https://acg.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🌸</div><h3>ACG 资源页</h3><p>来源于江江 · 动漫游戏相关资源</p></a><a class="card" href="https://yp.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">☁️</div><h3>云盘储存地</h3><p>来源于江江 · 常用资源与下载集合</p></a></div></div><div class="cat"><h4>娱乐与账号</h4><div class="grid4"><a class="card" href="https://shua.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">👣</div><h3>刷呗</h3><p>来源于江江 · 刷步数 + QQ音乐会员时长 · 需注册码注册</p></a><a class="card" href="https://qqnc.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🌾</div><h3>QQ农场助手</h3><p>来源于江江 · QQ农场自动化管理 · 需登录</p></a><a class="card" href="https://key.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🔑</div><h3>注册码领取</h3><p>来源于江江 · 注册码自助领取</p></a><a class="card" href="https://yy.xn--9swa.com" target="_blank" rel="noopener"><div class="ico">🎵</div><h3>网易云音源</h3><p>来源于江江 · 来源于江江 · 音源代理 wy.江江.com:8080，注册页点这里</p></a></div></div><div class="cat"><h4>好用工具 · GitHub 精选</h4><div class="grid4"><a class="card" href="https://it-tools.tech" target="_blank" rel="noopener"><div class="ico">🧰</div><h3>IT Tools</h3><p>GitHub 开源 CorentinTh/it-tools · 编码/加密/转换等几十个小工具</p></a><a class="card" href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener"><div class="ico">👨‍🍳</div><h3>CyberChef</h3><p>GitHub 开源 GCHQ/CyberChef · 数据编解码加密瑞士军刀</p></a><a class="card" href="https://excalidraw.com" target="_blank" rel="noopener"><div class="ico">✏️</div><h3>Excalidraw</h3><p>GitHub 开源 excalidraw · 手绘风白板画图</p></a><a class="card" href="https://squoosh.app" target="_blank" rel="noopener"><div class="ico">🗜️</div><h3>Squoosh</h3><p>GitHub 开源 GoogleChromeLabs/squoosh · 图片压缩</p></a><a class="card" href="https://cobalt.tools" target="_blank" rel="noopener"><div class="ico">⬇️</div><h3>cobalt</h3><p>GitHub 开源 imputnet/cobalt · 视频音频下载</p></a><a class="card" href="https://www.photopea.com" target="_blank" rel="noopener"><div class="ico">🎨</div><h3>Photopea</h3><p>在线 PS，打开就能修图做图</p></a></div></div><div class="banner">
       <div class="dot"></div>
       <div>
         <h3>瑶在线中</h3>
@@ -170,6 +211,79 @@
   } fill.style.width=pct+'%'; txt.textContent=Math.floor(pct)+'%'; },130);
   document.getElementById('popupOk').onclick=function(){popup.style.display='none'};
   document.querySelectorAll('.card,.cat,.notice,.panel,footer,.tags,.love').forEach(function(el){el.classList.add('reveal')});
+})();
+</script>
+
+<script>
+(function(){
+  // 本机计数
+  var n=parseInt(localStorage.getItem('chuan_visits')||'0')+1;
+  localStorage.setItem('chuan_visits',n);
+  var last=localStorage.getItem('chuan_last')||'第一次来';
+  document.getElementById('vCount').textContent='第 '+n+' 次（上次：'+last+'）';
+  var now=new Date();
+  document.getElementById('vTime').textContent=now.toLocaleString('zh-CN');
+  localStorage.setItem('chuan_last',now.toLocaleString('zh-CN'));
+  document.getElementById('vTz').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone||'未知';
+  document.getElementById('vUa').textContent=navigator.userAgent;
+  document.getElementById('vScr').textContent=screen.width+'×'+screen.height+' · '+navigator.language+' · '+(navigator.onLine?'在线':'离线');
+  function set(ip,geo,isp){document.getElementById('vIp').textContent=ip||'查不到';
+    document.getElementById('vGeo').textContent=geo||'查不到';
+    document.getElementById('vIsp').textContent=isp||'查不到';}
+  fetch('https://ipwho.is/').then(function(r){return r.json()}).then(function(d){
+    if(!d.success) throw 0;
+    set(d.ip,[d.country,d.region,d.city].filter(Boolean).join(' '),
+      (d.connection&&(d.connection.isp||d.connection.org))||'');
+  }).catch(function(){
+    fetch('https://ipapi.co/json/').then(function(r){return r.json()}).then(function(d){
+      set(d.ip,[d.country_name,d.region,d.city].filter(Boolean).join(' '),d.org);
+    }).catch(function(){
+      fetch('https://api.ipify.org?format=json').then(function(r){return r.json()})
+      .then(function(d){set(d.ip,'地理查询失败','网络查询失败')})
+      .catch(function(){set('查询失败（可能被拦截）','—','—')});
+    });
+  });
+
+  // 工具开关/置顶（localStorage）
+  var cards=[].slice.call(document.querySelectorAll('.cat .card, .grid4 > .card'));
+  cards.forEach(function(c,i){var t=c.querySelector('h3');c.dataset.tool=t?t.textContent.trim():'tool'+i;});
+  function load(){try{return JSON.parse(localStorage.getItem('chuan_tools')||'{}')}catch(e){return{}}}
+  function save(o){localStorage.setItem('chuan_tools',JSON.stringify(o))}
+  function apply(){
+    var o=load();
+    cards.forEach(function(c){
+      var st=o[c.dataset.tool]||{};
+      c.style.display=st.hide?'none':'';
+      c.style.order=st.pin?'-1':'';
+      var b=c.querySelector('.pin-badge');
+      if(st.pin&&!b){b=document.createElement('div');b.className='pin-badge';b.textContent='📌 置顶';c.appendChild(b);}
+      if(!st.pin&&b)b.remove();
+    });
+  }
+  apply();
+  var panel=document.getElementById('adminPanel'),list=document.getElementById('adminList');
+  function renderAdmin(){
+    var o=load();list.innerHTML='';
+    cards.forEach(function(c){
+      var name=c.dataset.tool,st=o[name]||{};
+      var row=document.createElement('div');row.className='row';
+      row.innerHTML='<label>'+name+'</label>';
+      var hide=document.createElement('button');hide.textContent=st.hide?'显示':'隐藏';
+      hide.onclick=function(){o[name]=o[name]||{};o[name].hide=!o[name].hide;save(o);apply();renderAdmin();};
+      var pin=document.createElement('button');pin.textContent=st.pin?'取消置顶':'置顶';
+      pin.onclick=function(){o[name]=o[name]||{};o[name].pin=!o[name].pin;save(o);apply();renderAdmin();};
+      row.appendChild(pin);row.appendChild(hide);list.appendChild(row);
+    });
+  }
+  function openAdmin(){panel.classList.add('open');renderAdmin();panel.scrollIntoView({behavior:'smooth'});}
+  if(new URLSearchParams(location.search).get('admin')==='1') openAdmin();
+  var taps=0,timer=null;
+  document.querySelector('h1').addEventListener('click',function(){
+    taps++;clearTimeout(timer);timer=setTimeout(function(){taps=0},1500);
+    if(taps>=5){taps=0;openAdmin();}
+  });
+  document.getElementById('adminClose').onclick=function(){panel.classList.remove('open')};
+  document.getElementById('adminReset').onclick=function(){localStorage.removeItem('chuan_tools');apply();renderAdmin();};
 })();
 </script>
 </body>
