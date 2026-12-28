@@ -201,7 +201,7 @@
 
 <button id="backendBtn">🔐 后端</button>
 <canvas id="snow"></canvas><button id="snowBtn">❄ 雪花开</button>
-<div id="music"><div id="mPanel"><h4>🎵 抖音热歌 · 每日更新</h4><div class="msub" id="musicInfo">今日热歌加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mDouyin">去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button></div><div class="msub" id="musicStatus" style="margin-top:8px">小网站接口站内播原曲，播不了点抖音/QQ听原版，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
+<div id="music"><div id="mPanel"><h4>🎵 抖音热歌 · 每日更新</h4><div class="msub" id="musicInfo">今日热歌加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mDouyin">去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button></div><div id="neteaseBox" style="margin-top:8px;border-radius:14px;overflow:hidden"><div class="msub">网易云官方播放器（点小球展开后自动播放）</div><iframe id="neteaseFrame" title="网易云官方播放器" width="100%" height="86" frameborder="0" allow="autoplay" loading="lazy"></iframe></div><div class="msub" id="musicStatus" style="margin-top:8px">小网站接口站内播原曲，播不了点抖音/QQ听原版，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
 <div id="loginBox"><div class="box"><h3 id="loginTitle">🔐 后端登录</h3><p style="color:#c4d2f2;font-size:13px;line-height:1.6" id="loginHint">只有站长川能进。密码只存在这台设备浏览器（哈希），静态站是本地门禁，真后端权限需以后接服务器。</p><div class="pwdwrap"><input type="password" id="loginPwd" placeholder="管理员密码（至少6位）" autocomplete="current-password"><button type="button" id="togglePwd">显示</button></div><div class="pwdwrap" id="confirmWrap" style="display:none"><input type="password" id="loginPwd2" placeholder="再输入一次确认密码" autocomplete="new-password"></div><div id="loginMsg"></div><button class="go" id="loginGo">登录</button><button class="cancel" id="loginCancel">取消</button></div></div>
 <div id="adminOverlay" style="display:none"><div class="inner" id="adminSlot"></div></div>
 <div class="wrap">
@@ -567,7 +567,14 @@
   function isLocal(){return localTracks.length>0}
   function cleanName(n){return n.replace(/\.[^.]+$/,'')}
   function curName(){return isLocal()?cleanName(localTracks[localCur].name):order[cur].n}
-  function show(){
+  var neteaseIds={'失心 - 张真源':'3676572357','白日梦醒 - 陈小春':'3464770835','甲乙丙丁':'3399839173','如果爱忘了':'285321','美好予你':'1981227265'};
+  function updateNetease(){
+    var f=document.getElementById('neteaseFrame');if(!f)return;
+    var id=isLocal()?'3676572357':(neteaseIds[order[cur].n]||'3676572357');
+    var src='https://music.163.com/outchain/player?type=2&id='+id+'&auto=1&height=66';
+    if(f.dataset.src!==src){f.dataset.src=src;f.src=src}
+  }
+  function show(){updateNetease();
     if(isLocal())info.textContent='我的音乐《'+cleanName(localTracks[localCur].name)+'》（你上传的 · 共'+localTracks.length+'首，第'+(localCur+1)+'首）';
     else info.textContent=ds+' 今日热歌《'+order[cur].n+'》（榜单2026-12-28 · 共20首，第'+(cur+1)+'首）';
   }
