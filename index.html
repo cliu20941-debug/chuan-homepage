@@ -261,7 +261,7 @@
 
 <button id="backendBtn">🔐 后端</button>
 <canvas id="snow"></canvas><button id="snowBtn">❄ 雪花开</button>
-<div id="music"><div id="mPanel"><h4>🎵 抖音热歌 · 每日更新</h4><div class="msub" id="musicInfo">今日热歌加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mDouyin">去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button></div><div id="neteaseBox" style="margin-top:8px;border-radius:14px;overflow:hidden"><div class="msub">网易云官方播放器（点小球展开后自动播放）</div><iframe id="neteaseFrame" title="网易云官方播放器" width="100%" height="86" frameborder="0" allow="autoplay" loading="lazy"></iframe></div><div class="msub" id="musicStatus" style="margin-top:8px">小网站接口站内播原曲，播不了点抖音/QQ听原版，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
+<div id="music"><div id="mPanel"><h4>🎵 抖音热歌 · 每日更新</h4><div class="msub" id="musicInfo">今日热歌加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mDouyin">去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button></div><div id="neteaseBox" style="margin-top:8px;border-radius:14px;overflow:hidden"><div class="msub">网易云官方播放器（备用，点播放听）</div><iframe id="neteaseFrame" title="网易云官方播放器" width="100%" height="86" frameborder="0" allow="autoplay" loading="lazy"></iframe></div><div class="msub" id="musicStatus" style="margin-top:8px">免费音乐接口站内播原曲，播不了自动换备用接口，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
 <div id="loginBox"><div class="box"><h3 id="loginTitle">🔐 后端登录</h3><p style="color:#c4d2f2;font-size:13px;line-height:1.6" id="loginHint">只有站长川能进。密码只存在这台设备浏览器（哈希），静态站是本地门禁，真后端权限需以后接服务器。</p><div class="pwdwrap"><input type="password" id="loginPwd" placeholder="管理员密码（至少6位）" autocomplete="current-password"><button type="button" id="togglePwd">显示</button></div><div class="pwdwrap" id="confirmWrap" style="display:none"><input type="password" id="loginPwd2" placeholder="再输入一次确认密码" autocomplete="new-password"></div><div id="loginMsg"></div><button class="go" id="loginGo">登录</button><button class="cancel" id="loginCancel">取消</button></div></div>
 <div id="adminOverlay" style="display:none"><div class="inner" id="adminSlot"></div></div>
 <div class="wrap">
@@ -425,9 +425,9 @@
     +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><label style="border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 16px;cursor:pointer;background:rgba(255,255,255,.14)">上传音乐（可多选）<input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple style="display:none"></label>'
     +'<button id="musicClearAll">清空上传的音乐</button></div>'
     +'<div id="musicMsg" class="sub" style="margin-top:8px"></div><div id="musicList" style="margin-top:8px"></div></div>'
-    +'<div style="margin-top:22px;position:relative;z-index:1"><h3 style="margin:0 0 8px">🎧 音乐接口 API（预留）</h3>'
-    +'<div class="sub">川找到音乐接口后把地址发给瑶配置；也可以先把接口地址填这里保存（只存这台设备），瑶下次按这个地址接播放器。</div>'
-    +'<input type="text" id="musicApiUrl" placeholder="音乐API地址（https://...，等川发来再配）">'
+    +'<div style="margin-top:22px;position:relative;z-index:1"><h3 style="margin:0 0 8px">🎧 音乐接口 API（已接入免费接口）</h3>'
+    +'<div class="sub">默认已接入 GD音乐台免费接口（music-api.gdstudio.xyz，免绑卡）+ Meting 备用接口播抖音热歌原曲。想换接口把 GD 格式接口地址（.../api.php）填这里保存（只存这台设备），清空恢复默认。</div>'
+    +'<input type="text" id="musicApiUrl" placeholder="自定义音乐API地址（留空用默认免费接口）">'
     +'<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button id="musicApiSave">保存音乐API地址</button></div><div id="musicApiMsg" class="sub" style="margin-top:8px"></div></div>'
     +'<div id="adminList" style="margin-top:12px"></div>'
     +'<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1"><button id="adminReset">恢复工具默认</button><button id="adminChangePwd">修改密码</button><button id="adminClear">清除本地数据</button></div></div>';
@@ -496,7 +496,7 @@
     })();
     // 音乐API预留绑定
     (function(){var inp=document.getElementById('musicApiUrl'),m=document.getElementById('musicApiMsg');try{inp.value=localStorage.getItem('chuan_music_api')||''}catch(e){}
-      document.getElementById('musicApiSave').onclick=function(){var v=inp.value.trim();try{if(v)localStorage.setItem('chuan_music_api',v);else localStorage.removeItem('chuan_music_api')}catch(e){}m.textContent=v?'✅ 音乐API地址已保存，把地址也发给瑶就能接播放器':'已清空音乐API地址'};})();
+      document.getElementById('musicApiSave').onclick=function(){var v=inp.value.trim();try{if(v)localStorage.setItem('chuan_music_api',v);else localStorage.removeItem('chuan_music_api')}catch(e){}m.textContent=v?'✅ 已保存，刷新页面后播放器按这个接口播（清空恢复默认免费接口）':'已清空音乐API地址'};})();
     // 音乐上传绑定（IndexedDB，登录后才生成）
     (function(){
       var msg=document.getElementById('musicMsg'),listEl=document.getElementById('musicList');
@@ -638,7 +638,7 @@
   function updateNetease(){
     var f=document.getElementById('neteaseFrame');if(!f)return;
     var id=isLocal()?'3676572357':(neteaseIds[order[cur].n]||'3676572357');
-    var src='https://music.163.com/outchain/player?type=2&id='+id+'&auto=1&height=66';
+    var src='https://music.163.com/outchain/player?type=2&id='+id+'&auto=0&height=66';
     if(f.dataset.src!==src){f.dataset.src=src;f.src=src}
   }
   function show(){updateNetease();
@@ -648,16 +648,50 @@
   show();
   ball.onclick=function(e){e.stopPropagation();musicBox.classList.toggle('open')};
   function setPlaying(on){ball.classList.toggle('spin',on);playBtn.textContent=on?'⏸ 暂停':'▶ 播放'}
-  async function fetchSong(name){
-    for(var attempt=0;attempt<3;attempt++){
+  // 免费音乐API：GD音乐台(music-api.gdstudio.xyz,免绑卡,50次/5分钟)为主，Meting公共实例兜底
+  // 热歌已逐首核对网易云原曲ID，播放时按ID取直链，避免搜到翻唱/伴奏冒充
+  var hotIds={'失心 - 张真源':['3676572357','张真源'],'白日梦醒 - 陈小春':['3464770835','周太初'],'甲乙丙丁':['3399839173','李佳薇'],'如果爱忘了':['285321','戚薇'],'美好予你':['1981227265','旺仔小乔'],'人生怎么选都有遗憾':['2153119154','清凉一夏'],'还是错过他':['2736591718','王晴'],'不要忘记我爱你':['32507737','张碧晨'],'海屿你':['1973665667','马也_Crabbit'],'一个人想着一个人':['25714102','曾沛慈'],'座位':['2674096278','于冬然'],'少一点天份':['29790225','孙盛希'],'隔着月亮':['2640689415','古云飞'],'承认':['308150','辛晓琪'],'怎敌':['2026587305','小时姑娘'],'不在':['541511427','韩安旭'],'失眠了':['3347295437','吴琳珂Moske'],'Peach':['3443425551','BLFISH'],'解药':['3463306214','项睿娴'],'冬叶':['3676230147','刘思鉴']};
+  function musicApiBase(){
+    try{var v=(localStorage.getItem('chuan_music_api')||'').trim();if(v&&/^https:\/\//.test(v))return v.replace(/\?.*$/,'')}catch(e){}
+    return 'https://music-api.gdstudio.xyz/api.php';
+  }
+  async function gdUrl(id){
+    for(var br of [320,128]){
       try{
-        var r=await fetch('https://api.qijieya.cn/meting/?server=netease&type=search&id='+encodeURIComponent(name));
-        var arr=await r.json();
-        if(arr&&arr.length&&arr[0].url)return arr[0];
+        var r=await fetch(musicApiBase()+'?types=url&source=netease&id='+id+'&br='+br);
+        var d=await r.json();
+        if(d&&d.url&&d.br>0)return d.url;
       }catch(e){}
-      await new Promise(function(res){setTimeout(res,1500)});
     }
     return null;
+  }
+  function norm(t){return (t||'').toLowerCase().replace(/[\s\(\)（）\[\]【】\-_·]/g,'')}
+  async function gdSearch(name){
+    var parts=name.split(' - '),title=parts[0],artist=parts[1]||'';
+    try{
+      var r=await fetch(musicApiBase()+'?types=search&source=netease&name='+encodeURIComponent(name)+'&count=10&pages=1');
+      var arr=await r.json();if(!arr||!arr.length)return null;
+      var bad=/伴奏|翻唱|cover|live|dj|slowed|氛围|钢琴|纯音乐|karaoke/i;
+      var hit=arr.find(function(a){return norm(a.name)===norm(title)&&(!artist||a.artist.join('/').indexOf(artist)>=0)&&!bad.test(a.name)})
+        ||arr.find(function(a){return norm(a.name).indexOf(norm(title))===0&&(!artist||a.artist.join('/').indexOf(artist)>=0)&&!bad.test(a.name)});
+      if(!hit)return null;
+      var url=await gdUrl(hit.url_id||hit.id);
+      return url?{url:url,name:hit.name,artist:hit.artist.join('/'),via:'GD音乐台'}:null;
+    }catch(e){return null}
+  }
+  async function fetchCandidates(name){
+    var out=[],known=hotIds[name];
+    if(known){
+      var u=await gdUrl(known[0]);
+      if(u)out.push({url:u,name:name.split(' - ')[0],artist:known[1],via:'GD音乐台'});
+      // Meting备用直链(按同一原曲ID)
+      ['https://api.injahow.cn/meting/','https://api.i-meto.com/meting/api','https://api.qijieya.cn/meting/'].forEach(function(b){
+        out.push({url:b+'?server=netease&type=url&id='+known[0],name:name.split(' - ')[0],artist:known[1],via:'Meting备用'});
+      });
+      return out;
+    }
+    var g=await gdSearch(name);if(g)out.push(g);
+    return out;
   }
   async function playCurrent(){
     show();
@@ -673,14 +707,22 @@
       catch(e){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。'}
       return;
     }
-    if(audio.src&&audio.dataset.song===order[cur].n){try{await audio.play();setPlaying(true)}catch(e){}return}
+    if(audio.src&&audio.dataset.song===order[cur].n&&!audio.paused){setPlaying(true);return}
+    if(audio.src&&audio.dataset.song===order[cur].n){try{await audio.play();setPlaying(true);return}catch(e){if(e&&e.name==='NotAllowedError'){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。';return}}}
     statusEl.textContent='正在找《'+order[cur].n+'》原曲…';playBtn.textContent='⏳ 查找中';
-    var song=await fetchSong(order[cur].n);
-    if(!song){setPlaying(false);statusEl.textContent='这首小网站接口暂时播不了，点「去抖音听原曲」或「QQ音乐搜歌」听原版。也可以进后端上传你自己的歌。';return}
-    audio.src=song.url;audio.dataset.song=order[cur].n;
-    if(song.pic){cover.src=song.pic;cover.style.display='block'}
-    try{await audio.play();setPlaying(true);statusEl.textContent='正在播放原曲《'+song.name+'》- '+song.artist}
-    catch(e){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。'}
+    var cands=await fetchCandidates(order[cur].n);
+    for(var i=0;i<cands.length;i++){
+      var song=cands[i];
+      audio.src=song.url;audio.dataset.song=order[cur].n;
+      try{
+        await Promise.race([audio.play(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},12000)})]);
+        setPlaying(true);statusEl.textContent='正在播放原曲《'+song.name+'》- '+song.artist+'（'+song.via+'）';return;
+      }catch(e){
+        if(e&&e.name==='NotAllowedError'){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。';return}
+        audio.pause();audio.removeAttribute('src');delete audio.dataset.song;
+      }
+    }
+    setPlaying(false);statusEl.textContent='这首接口暂时播不了，点「去抖音听原曲」或「QQ音乐搜歌」听原版。也可以进后端上传你自己的歌。';
   }
   function tryPlay(){
     if(!audio.paused){audio.pause();setPlaying(false);return}
