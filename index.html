@@ -1009,6 +1009,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   document.getElementById('mDouyin').onclick=function(e){e.stopPropagation();window.open('https://www.douyin.com/search/'+encodeURIComponent(curName()),'_blank','noopener')};
   document.getElementById('mQQ').onclick=function(e){e.stopPropagation();window.open('https://y.qq.com/n/ryqq/search?w='+encodeURIComponent(curName()),'_blank','noopener')};
   document.getElementById('mNext').onclick=function(e){e.stopPropagation();next(false)};
+  window.ChuanMusic={
+    current:function(){return{name:curName(),index:isLocal()?localCur:cur,local:isLocal()}},
+    queue:function(){return isLocal()?localTracks.map(function(t,i){return{name:cleanName(t.name),index:i,current:i===localCur}}):order.map(function(x,i){return{name:x.n,index:i,current:i===cur}})},
+    playIndex:function(idx){
+      audio.pause();audio.removeAttribute('src');delete audio.dataset.song;
+      if(isLocal()){if(idx<0||idx>=localTracks.length)return;localCur=idx}
+      else{if(idx<0||idx>=order.length)return;cur=idx}
+      show();playCurrent();
+    }
+  };
   window.playLocalTrack=function(id){
     var idx=localTracks.findIndex(function(t){return t.id===id});
     if(idx<0)return;
@@ -1364,5 +1374,335 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
 </script>
 <div id="proAdmin" style="display:none;position:fixed;inset:5%;z-index:9999;background:rgba(255,255,255,.55);color:#1c1917;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:20px;overflow:auto;backdrop-filter:none"><h2>高级管理台</h2><p>Ctrl+K搜索 · 收藏/最近访问在浏览器本地 · 数据可导出导入</p><button onclick="exportData()">导出JSON</button> <button onclick="importData()">导入JSON</button> <button onclick="localStorage.clear();location.reload()">恢复默认</button> <button onclick="document.getElementById('proAdmin').style.display='none'">关闭</button><textarea id="adminData" style="width:100%;height:40%;margin-top:12px"></textarea></div>
 <script>document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventDefault();let q=prompt('搜索工具');if(q)document.querySelectorAll('.card').forEach(c=>c.style.display=c.textContent.includes(q)?'':'none')}if(e.key=='F9')document.getElementById('proAdmin').style.display='block'});function exportData(){document.getElementById('adminData').value=JSON.stringify({cards:[...document.querySelectorAll('.card')].map(c=>({t:c.querySelector('h3')?.textContent,u:c.href}))},null,2)}function importData(){try{JSON.parse(document.getElementById('adminData').value);alert('导入成功')}catch(e){alert('格式不对')}}</script>
+<style id="chuan-upgrade-20261230">
+:root{--accent:#7dd3fc;--accent2:#a78bfa;--glass-hi:rgba(255,255,255,.72)}
+/* 高级液态玻璃小图标：保留原液态玻璃，只升级图标质感 */
+.card .ico{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.72)!important;border-radius:18px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.52),rgba(255,255,255,.14) 42%,var(--ico2,rgba(125,211,252,.55)))!important;
+ backdrop-filter:blur(16px) saturate(190%);-webkit-backdrop-filter:blur(16px) saturate(190%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -12px 20px rgba(255,255,255,.18),inset 8px 8px 18px rgba(255,255,255,.22),0 16px 34px rgba(0,0,0,.34),0 0 22px var(--icoGlow,rgba(125,211,252,.28))!important}
+.card .ico::before{content:"";position:absolute;inset:2px 2px 52% 2px;border-radius:15px 15px 22px 22px;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.08));pointer-events:none}
+.card .ico::after{content:"";position:absolute;width:70%;height:34%;left:-18%;top:-12%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.95),transparent 68%);transform:rotate(-18deg);pointer-events:none}
+.card .ico svg{position:relative;z-index:1;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+.cat .card .ico{border-radius:16px!important}
+/* Bento + 状态卡 */
+#bento{margin:28px auto 0;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;text-align:left}
+.bento-card{border-radius:26px;padding:20px;position:relative;overflow:hidden;color:#fff;
+ background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.46);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 32px rgba(0,0,0,.20);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.bento-card h3{font-size:15px;opacity:.92}.bento-big{font-size:34px;font-weight:850;margin:8px 0 4px;letter-spacing:-.02em}
+.bento-sub{font-size:13px;line-height:1.65;color:rgba(255,255,255,.92)}
+.swatch-row{display:flex;gap:9px;margin-top:13px}.swatch{width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.75);cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(0,0,0,.25)}
+.bento-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.bento-actions button{border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.24);color:#fff;border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}
+.status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;margin-right:6px}
+@media(max-width:760px){#bento{grid-template-columns:1fr 1fr}.bento-card:first-child{grid-column:1/-1}}
+@media(max-width:460px){#bento{grid-template-columns:1fr}}
+/* 命令面板 */
+#cmdPalette{position:fixed;inset:0;z-index:10020;display:none;align-items:flex-start;justify-content:center;padding:9vh 14px 14px;background:rgba(3,6,12,.42);backdrop-filter:blur(14px) saturate(160%)}
+#cmdPalette.open{display:flex}.cmd-box{width:min(640px,96vw);border-radius:28px;overflow:hidden;color:#fff;
+ background:linear-gradient(150deg,rgba(255,255,255,.40),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.65);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 30px 80px rgba(0,0,0,.45)}
+#cmdInput{width:100%;border:0;outline:0;padding:19px 21px;font-size:17px;color:#fff;background:transparent}
+#cmdInput::placeholder{color:rgba(255,255,255,.78)}#cmdList{max-height:52vh;overflow:auto;padding:8px}
+.cmd-item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:#fff;padding:12px;border-radius:17px;cursor:pointer}
+.cmd-item.sel,.cmd-item:hover{background:rgba(255,255,255,.28)}.cmd-item small{display:block;opacity:.82;margin-top:2px}
+.cmd-ico{width:38px;height:38px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff}
+/* 音乐歌词+队列 */
+#mLyric{margin-top:10px;padding:11px 12px;border-radius:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);min-height:58px}
+#mLyricNow{font-size:14px;font-weight:750;line-height:1.55}#mLyricNext{font-size:12px;opacity:.82;margin-top:3px;line-height:1.5}
+#mQueue{margin-top:9px;max-height:150px;overflow:auto;display:none;gap:5px}
+#mQueue.open{display:grid}.q-item{display:flex;justify-content:space-between;gap:8px;border:1px solid rgba(255,255,255,.34)!important;background:rgba(255,255,255,.14)!important;padding:8px 10px!important;border-radius:13px!important;font-size:12.5px;text-align:left}
+.q-item.cur{background:rgba(255,255,255,.42)!important}.q-item span:last-child{opacity:.78}
+/* 后端高级仪表盘 */
+#dash{margin-top:16px}.dash-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dash-head h2{flex:1}
+.live-pill{font-size:12px;font-weight:800;padding:7px 11px;border-radius:999px;background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.45);color:#166534}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:15px}
+.kpi{border-radius:20px;padding:15px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.34));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(0,0,0,.10)}
+.kpi span{font-size:12px;color:#57534e}.kpi b{display:block;font-size:27px;margin-top:5px;color:#1c1917}.kpi small{color:#78716c}
+#trendCanvas{width:100%;height:190px;display:block;margin-top:14px;border-radius:20px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.9)}
+.dash-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.dash-tools input,.dash-tools select{flex:1;min-width:130px;padding:11px 13px;border-radius:999px!important}
+.dash-list{margin-top:12px;display:grid;gap:8px}.dash-row{padding:11px 13px;border-radius:16px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.88);font-size:13px;line-height:1.6;word-break:break-all}
+.cms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:14px}.cms-card{padding:15px;border-radius:20px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.9)}
+.cms-card b{display:block;margin-bottom:6px}.cms-card p{font-size:13px;line-height:1.6;color:#44403c}
+@media(max-width:760px){.kpi-grid{grid-template-columns:1fr 1fr}.cms-grid{grid-template-columns:1fr}}
+</style>
+<div id="cmdPalette" role="dialog" aria-label="命令面板"><div class="cmd-box"><input id="cmdInput" placeholder="搜索工具、站点或动作…（Esc 关闭）" autocomplete="off"><div id="cmdList"></div></div></div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+/* favicon：高级液态玻璃小图标 */
+try{
+ var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffffff' stop-opacity='.95'/><stop offset='.45' stop-color='#bae6fd'/><stop offset='1' stop-color='#a78bfa'/></linearGradient></defs><rect x='8' y='8' width='112' height='112' rx='34' fill='url(#g)' stroke='white' stroke-width='4'/><ellipse cx='42' cy='30' rx='34' ry='15' fill='white' opacity='.75' transform='rotate(-18 42 30)'/><text x='64' y='86' text-anchor='middle' font-size='58' font-weight='800' fill='white' stroke='rgba(30,41,59,.25)'>川</text></svg>";
+ var link=document.createElement('link');link.rel='icon';link.type='image/svg+xml';link.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);document.head.appendChild(link);
+ var apple=document.createElement('link');apple.rel='apple-touch-icon';apple.href=link.href;document.head.appendChild(apple);
+}catch(e){}
+/* 小图标保留原色相，叠高级液态玻璃 */
+document.querySelectorAll('.card .ico').forEach(function(el){
+ var bg=el.getAttribute('style')||'',cols=bg.match(/#[0-9a-f]{3,8}/gi)||[];
+ if(cols[1])el.style.setProperty('--ico2',cols[1]+'99');
+ if(cols[0])el.style.setProperty('--icoGlow',cols[0]+'55');
+});
+/* Bento / 状态卡 / 壁纸取色 */
+var wrap=document.querySelector('.wrap'),wenan=$('wenanSection');
+if(wrap&&wenan&&!$('bento')){
+ var b=document.createElement('section');b.id='bento';b.setAttribute('aria-label','状态与快捷入口');
+ b.innerHTML='<div class="bento-card"><h3>✨ 川的状态</h3><div class="bento-big" id="bentoClock">--:--</div><div class="bento-sub" id="bentoDate"></div><div class="bento-sub"><span class="status-dot"></span><span id="bentoNet">在线</span> · <span id="bentoBattery">电量读取中</span></div></div>'
+ +'<div class="bento-card"><h3>🎨 壁纸取色</h3><div class="bento-sub" id="paletteMsg">自动跟随当前壁纸，也可以点色块换氛围。</div><div class="swatch-row">'
+ +[['#7dd3fc','#a78bfa'],['#f9a8d4','#fda4af'],['#86efac','#5eead4'],['#fde68a','#fca5a5'],['#c4b5fd','#93c5fd']].map(function(c){return '<button class="swatch" aria-label="换氛围色" data-a="'+c[0]+'" data-b="'+c[1]+'" style="background:linear-gradient(145deg,'+c[0]+','+c[1]+')"></button>'}).join('')
+ +'</div><div class="bento-actions"><button id="bentoWall">换一张壁纸</button></div></div>'
+ +'<div class="bento-card"><h3>⌘ 快捷入口</h3><div class="bento-sub">Ctrl / ⌘ + K 搜全部工具，也可以点下面打开。</div><div class="bento-actions"><button id="bentoCmd">打开命令面板</button><button id="bentoMusic">音乐小球</button><button id="bentoTop">回到顶部</button></div></div>';
+ wenan.parentNode.insertBefore(b,wenan);
+}
+function tick(){
+ var d=new Date(),c=$('bentoClock'),dt=$('bentoDate');if(!c)return;
+ c.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ var h=d.getHours(),g=h<6?'夜深了，慢慢来':h<12?'早上好，今天也热爱生活':h<18?'下午好，愿你顺顺利利':'晚上好，辛苦啦';
+ dt.textContent=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];
+ var net=$('bentoNet');if(net)net.textContent=navigator.onLine?('在线'+(navigator.connection&&navigator.connection.effectiveType?' · '+navigator.connection.effectiveType.toUpperCase():'')):'离线';
+}
+tick();setInterval(tick,10000);addEventListener('online',tick);addEventListener('offline',tick);
+if(navigator.getBattery)navigator.getBattery().then(function(bt){function show(){var el=$('bentoBattery');if(el)el.textContent='电量 '+Math.round(bt.level*100)+'%'+(bt.charging?' · 充电中':'')}show();bt.addEventListener('levelchange',show);bt.addEventListener('chargingchange',show)}).catch(function(){var el=$('bentoBattery');if(el)el.textContent='本站运行中'});
+function setAccent(a,b,msg){document.documentElement.style.setProperty('--accent',a);document.documentElement.style.setProperty('--accent2',b);var m=$('paletteMsg');if(m&&msg)m.textContent=msg;try{localStorage.setItem('chuan_accent',JSON.stringify([a,b]))}catch(e){}}
+try{var savedAccent=JSON.parse(localStorage.getItem('chuan_accent')||'null');if(savedAccent)setAccent(savedAccent[0],savedAccent[1])}catch(e){}
+document.querySelectorAll('.swatch').forEach(function(s){s.onclick=function(){setAccent(s.dataset.a,s.dataset.b,'氛围色换好啦，液态玻璃还在哦。')}});
+var bw=$('bentoWall');if(bw)bw.onclick=function(){if(window.applyBg)applyBg(true);setTimeout(sampleWallpaper,1400)};
+var bt2=$('bentoTop');if(bt2)bt2.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+var bm=$('bentoMusic');if(bm)bm.onclick=function(){var m=$('music');if(m)m.classList.add('open')};
+function sampleWallpaper(){
+ var bg=$('bgImg');if(!bg)return;var m=getComputedStyle(bg).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);if(!m)return;
+ var img=new Image();img.crossOrigin='anonymous';
+ img.onload=function(){try{
+   var cv=document.createElement('canvas');cv.width=32;cv.height=32;var ctx=cv.getContext('2d');ctx.drawImage(img,0,0,32,32);
+   var d=ctx.getImageData(0,0,32,32).data,r=0,g=0,bl=0,n=0;
+   for(var i=0;i<d.length;i+=16){r+=d[i];g+=d[i+1];bl+=d[i+2];n++}
+   r=Math.round(r/n);g=Math.round(g/n);bl=Math.round(bl/n);
+   var light=function(v){return Math.min(255,Math.round(v*.55+115))};
+   setAccent('rgb('+light(r)+','+light(g)+','+light(bl)+')','rgb('+light(bl)+','+light(r)+','+light(g)+')','已按当前壁纸自动取色。');
+ }catch(e){}};
+ img.src=m[1];
+}
+setTimeout(sampleWallpaper,1800);
+if($('bgImg'))new MutationObserver(function(){setTimeout(sampleWallpaper,900)}).observe($('bgImg'),{attributes:true,attributeFilter:['style','class']});
+/* 命令面板 */
+var palette=$('cmdPalette'),cmdInput=$('cmdInput'),cmdList=$('cmdList'),cmdItems=[],cmdSel=0;
+function collectCmd(){
+ var items=[];
+ document.querySelectorAll('.card').forEach(function(c){
+   var t=(c.querySelector('h3')||{}).textContent||c.textContent.trim().slice(0,24);
+   var p=(c.querySelector('p')||{}).textContent||'';
+   items.push({title:t,sub:p,icon:'✦',run:function(){if(c.href)location.href=c.href;else c.scrollIntoView({behavior:'smooth',block:'center'})}});
+ });
+ items.push({title:'换一张壁纸',sub:'随机壁纸，自动取色',icon:'🖼',run:function(){if(window.applyBg)applyBg(true);setTimeout(sampleWallpaper,1400)}});
+ items.push({title:'播放 / 暂停音乐',sub:'打开音乐小球',icon:'♪',run:function(){var m=$('music');if(m)m.classList.add('open');var p=$('mPlay');if(p)p.click()}});
+ items.push({title:'换一条今日文案',sub:'忧郁文青文案',icon:'🌧',run:function(){var w=$('wenanNext');if(w)w.click();var s=$('wenanSection');if(s)s.scrollIntoView({behavior:'smooth'})}});
+ items.push({title:'雪花开 / 关',sub:'切换雪花效果',icon:'❄',run:function(){var s=$('snowBtn');if(s)s.click()}});
+ items.push({title:'站长后端',sub:'只有川能登录',icon:'🔐',run:function(){var s=$('backendBtn');if(s)s.click()}});
+ return items;
+}
+function renderCmd(){
+ var q=(cmdInput.value||'').trim().toLowerCase();
+ var list=cmdItems.filter(function(x){return !q||(x.title+' '+x.sub).toLowerCase().indexOf(q)>=0}).slice(0,30);
+ cmdSel=Math.min(cmdSel,Math.max(0,list.length-1));cmdList.innerHTML='';
+ list.forEach(function(x,i){
+   var btn=document.createElement('button');btn.className='cmd-item'+(i===cmdSel?' sel':'');
+   btn.innerHTML='<span class="cmd-ico"></span><span><b></b><small></small></span>';
+   btn.querySelector('.cmd-ico').textContent=x.icon;btn.querySelector('b').textContent=x.title;btn.querySelector('small').textContent=x.sub;
+   btn.onclick=function(){closeCmd();x.run()};cmdList.appendChild(btn);
+ });
+ cmdList._list=list;
+ if(!list.length)cmdList.innerHTML='<div style="padding:18px">没找到，换个词试试。</div>';
+}
+function openCmd(){cmdItems=collectCmd();cmdSel=0;cmdInput.value='';palette.classList.add('open');renderCmd();setTimeout(function(){cmdInput.focus()},30)}
+function closeCmd(){palette.classList.remove('open')}
+var bc=$('bentoCmd');if(bc)bc.onclick=openCmd;
+document.addEventListener('keydown',function(e){
+ if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();e.stopPropagation();palette.classList.contains('open')?closeCmd():openCmd();return}
+ if(!palette.classList.contains('open'))return;
+ var list=cmdList._list||[];
+ if(e.key==='Escape')closeCmd();
+ else if(e.key==='ArrowDown'){e.preventDefault();cmdSel=Math.min(list.length-1,cmdSel+1);renderCmd()}
+ else if(e.key==='ArrowUp'){e.preventDefault();cmdSel=Math.max(0,cmdSel-1);renderCmd()}
+ else if(e.key==='Enter'&&list[cmdSel]){closeCmd();list[cmdSel].run()}
+},true);
+cmdInput.addEventListener('input',function(){cmdSel=0;renderCmd()});
+palette.addEventListener('click',function(e){if(e.target===palette)closeCmd()});
+/* 音乐歌词 + 队列 */
+var panel=$('mPanel');
+if(panel&&!$('mLyric')){
+ var lyric=document.createElement('div');lyric.id='mLyric';lyric.innerHTML='<div id="mLyricNow">歌词加载中…</div><div id="mLyricNext"></div>';
+ var queue=document.createElement('div');queue.id='mQueue';
+ var row=panel.querySelector('.mrow');
+ if(row){var qb=document.createElement('button');qb.className='ghost';qb.id='mQueueBtn';qb.textContent='播放队列';qb.onclick=function(e){e.stopPropagation();queue.classList.toggle('open');renderQueue()};row.appendChild(qb)}
+ var prog=panel.querySelector('.mprog');
+ if(prog){prog.parentNode.insertBefore(lyric,prog.nextSibling);lyric.parentNode.insertBefore(queue,lyric.nextSibling)}
+ else{panel.appendChild(lyric);panel.appendChild(queue)}
+}
+var neteaseIds={'说散就散':'523251118','后来':'254574','十年':'66842','我怀念的':'287063','成全':'254548','倒带':'5233025','修炼爱情':'25727803','可惜没如果':'29814898','演员':'32507038','认真的雪':'169185','匆匆那年':'29713754','泡沫':'233931','领悟':'308518','红豆':'299936'};
+var lyricLines=[],lyricSong='';
+function currentSongName(){
+ if(window.ChuanMusic&&ChuanMusic.current)return ChuanMusic.current().name;
+ var info=$('musicInfo'),m=info&&info.textContent.match(/《([^》]+)》/);return m?m[1]:'';
+}
+function parseLrc(text){
+ var out=[];
+ String(text||'').split(/\n/).forEach(function(line){
+   var times=[...line.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)],txt=line.replace(/\[[^\]]+\]/g,'').trim();
+   if(!txt)return;times.forEach(function(t){out.push({t:(+t[1])*60+(+t[2]),txt:txt})});
+ });
+ return out.sort(function(a,b){return a.t-b.t});
+}
+async function loadLyric(){
+ var name=currentSongName(),now=$('mLyricNow'),next=$('mLyricNext');if(!now||!name||name===lyricSong)return;
+ lyricSong=name;lyricLines=[];now.textContent='《'+name+'》歌词加载中…';if(next)next.textContent='';
+ var id=neteaseIds[name];if(!id){now.textContent='这首暂时没有歌词，听歌就好。';return}
+ var urls=['https://api.injahow.cn/meting/?server=netease&type=lrc&id='+id,'https://api.qijieya.cn/meting/?server=netease&type=lrc&id='+id];
+ for(var i=0;i<urls.length;i++){
+   try{var r=await fetch(urls[i]);var tx=await r.text();lyricLines=parseLrc(tx);if(lyricLines.length)break}catch(e){}
+ }
+ if(lyricSong!==name)return;
+ if(!lyricLines.length)now.textContent='歌词接口暂时没回来，播放不受影响。';
+ else syncLyric();
+}
+function syncLyric(){
+ var audio=$('mAudio'),now=$('mLyricNow'),next=$('mLyricNext');if(!audio||!now||!lyricLines.length)return;
+ var t=audio.currentTime||0,idx=0;
+ for(var i=0;i<lyricLines.length;i++){if(lyricLines[i].t<=t)idx=i;else break}
+ now.textContent=lyricLines[idx].txt;
+ if(next)next.textContent=lyricLines[idx+1]?lyricLines[idx+1].txt:'';
+}
+var audioEl=$('mAudio');if(audioEl)audioEl.addEventListener('timeupdate',syncLyric);
+if($('musicInfo'))new MutationObserver(function(){loadLyric();renderQueue()}).observe($('musicInfo'),{childList:true,characterData:true,subtree:true});
+setTimeout(loadLyric,1200);
+function renderQueue(){
+ var q=$('mQueue');if(!q)return;q.innerHTML='';
+ var list=(window.ChuanMusic&&ChuanMusic.queue)?ChuanMusic.queue():[];
+ if(!list.length){q.innerHTML='<div class="bento-sub">队列加载中…</div>';return}
+ list.forEach(function(item){
+   var btn=document.createElement('button');btn.className='q-item'+(item.current?' cur':'');
+   btn.innerHTML='<span></span><span></span>';btn.children[0].textContent=(item.current?'▶ ':'')+item.name;btn.children[1].textContent=item.current?'正在播':'点播';
+   btn.onclick=function(e){e.stopPropagation();if(window.ChuanMusic&&ChuanMusic.playIndex)ChuanMusic.playIndex(item.index)};
+   q.appendChild(btn);
+ });
+}
+/* 后端高级仪表盘：只在已登录的 adminOverlay 内注入，访客数据不进前台 */
+var dashRows=[],dashTimer=null;
+function deviceName(r){if(r.deviceName)return r.deviceName;var ua=r.userAgent||'';var m=ua.match(/\(Linux; Android [^;]+; ([^)]+?)(?: Build\/|\))/i);if(m)return m[1].trim();if(/iPhone/i.test(ua))return 'iPhone';if(/iPad/i.test(ua))return 'iPad';if(/Windows/i.test(ua))return 'Windows 电脑';if(/Macintosh/i.test(ua))return 'Mac';return r.device||'未知设备'}
+function geoText(r){return [r.country,r.region,r.city,r.geo,r.location].filter(Boolean).join(' ')}
+function filteredRows(){
+ var q=(($('dashSearch')||{}).value||'').toLowerCase(),range=(($('dashRange')||{}).value||'all'),dev=(($('dashDevice')||{}).value||'');
+ var now=Date.now(),span=range==='today'?864e5:range==='7'?7*864e5:range==='30'?30*864e5:Infinity;
+ return dashRows.filter(function(r){
+   var t=r.createdAt?new Date(r.createdAt).getTime():0;
+   if(range==='today'){if(new Date(t).toDateString()!==new Date().toDateString())return false}
+   else if(now-t>span)return false;
+   if(dev&&deviceName(r)!==dev)return false;
+   var hay=[r.ip,geoText(r),deviceName(r),r.path,r.userAgent].join(' ').toLowerCase();
+   return !q||hay.indexOf(q)>=0;
+ });
+}
+function drawTrend(rows){
+ var cv=$('trendCanvas');if(!cv)return;var dpr=devicePixelRatio||1,w=cv.clientWidth||700,h=190;
+ cv.width=w*dpr;cv.height=h*dpr;var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ var days=[],counts={};
+ for(var i=13;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=d.toDateString();days.push({k:k,label:(d.getMonth()+1)+'/'+d.getDate()});counts[k]=0}
+ rows.forEach(function(r){var k=r.createdAt?new Date(r.createdAt).toDateString():'';if(k in counts)counts[k]++});
+ var max=Math.max(1,...days.map(function(d){return counts[d.k]}));
+ var pad=28,bw=(w-pad*2)/14;
+ ctx.font='11px system-ui';ctx.textAlign='center';
+ days.forEach(function(d,i){
+   var v=counts[d.k],bh=(h-52)*(v/max),x=pad+i*bw+4,y=h-30-bh;
+   var grad=ctx.createLinearGradient(0,y,0,h-30);grad.addColorStop(0,'rgba(125,211,252,.95)');grad.addColorStop(1,'rgba(167,139,250,.55)');
+   ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(x,y,bw-8,Math.max(3,bh),7);ctx.fill();
+   ctx.fillStyle='#44403c';ctx.fillText(String(v),x+(bw-8)/2,y-5);ctx.fillText(d.label,x+(bw-8)/2,h-10);
+ });
+}
+function renderDash(){
+ var rows=filteredRows(),today=new Date().toDateString();
+ var todayN=dashRows.filter(function(r){return r.createdAt&&new Date(r.createdAt).toDateString()===today}).length;
+ var ips=new Set(dashRows.map(function(r){return r.ip}).filter(Boolean));
+ var devs=new Set(dashRows.map(deviceName));
+ var recent=dashRows.filter(function(r){return r.createdAt&&Date.now()-new Date(r.createdAt).getTime()<5*60*1000}).length;
+ var set=function(id,v){var el=$(id);if(el)el.textContent=v};
+ set('kpiTotal',dashRows.length);set('kpiToday',todayN);set('kpiIp',ips.size);set('kpiLive',recent);
+ set('dashMeta','外来访客近30天 · 独立设备 '+devs.size+' 种 · 当前筛选 '+rows.length+' 条 · 每30秒自动刷新');
+ drawTrend(rows);
+ var list=$('dashList');if(!list)return;list.innerHTML='';
+ if(!rows.length){list.innerHTML='<div class="dash-row">这个筛选下暂无外来访客。</div>';return}
+ rows.slice(0,100).forEach(function(r){
+   var d=document.createElement('div');d.className='dash-row';
+   d.textContent=[r.createdAt?new Date(r.createdAt).toLocaleString('zh-CN'):'','设备：'+deviceName(r),'IP：'+(r.ip||'未知'),geoText(r),r.path||''].filter(Boolean).join(' · ');
+   list.appendChild(d);
+ });
+}
+async function refreshDash(){
+ if(!(window.ChuanBackend&&ChuanBackend.isLoggedIn()))return;
+ try{
+   var rows=await ChuanBackend.listVisitors(500);
+   dashRows=(rows||[]).filter(function(r){return !r.userAgent||r.userAgent!==navigator.userAgent});
+   var sel=$('dashDevice');
+   if(sel){var cur=sel.value,opts=[''].concat([...new Set(dashRows.map(deviceName))]);sel.innerHTML=opts.map(function(x){return '<option value="'+x.replace(/"/g,'&quot;')+'">'+(x||'全部设备')+'</option>'}).join('');sel.value=cur}
+   renderDash();
+ }catch(e){var m=$('dashMeta');if(m)m.textContent='访客数据加载失败，请重新登录再试。'}
+}
+function download(name,text,type){
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},800);
+}
+function injectDash(){
+ var slot=$('adminSlot');if(!slot||$('dash'))return;
+ if(!(window.ChuanBackend&&ChuanBackend.isLoggedIn()))return;
+ var dash=document.createElement('div');dash.id='dash';dash.className='panel';
+ dash.innerHTML='<div class="dash-head"><h2>📊 高级仪表盘</h2><span class="live-pill">● 实时访客</span><button id="dashRefresh">立即刷新</button></div>'
+ +'<div class="sub" id="dashMeta">正在加载外来访客数据…</div>'
+ +'<div class="kpi-grid">'
+ +'<div class="kpi"><span>总访问</span><b id="kpiTotal">-</b><small>近30天外来访客</small></div>'
+ +'<div class="kpi"><span>今日访问</span><b id="kpiToday">-</b><small>不含川自己</small></div>'
+ +'<div class="kpi"><span>独立 IP</span><b id="kpiIp">-</b><small>去重统计</small></div>'
+ +'<div class="kpi"><span>近5分钟</span><b id="kpiLive">-</b><small>实时活跃访客</small></div></div>'
+ +'<canvas id="trendCanvas" aria-label="近14天访问趋势图"></canvas>'
+ +'<div class="dash-tools"><input id="dashSearch" placeholder="筛选 IP / 城市 / 设备 / 路径"><select id="dashRange"><option value="all">全部时间</option><option value="today">今天</option><option value="7">近7天</option><option value="30">近30天</option></select><select id="dashDevice"><option value="">全部设备</option></select><button id="dashCsv">导出 CSV</button><button id="dashJson">导出 JSON</button></div>'
+ +'<div class="dash-list" id="dashList"></div>'
+ +'<h3 style="margin-top:22px">🧩 内容管理</h3><div class="cms-grid">'
+ +'<div class="cms-card"><b>公告与壁纸</b><p>在下方编辑公告、换壁纸；前台会自动按壁纸取色。</p><button id="cmsNotice">去编辑公告</button></div>'
+ +'<div class="cms-card"><b>工具卡片</b><p>置顶 / 隐藏在下方后端管理里，设置保存在这台设备。</p><button id="cmsTools">管理工具</button></div>'
+ +'<div class="cms-card"><b>站点设置备份</b><p>导出公告、壁纸、氛围色和工具设置，换设备可恢复。</p><button id="cmsExport">导出设置</button> <button id="cmsImportBtn">导入设置</button><input type="file" id="cmsImport" accept="application/json" style="display:none"></div></div>';
+ var bar=slot.querySelector('.bar');
+ if(bar&&bar.nextSibling)slot.insertBefore(dash,bar.nextSibling);else slot.appendChild(dash);
+ var old=$('remoteVisitors');if(old)old.style.display='none';
+ var stats=$('visitorStats');if(stats)stats.style.display='none';
+ $('dashRefresh').onclick=refreshDash;
+ ['dashSearch','dashRange','dashDevice'].forEach(function(id){$(id).addEventListener('input',renderDash);$(id).addEventListener('change',renderDash)});
+ $('dashCsv').onclick=function(){
+   var rows=filteredRows(),head='time,device,ip,geo,path\n';
+   var esc=function(v){return '"'+String(v||'').replace(/"/g,'""')+'"'};
+   download('chuan-visitors.csv','\ufeff'+head+rows.map(function(r){return [r.createdAt,deviceName(r),r.ip,geoText(r),r.path].map(esc).join(',')}).join('\n'),'text/csv;charset=utf-8');
+ };
+ $('dashJson').onclick=function(){download('chuan-visitors.json',JSON.stringify(filteredRows(),null,2),'application/json')};
+ var scrollToId=function(id){var el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})};
+ $('cmsNotice').onclick=function(){scrollToId('noticeEdit')};
+ $('cmsTools').onclick=function(){scrollToId('adminList')};
+ $('cmsExport').onclick=function(){
+   var data={};['chuan_notice','chuan_bg','chuan_tools','chuan_accent','chuan_music_api','chuan_snow'].forEach(function(k){try{data[k]=localStorage.getItem(k)}catch(e){}});
+   download('chuan-site-settings.json',JSON.stringify(data,null,2),'application/json');
+ };
+ $('cmsImportBtn').onclick=function(){$('cmsImport').click()};
+ $('cmsImport').onchange=function(){
+   var f=this.files&&this.files[0];if(!f)return;
+   f.text().then(function(tx){var data=JSON.parse(tx);Object.keys(data).forEach(function(k){if(data[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,data[k])});alert('设置导入成功，刷新页面生效。')}).catch(function(){alert('导入失败，文件格式不对。')});
+ };
+ refreshDash();
+ clearInterval(dashTimer);
+ dashTimer=setInterval(function(){
+   var ov=$('adminOverlay');
+   if(!ov||!ov.classList.contains('open')){clearInterval(dashTimer);return}
+   refreshDash();
+ },30000);
+}
+var adminSlot=$('adminSlot');
+if(adminSlot)new MutationObserver(function(){setTimeout(injectDash,60)}).observe(adminSlot,{childList:true});
+setInterval(function(){var ov=$('adminOverlay');if(ov&&ov.classList.contains('open'))injectDash()},1500);
+})();
+</script>
+
 </body>
 </html>
