@@ -447,7 +447,7 @@
       var ta=document.getElementById('noticeEdit'),msg=document.getElementById('noticeMsg');
       var t=ta.value.trim(); if(!t){msg.textContent='⚠️ 公告不能为空';return;}
       try{localStorage.setItem('chuan_notice',t)}catch(e){}
-      applyNotice();msg.textContent='✅ 公告已保存，这台设备打开主页就能看到新公告';
+      applyNotice();if(window.ChuanBackend&&ChuanBackend.isLoggedIn()){ChuanBackend.saveConfig('notice',t).then(function(){msg.textContent='✅ 公告已保存到真后端，全站生效'}).catch(function(e){msg.textContent='⚠️ 本地已保存，后端保存失败：'+e.message});}else msg.textContent='✅ 公告已保存（本地）';
     };
     document.getElementById('noticeReset').onclick=function(){
       try{localStorage.removeItem('chuan_notice')}catch(e){}
@@ -574,6 +574,7 @@
   async function doLogin(){
     var pwd=document.getElementById('loginPwd').value,msg=document.getElementById('loginMsg');
     if(pwd.length<6){msg.textContent='⚠️ 密码至少6位';return;}
+    if(window.ChuanBackend&&ChuanBackend.enabled){try{await ChuanBackend.login(pwd);try{sessionStorage.setItem('chuan_admin','1')}catch(e){}document.getElementById('loginBox').classList.remove('open');openAdmin();return;}catch(e){msg.textContent='⚠️ 后端登录失败：'+e.message+'（站长账号未建时先用本地密码）';}}
     var saved=store('chuan_admin_hash');
     if(!saved){
       if(pwd!==document.getElementById('loginPwd2').value){msg.textContent='⚠️ 两次密码不一样，再检查一下';return;}
@@ -886,6 +887,211 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
     },300);
   }
 })();
+</script>
+<script>window.CHUAN_BACKEND={appId:'swVQ2eufUXctG9cr3luPhrvxO5IpbgIYpBpidvBo',jsKey:'5W8BN0BfG7lmstshvIM84GCUQzxcMRZWHCWrkJZv',serverURL:'https://parseapi.back4app.com',adminUsername:'chuan'};</script>
+<script>
+/*
+ * 川个人网站 Back4app 前端适配层（REST，无需引入 Parse SDK）。
+ *
+ * 接入方式：
+ * 1. 在 index.html 里、其他业务脚本之前放入：
+ *    <script>
+ *      window.CHUAN_BACKEND = {
+ *        appId: '填 Back4app Application ID',
+ *        jsKey: '填 Back4app JavaScript Key',
+ *        serverURL: 'https://parseapi.back4app.com',
+ *        adminUsername: 'chuan'
+ *      };
+ *    </script>
+ * 2. 再引入本文件内容（单文件站可直接内嵌到 index.html 末尾）。
+ *
+ * Application ID / JavaScript Key 是客户端公开标识，可以放前端；
+ * Master Key 绝对不能放前端、GitHub 或聊天里。
+ */
+(function () {
+  var cfg = window.CHUAN_BACKEND || {};
+  var enabled = !!(cfg.appId && cfg.jsKey);
+  var server = (cfg.serverURL || 'https://parseapi.back4app.com').replace(/\/$/, '');
+
+  function token() {
+    try { return sessionStorage.getItem('chuan_parse_session') || ''; } catch (e) { return ''; }
+  }
+  function setToken(v) {
+    try {
+      if (v) sessionStorage.setItem('chuan_parse_session', v);
+      else sessionStorage.removeItem('chuan_parse_session');
+    } catch (e) {}
+  }
+
+  async function api(path, options) {
+    if (!enabled) throw new Error('Back4app 未配置');
+    options = options || {};
+    var headers = {
+      'X-Parse-Application-Id': cfg.appId,
+      'X-Parse-Javascript-Key': cfg.jsKey,
+    };
+    if (token()) headers['X-Parse-Session-Token'] = token();
+    if (options.body && !(options.body instanceof Blob)) headers['Content-Type'] = 'application/json';
+    var res = await fetch(server + path, {
+      method: options.method || 'GET',
+      headers: Object.assign(headers, options.headers || {}),
+      body: options.body instanceof Blob ? options.body : (options.body ? JSON.stringify(options.body) : undefined),
+    });
+    var data = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error(data.error || ('Back4app 请求失败 ' + res.status));
+    return data;
+  }
+
+  async function getConfig() {
+    var data = await api('/classes/SiteConfig?limit=100');
+    var out = {};
+    (data.results || []).forEach(function (row) { out[row.key] = row.value; });
+    return out;
+  }
+
+  async function saveConfig(key, value) {
+    var where = encodeURIComponent(JSON.stringify({ key: key }));
+    var found = await api('/classes/SiteConfig?where=' + where + '&limit=1');
+    var body = { key: key, value: String(value) };
+    if (found.results && found.results[0]) {
+      return api('/classes/SiteConfig/' + found.results[0].objectId, { method: 'PUT', body: body });
+    }
+    body.ACL = { '*': { read: true }, 'role:Admin': { read: true, write: true } };
+    return api('/classes/SiteConfig', { method: 'POST', body: body });
+  }
+
+  async function login(password) {
+    var data = await api('/login', {
+      method: 'POST',
+      body: { username: cfg.adminUsername || 'chuan', password: password },
+    });
+    setToken(data.sessionToken);
+    await api('/functions/adminPing', { method: 'POST', body: {} });
+    return data;
+  }
+
+  async function logout() {
+    try { await api('/logout', { method: 'POST', body: {} }); } catch (e) {}
+    setToken('');
+  }
+
+  async function logVisit(extra) {
+    if (!enabled) return;
+    try {
+      if (sessionStorage.getItem('chuan_visit_logged') === '1') return;
+      sessionStorage.setItem('chuan_visit_logged', '1');
+    } catch (e) {}
+    var body = Object.assign({
+      path: location.pathname + location.search,
+      referrer: document.referrer || '',
+      userAgent: navigator.userAgent,
+      language: navigator.language || '',
+      screen: screen.width + 'x' + screen.height,
+      timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
+    }, extra || {});
+    return api('/functions/logVisit', { method: 'POST', body: body });
+  }
+
+  async function listVisitors(limit) {
+    var data = await api('/classes/VisitorLog?order=-createdAt&limit=' + (limit || 100));
+    return data.results || [];
+  }
+
+  async function listMusic() {
+    var where = encodeURIComponent(JSON.stringify({ enabled: true }));
+    var data = await api('/classes/MusicTrack?where=' + where + '&order=sort,createdAt&limit=100');
+    return (data.results || []).map(function (row) {
+      return {
+        id: row.objectId,
+        name: row.title,
+        artist: row.artist || '',
+        size: row.size || 0,
+        url: row.url || (row.file && row.file.url) || '',
+        remote: true,
+      };
+    }).filter(function (t) { return t.url; });
+  }
+
+  async function uploadFile(file) {
+    if (file.size > 20 * 1024 * 1024) throw new Error('单文件不能超过 20MB（Back4app 免费版限制）');
+    var safeName = encodeURIComponent(file.name.replace(/[^\w.\-]+/g, '_'));
+    return api('/files/' + safeName, {
+      method: 'POST',
+      body: file,
+      headers: { 'Content-Type': file.type || 'application/octet-stream' },
+    });
+  }
+
+  async function uploadMusic(file) {
+    var uploaded = await uploadFile(file);
+    return api('/classes/MusicTrack', {
+      method: 'POST',
+      body: {
+        title: file.name.replace(/\.[^.]+$/, ''),
+        artist: '',
+        file: { __type: 'File', name: uploaded.name, url: uploaded.url },
+        url: uploaded.url,
+        size: file.size,
+        sort: Date.now(),
+        enabled: true,
+        ACL: { '*': { read: true }, 'role:Admin': { read: true, write: true } },
+      },
+    });
+  }
+
+  async function deleteMusic(objectId) {
+    return api('/classes/MusicTrack/' + objectId, { method: 'DELETE' });
+  }
+
+  async function uploadBackground(file) {
+    var uploaded = await uploadFile(file);
+    await saveConfig('background', JSON.stringify({ mode: 'custom', url: uploaded.url }));
+    return uploaded.url;
+  }
+
+  window.ChuanBackend = {
+    enabled: enabled,
+    getConfig: getConfig,
+    saveConfig: saveConfig,
+    login: login,
+    logout: logout,
+    isLoggedIn: function () { return !!token(); },
+    logVisit: logVisit,
+    listVisitors: listVisitors,
+    listMusic: listMusic,
+    uploadMusic: uploadMusic,
+    deleteMusic: deleteMusic,
+    uploadBackground: uploadBackground,
+  };
+
+  if (enabled) {
+    // 公告/背景/工具/音乐API 全站生效；失败时保留现有 localStorage/默认值，不让主页白屏。
+    getConfig().then(function (remote) {
+      if (remote.notice) {
+        try { localStorage.setItem('chuan_notice', remote.notice); } catch (e) {}
+        var n = document.getElementById('noticeText');
+        var p = document.getElementById('popupText');
+        if (n) n.textContent = remote.notice;
+        if (p) p.textContent = remote.notice;
+      }
+      if (remote.background) {
+        try { localStorage.setItem('chuan_bg', remote.background); } catch (e) {}
+        if (window.applyBg) window.applyBg();
+      }
+      if (remote.tools) {
+        try { localStorage.setItem('chuan_tools', remote.tools); } catch (e) {}
+      }
+      if (remote.musicApi != null) {
+        try {
+          if (remote.musicApi) localStorage.setItem('chuan_music_api', remote.musicApi);
+          else localStorage.removeItem('chuan_music_api');
+        } catch (e) {}
+      }
+    }).catch(function () {});
+    logVisit().catch(function () {});
+  }
+})();
+
 </script>
 </body>
 </html>
