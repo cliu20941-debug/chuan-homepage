@@ -328,7 +328,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 <div id="bgImg"></div>
 <div id="loader"><img id="loaderAvatar" alt=""><div id="loadbar"><div id="loadfill"></div></div><div id="loadpct">0%</div><div id="loadtxt">正在加载...</div><div id="loadWenan"></div></div>
-<div id="popup"><div class="box"><h3>📣 公告</h3><p id="popupText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。愿你今天也热爱生活。</p><button id="popupOk">我知道了</button></div></div>
+<div id="popup"><div class="box"><h3>📣 公告</h3><p id="popupText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。愿你今天也热爱生活。</p><button id="popupOk">我知道了</button></div></div>
 
 <button id="backendBtn" aria-label="菜单" title="菜单" style="font-size:20px;line-height:1;padding:8px 14px">☰</button>
 <canvas id="snow"></canvas><button id="snowBtn">❄ 雪花开</button>
@@ -366,7 +366,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 })();
 </script>
 
-  <div class="notice"><span class="horn">📣</span><b>公告：</b><span id="noticeText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。愿你今天也热爱生活。</span></div>
+  <div class="notice"><span class="horn">📣</span><b>公告：</b><span id="noticeText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。愿你今天也热爱生活。</span></div>
 
   
 
@@ -431,7 +431,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     <button class="fm-btn" data-fmtab="agent">Agent总部</button>
   </div>
   <div class="fm-lock fm-locked" id="fmLock">
-    <div class="fm-lockmask"><div class="fm-lockcard"><h3>🔒 注册后解锁完整功能</h3><p>用邮箱注册，验证码会发到你的邮箱。</p><button class="fm-btn on" onclick="document.getElementById('fmOpenRegister').click()">去注册</button> <button class="fm-btn" onclick="document.getElementById('fmOpenLogin').click()">已有账号登录</button></div></div>
+    <div class="fm-lockmask"><div class="fm-lockcard"><h3>🔒 注册后解锁完整功能</h3><p>用邮箱注册，验证码会由QQ邮箱发到你的邮箱。</p><button class="fm-btn on" onclick="document.getElementById('fmOpenRegister').click()">去注册</button> <button class="fm-btn" onclick="document.getElementById('fmOpenLogin').click()">已有账号登录</button></div></div>
     <div class="fm-body">
       <!-- AI聚合比价 -->
       <div class="fm-pane on" id="fm-bijia">
@@ -474,9 +474,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 </section>
 <div class="fm-modal" id="fmAuthModal"><div class="fm-modalbox">
   <h3 id="fmAuthTitle">注册</h3>
-  <input id="fmEmail" type="email" placeholder="邮箱" autocomplete="email">
-  <div id="fmCodeRow"><input id="fmCode" inputmode="numeric" placeholder="邮箱验证码（6位）"><button class="fm-btn" id="fmSendCode" type="button">发送验证码到邮箱</button></div>
-  <input id="fmPassword" type="password" placeholder="密码（至少6位）" autocomplete="current-password">
+  <label style="font-size:13px">邮箱</label><input id="fmEmail" type="email" placeholder="填写你的邮箱" autocomplete="email">
+  <div id="fmCodeRow"><input id="fmCode" inputmode="numeric" placeholder="填写邮箱收到的验证码（6位）" autocomplete="one-time-code"><button class="fm-btn" id="fmSendCode" type="button">发送验证码到邮箱</button></div>
+  <label style="font-size:13px" id="fmPasswordLabel">设置你的密码</label><input id="fmPassword" type="password" placeholder="自己设置密码（至少6位）" autocomplete="new-password">
   <div class="fm-msg" id="fmAuthMsg"></div>
   <button class="fm-btn on" id="fmAuthSubmit" style="width:100%">注册并登录</button>
   <button class="fm-btn" id="fmAuthClose" style="width:100%;margin-top:8px">关闭</button>
@@ -490,7 +490,7 @@ function setAuthUI(){var u=localStorage.getItem('chuan_member_name');$('fmAuthSt
 if(localStorage.getItem('chuan_member_token')){api('/users/me').then(function(d){localStorage.setItem('chuan_member_name',d.username||d.email||'');setAuthUI()}).catch(function(){localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');setAuthUI()})}
 setAuthUI();
 var mode='register';
-function openAuth(m){mode=m;$('fmAuthTitle').textContent=m==='register'?'注册':'登录';$('fmCodeRow').style.display=m==='register'?'':'none';$('fmAuthSubmit').textContent=m==='register'?'注册并登录':'登录';$('fmAuthMsg').textContent='';$('fmAuthModal').classList.add('on')}
+function openAuth(m){mode=m;$('fmAuthTitle').textContent=m==='register'?'注册':'登录';$('fmCodeRow').style.display=m==='register'?'':'none';$('fmAuthSubmit').textContent=m==='register'?'注册并登录':'登录';$('fmPasswordLabel').textContent=m==='register'?'设置你的密码':'你的密码';$('fmPassword').placeholder=m==='register'?'自己设置密码（至少6位）':'填写你的密码';$('fmPassword').autocomplete=m==='register'?'new-password':'current-password';$('fmAuthMsg').textContent='';$('fmAuthModal').classList.add('on')}
 $('fmOpenRegister').onclick=function(){openAuth('register')};
 $('fmOpenLogin').onclick=function(){openAuth('login')};
 $('fmAuthClose').onclick=function(){$('fmAuthModal').classList.remove('on')};
@@ -500,7 +500,7 @@ $('fmSendCode').onclick=function(){
   var email=$('fmEmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('fmAuthMsg').textContent='先填正确的邮箱哦';return}
   var btn=this;btn.disabled=true;$('fmAuthMsg').textContent='正在发送验证码…';
   api('/functions/sendRegisterCode',{method:'POST',body:{email:email}}).then(function(){
-    $('fmAuthMsg').textContent='验证码已发到邮箱，10分钟内有效，没收到看垃圾箱。';
+    $('fmAuthMsg').textContent='验证码已由QQ邮箱发出，10分钟内有效，没收到看垃圾箱。';
     var s=60;btn.textContent=s+'秒后重发';codeTimer=setInterval(function(){s--;if(s<=0){clearInterval(codeTimer);btn.disabled=false;btn.textContent='发送验证码到邮箱'}else btn.textContent=s+'秒后重发'},1000);
   }).catch(function(e){btn.disabled=false;$('fmAuthMsg').textContent='发送失败：'+e.message});
 };
@@ -717,10 +717,10 @@ renderTasks();
       row.appendChild(pin);row.appendChild(hide);list.appendChild(row);
     });
   }
-  var DEFAULT_NOTICE='热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。愿你今天也热爱生活。';
+  var DEFAULT_NOTICE='热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。愿你今天也热爱生活。';
   function getNotice(){try{return localStorage.getItem('chuan_notice')||DEFAULT_NOTICE}catch(e){return DEFAULT_NOTICE}}
   function applyNotice(){
-    var t=getNotice();
+    var t=getNotice();if(t.indexOf('只有完整功能区')<0)t=t+'只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。';
     var n=document.getElementById('noticeText');if(n)n.textContent=t;
     var pp=document.getElementById('popupText');if(pp)pp.textContent=t;
     var ta=document.getElementById('noticeEdit');if(ta)ta.value=t;
@@ -1607,8 +1607,9 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
         try { localStorage.setItem('chuan_notice', remote.notice); } catch (e) {}
         var n = document.getElementById('noticeText');
         var p = document.getElementById('popupText');
-        if (n) n.textContent = remote.notice;
-        if (p) p.textContent = remote.notice;
+        var rn=remote.notice;if(rn.indexOf('只有完整功能区')<0)rn=rn+'只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。';
+        if (n) n.textContent = rn;
+        if (p) p.textContent = rn;
       }
       if (remote.background) {
         try { localStorage.setItem('chuan_bg', remote.background); } catch (e) {}
