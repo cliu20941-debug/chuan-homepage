@@ -743,7 +743,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
       clear:function(){return tx('readwrite',function(st){st.clear()})}
     };
   })();
-  var hot=['说散就散','后来','十年','我怀念的','成全','倒带','修炼爱情','可惜没如果','演员','认真的雪','匆匆那年','泡沫','领悟','红豆','River Flows in You','Experience','Comptine d\'un autre été','雨的印记','夜的钢琴曲五','梦中的婚礼'];
+  var hot=['说散就散','后来','十年','我怀念的','成全','倒带','修炼爱情','可惜没如果','演员','认真的雪','匆匆那年','泡沫','领悟','红豆'];
   var today=new Date(),ds=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   var seed=0;for(var i=0;i<ds.length;i++)seed=(seed*31+ds.charCodeAt(i))>>>0;
   function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
@@ -937,7 +937,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     }catch(e){return null}
   }
   // 2026-12-29实测20首: injahow/qijieya Meting 1-2秒302直链全通; GD全通但单次约13秒,只作兜底且不阻塞播放; i-meto已404移除
+  var QQ_API='https://qqmusic-api-production.up.railway.app';
+  async function qqCandidates(name){
+    try{
+      var kw=name.split(' - ')[0];
+      var r=await fetchT(QQ_API+'/api/search?kw='+encodeURIComponent(kw)+'&limit=5',4000);
+      var d=await r.json();if(!d||!d.ok||!d.songs||!d.songs.length)return [];
+      var bad=/伴奏|翻唱|cover|live|dj|slowed|纯音乐|karaoke/i;
+      var hit=d.songs.find(function(a){return norm(a.name)===norm(kw)&&!bad.test(a.name)})||d.songs.find(function(a){return !bad.test(a.name)});
+      if(!hit)return [];
+      return [{url:QQ_API+'/api/stream?mid='+hit.mid+'&quality=320',name:hit.name,artist:hit.singers,via:'QQ音乐API',cover:hit.cover}];
+    }catch(e){return []}
+  }
   async function fetchCandidates(name){
+    var qq=await qqCandidates(name);if(qq.length)return qq;
     var out=[],known=hotIds[name];
     if(known){
       ['https://api.injahow.cn/meting/','https://api.qijieya.cn/meting/'].forEach(function(b){
