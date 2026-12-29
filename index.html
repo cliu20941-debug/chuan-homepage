@@ -261,7 +261,7 @@
 
 <button id="backendBtn" aria-label="菜单" title="菜单" style="font-size:20px;line-height:1;padding:8px 14px">☰</button>
 <canvas id="snow"></canvas><button id="snowBtn">❄ 雪花开</button>
-<div id="music"><div id="mPanel"><h4>🎵 抖音热歌 · 每日更新</h4><div class="msub" id="musicInfo">今日热歌加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mDouyin">去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button></div><div id="neteaseBox" style="margin-top:8px;border-radius:14px;overflow:hidden"><div class="msub">网易云官方播放器（备用，点播放听）</div><iframe id="neteaseFrame" title="网易云官方播放器" width="100%" height="86" frameborder="0" allow="autoplay" loading="lazy"></iframe></div><div class="msub" id="musicStatus" style="margin-top:8px">免费音乐接口站内播原曲，播不了自动换备用接口，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
+<div id="music"><div id="mPanel"><h4>🌧️ 忧郁歌单 · 伤感情歌+纯音乐</h4><div class="msub" id="musicInfo">忧郁歌单加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mDouyin">去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button></div><div id="neteaseBox" style="margin-top:8px;border-radius:14px;overflow:hidden"><div class="msub">网易云官方播放器（备用，点播放听）</div><iframe id="neteaseFrame" title="网易云官方播放器" width="100%" height="86" frameborder="0" allow="autoplay" loading="lazy"></iframe></div><div class="msub" id="musicStatus" style="margin-top:8px">免费音乐接口站内播原曲，播不了自动换备用接口，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
 <div id="loginBox"><div class="box"><h3 id="loginTitle">🔐 后端登录</h3><p style="color:#c4d2f2;font-size:13px;line-height:1.6" id="loginHint">只有站长川能进。密码只存在这台设备浏览器（哈希），静态站是本地门禁，真后端权限需以后接服务器。</p><div class="pwdwrap"><input type="password" id="loginPwd" placeholder="管理员密码（至少6位）" autocomplete="current-password"><button type="button" id="togglePwd">显示</button></div><div class="pwdwrap" id="confirmWrap" style="display:none"><input type="password" id="loginPwd2" placeholder="再输入一次确认密码" autocomplete="new-password"></div><div id="loginMsg"></div><button class="go" id="loginGo">登录</button><button class="cancel" id="loginCancel">取消</button></div></div>
 <div id="adminOverlay" style="display:none"><div class="inner" id="adminSlot"></div></div>
 <div class="wrap">
@@ -423,12 +423,12 @@
     +'<button id="bgSave">保存背景设置</button><button id="bgRandomNow">🎲 刷新换一张壁纸</button></div>'
     +'<div id="bgPreview"></div><div id="bgMsg"></div></div>'
     +'<div style="margin-top:22px;position:relative;z-index:1"><h3 style="margin:0 0 8px">🎵 音乐上传（你自己传歌）</h3>'
-    +'<div class="sub">上传你自己的 mp3/m4a/wav/ogg 等音频，存在这台设备浏览器（IndexedDB），小球播放器优先播你上传的歌；没上传时播抖音热歌。换设备/清浏览器数据会没，其他访客听不到你上传的歌。</div>'
+    +'<div class="sub">上传你自己的 mp3/m4a/wav/ogg 等音频，存在这台设备浏览器（IndexedDB），小球播放器优先播你上传的歌；没上传时播忧郁歌单。换设备/清浏览器数据会没，其他访客听不到你上传的歌。</div>'
     +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><label style="border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 16px;cursor:pointer;background:rgba(255,255,255,.14)">上传音乐（可多选）<input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple style="display:none"></label>'
     +'<button id="musicClearAll">清空上传的音乐</button></div>'
     +'<div id="musicMsg" class="sub" style="margin-top:8px"></div><div id="musicList" style="margin-top:8px"></div></div>'
     +'<div style="margin-top:22px;position:relative;z-index:1"><h3 style="margin:0 0 8px">🎧 音乐接口 API（已接入免费接口）</h3>'
-    +'<div class="sub">默认已接入 GD音乐台免费接口（music-api.gdstudio.xyz，免绑卡）+ Meting 备用接口播抖音热歌原曲。想换接口把 GD 格式接口地址（.../api.php）填这里保存（只存这台设备），清空恢复默认。</div>'
+    +'<div class="sub">默认已接入 GD音乐台免费接口（music-api.gdstudio.xyz，免绑卡）+ Meting 备用接口播忧郁歌单原曲。想换接口把 GD 格式接口地址（.../api.php）填这里保存（只存这台设备），清空恢复默认。</div>'
     +'<input type="text" id="musicApiUrl" placeholder="自定义音乐API地址（留空用默认免费接口）">'
     +'<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button id="musicApiSave">保存音乐API地址</button></div><div id="musicApiMsg" class="sub" style="margin-top:8px"></div></div>'
     +'<div id="adminList" style="margin-top:12px"></div>'
@@ -507,7 +507,7 @@
         listEl.innerHTML='';
         if(!window.ChuanMusicDB){msg.textContent='播放器还没准备好，刷新页面再试';return;}
         var tracks=await ChuanMusicDB.list();
-        if(!tracks.length){msg.textContent='还没上传音乐，小球现在播抖音热歌。';return;}
+        if(!tracks.length){msg.textContent='还没上传音乐，小球现在播忧郁歌单。';return;}
         msg.textContent='已上传 '+tracks.length+' 首，小球优先播这些歌。';
         tracks.forEach(function(t,i){
           var row=document.createElement('div');
@@ -627,7 +627,7 @@
       clear:function(){return tx('readwrite',function(st){st.clear()})}
     };
   })();
-  var hot=['失心 - 张真源','白日梦醒 - 陈小春','甲乙丙丁','如果爱忘了','美好予你','人生怎么选都有遗憾','还是错过他','不要忘记我爱你','海屿你','一个人想着一个人','座位','少一点天份','隔着月亮','承认','怎敌','不在','失眠了','Peach','解药','冬叶'];
+  var hot=['说散就散','后来','十年','我怀念的','成全','倒带','修炼爱情','可惜没如果','演员','认真的雪','匆匆那年','泡沫','领悟','红豆','River Flows in You','Experience','Comptine d\'un autre été','雨的印记','夜的钢琴曲五','梦中的婚礼'];
   var today=new Date(),ds=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   var seed=0;for(var i=0;i<ds.length;i++)seed=(seed*31+ds.charCodeAt(i))>>>0;
   function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
@@ -637,7 +637,7 @@
   function isLocal(){return localTracks.length>0}
   function cleanName(n){return n.replace(/\.[^.]+$/,'')}
   function curName(){return isLocal()?cleanName(localTracks[localCur].name):order[cur].n}
-  var neteaseIds={'失心 - 张真源':'3676572357','白日梦醒 - 陈小春':'3464770835','甲乙丙丁':'3399839173','如果爱忘了':'285321','美好予你':'1981227265','人生怎么选都有遗憾':'2153119154','还是错过他':'2736591718','不要忘记我爱你':'32507737','海屿你':'1973665667','一个人想着一个人':'25714102','座位':'2674096278','少一点天份':'29790225','隔着月亮':'2640689415','承认':'308150','怎敌':'2026587305','不在':'541511427','失眠了':'3347295437','Peach':'3443425551','解药':'3463306214','冬叶':'3676230147'};
+  var neteaseIds={'说散就散':'523251118','后来':'254574','十年':'66842','我怀念的':'287063','成全':'254548','倒带':'5233025','修炼爱情':'25727803','可惜没如果':'29814898','演员':'32507038','认真的雪':'169185','匆匆那年':'29713754','泡沫':'233931','领悟':'308518','红豆':'299936','River Flows in You':'22829932','Experience':'26484066','Comptine d\'un autre été':'26635189','雨的印记':'1460908184','夜的钢琴曲五':'149297','梦中的婚礼':'34341360'};
   function updateNetease(){
     var f=document.getElementById('neteaseFrame');if(!f)return;
     var id=isLocal()?'3676572357':(neteaseIds[order[cur].n]||'3676572357');
@@ -646,14 +646,14 @@
   }
   function show(){updateNetease();
     if(isLocal())info.textContent='我的音乐《'+cleanName(localTracks[localCur].name)+'》（你上传的 · 共'+localTracks.length+'首，第'+(localCur+1)+'首）';
-    else info.textContent=ds+' 今日热歌《'+order[cur].n+'》（榜单2026-12-28 · 共20首，第'+(cur+1)+'首）';
+    else info.textContent=ds+' 忧郁歌单《'+order[cur].n+'》（共20首，第'+(cur+1)+'首）';
   }
   show();
   ball.onclick=function(e){e.stopPropagation();musicBox.classList.toggle('open')};
   function setPlaying(on){ball.classList.toggle('spin',on);playBtn.textContent=on?'⏸ 暂停':'▶ 播放'}
   // 免费音乐API：GD音乐台(music-api.gdstudio.xyz,免绑卡,50次/5分钟)为主，Meting公共实例兜底
   // 热歌已逐首核对网易云原曲ID，播放时按ID取直链，避免搜到翻唱/伴奏冒充
-  var hotIds={'失心 - 张真源':['3676572357','张真源'],'白日梦醒 - 陈小春':['3464770835','周太初'],'甲乙丙丁':['3399839173','李佳薇'],'如果爱忘了':['285321','戚薇'],'美好予你':['1981227265','旺仔小乔'],'人生怎么选都有遗憾':['2153119154','清凉一夏'],'还是错过他':['2736591718','王晴'],'不要忘记我爱你':['32507737','张碧晨'],'海屿你':['1973665667','马也_Crabbit'],'一个人想着一个人':['25714102','曾沛慈'],'座位':['2674096278','于冬然'],'少一点天份':['29790225','孙盛希'],'隔着月亮':['2640689415','古云飞'],'承认':['308150','辛晓琪'],'怎敌':['2026587305','小时姑娘'],'不在':['541511427','韩安旭'],'失眠了':['3347295437','吴琳珂Moske'],'Peach':['3443425551','BLFISH'],'解药':['3463306214','项睿娴'],'冬叶':['3676230147','刘思鉴']};
+  var hotIds={'说散就散':['523251118','袁娅维TIA RAY'],'后来':['254574','刘若英'],'十年':['66842','陈奕迅'],'我怀念的':['287063','孙燕姿'],'成全':['254548','刘若英'],'倒带':['5233025','蔡依林'],'修炼爱情':['25727803','林俊杰'],'可惜没如果':['29814898','林俊杰'],'演员':['32507038','薛之谦'],'认真的雪':['169185','薛之谦'],'匆匆那年':['29713754','王菲'],'泡沫':['233931','G.E.M.邓紫棋'],'领悟':['308518','辛晓琪'],'红豆':['299936','王菲'],'River Flows in You':['22829932','Yiruma'],'Experience':['26484066','Ludovico Einaudi'],'Comptine d\'un autre été':['26635189','Yann Tiersen'],'雨的印记':['1460908184','Yiruma'],'夜的钢琴曲五':['149297','石进'],'梦中的婚礼':['34341360','Richard Clayderman']};
   function musicApiBase(){
     try{var v=(localStorage.getItem('chuan_music_api')||'').trim();if(v&&/^https:\/\//.test(v))return v.replace(/\?.*$/,'')}catch(e){}
     return 'https://music-api.gdstudio.xyz/api.php';
@@ -761,7 +761,7 @@
     // 当前正在播的本地歌被删/清空，或刚上传了第一批歌：切到新列表第一首
     var curStillThere=isLocal()&&localTracks.some(function(t){return 'local:'+t.id===playingId});
     if(isLocal()&&!curStillThere&&playingId.indexOf('local:')===0){audio.pause();audio.removeAttribute('src');delete audio.dataset.song;show();playCurrent();return}
-    if(!isLocal()&&wasLocal){audio.pause();audio.removeAttribute('src');delete audio.dataset.song;show();statusEl.textContent='上传的音乐已清空，回到抖音热歌。';return}
+    if(!isLocal()&&wasLocal){audio.pause();audio.removeAttribute('src');delete audio.dataset.song;show();statusEl.textContent='上传的音乐已清空，回到忧郁歌单。';return}
     show();
     if(isLocal()&&!wasLocal)statusEl.textContent='已上传你的音乐，小球优先播这些，点播放开始。';
   };
