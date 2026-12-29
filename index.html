@@ -412,7 +412,7 @@
     +'<div class="vitem"><span>运营商 / 网络</span><b id="vIsp">查询中…</b></div><div class="vitem"><span>时区</span><b id="vTz">—</b></div>'
     +'<div class="vitem"><span>浏览器 / 设备</span><b id="vUa">—</b></div><div class="vitem"><span>屏幕 / 语言</span><b id="vScr">—</b></div>'
     +'<div class="vitem"><span>访问时间</span><b id="vTime">—</b></div><div class="vitem"><span>本机访问次数</span><b id="vCount">—</b></div></div>'
-    +'<div class="sub" style="margin-top:14px">真后端访客记录（近30天）：<div id="remoteVisitors">登录真后端后加载中…</div></div></div>'
+    +'<div class="sub" style="margin-top:14px">真后端访客记录（近30天）：<div id="visitorStats" style="font-weight:700;margin:8px 0">访问次数加载中…</div><div id="remoteVisitors">登录真后端后加载中…</div></div></div>'
     +'<div class="panel admin open" style="margin-top:16px"><h2>🛠️ 后端管理</h2><div class="sub">已登录。访客信息只在这里显示；工具设置存在这台设备浏览器。</div>'
     +'<div style="margin-top:18px;position:relative;z-index:1"><h3 style="margin:0 0 8px">📣 公告编辑</h3>'
     +'<div class="sub">改完点保存，公告栏和弹窗都会显示新内容（只对当前设备生效）。</div>'
@@ -551,6 +551,8 @@
       var box=document.getElementById('remoteVisitors');if(!box)return;
       if(!(window.ChuanBackend&&ChuanBackend.isLoggedIn())){box.textContent='登录真后端后才能看访客记录。';return;}
       box.textContent='加载中…';
+      if(ChuanBackend.visitorStats)ChuanBackend.visitorStats().then(function(st){var el=document.getElementById('visitorStats');if(el)el.textContent='总访问次数：'+(st.total||0)+' 次 · 今日访问：'+(st.today||0)+' 次（近30天记录）';}).catch(function(){});
+      function deviceName(r){if(r.deviceName)return r.deviceName;var ua=r.userAgent||'';var m=ua.match(/\(Linux; Android [^;]+; ([^)]+?)(?: Build\/|\))/i);if(m)return m[1].trim();if(/iPhone/i.test(ua))return 'iPhone';if(/iPad/i.test(ua))return 'iPad';if(/Windows/i.test(ua))return 'Windows 电脑';if(/Macintosh/i.test(ua))return 'Mac';return r.device||'未知设备';}
       ChuanBackend.listVisitors(100).then(function(rows){
         box.innerHTML='';
         if(!rows||!rows.length){box.textContent='暂无访客记录。';return;}
@@ -558,7 +560,7 @@
           var d=document.createElement('div');d.style.cssText='padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:13px;line-height:1.6;word-break:break-all';
           var when=r.createdAt?new Date(r.createdAt).toLocaleString('zh-CN'):'';
           var geo=[r.country,r.region,r.city,r.geo,r.location].filter(Boolean).join(' ');
-          d.textContent=[when,r.ip||'',geo,r.path||'',(r.userAgent||'').slice(0,120)].filter(Boolean).join(' · ');
+          d.textContent=[when,'设备：'+deviceName(r),'IP：'+(r.ip||'未知'),geo,r.path||''].filter(Boolean).join(' · ');
           box.appendChild(d);
         });
       }).catch(function(e){box.textContent='访客记录加载失败：'+(e&&e.message?e.message:'请重新登录再试');});
@@ -1022,6 +1024,10 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
     return api('/functions/logVisit', { method: 'POST', body: body });
   }
 
+  async function visitorStats() {
+    return api('/functions/visitorStats', { method: 'POST', body: {} });
+  }
+
   async function listVisitors(limit) {
     var data = await api('/classes/VisitorLog?order=-createdAt&limit=' + (limit || 100));
     return data.results || [];
@@ -1089,6 +1095,7 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
     isLoggedIn: function () { return !!token(); },
     logVisit: logVisit,
     listVisitors: listVisitors,
+    visitorStats: visitorStats,
     listMusic: listMusic,
     uploadMusic: uploadMusic,
     deleteMusic: deleteMusic,
