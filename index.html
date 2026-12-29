@@ -134,8 +134,11 @@
   #loginBox .go{width:100%;border:0;border-radius:999px;padding:14px;background:linear-gradient(145deg,#7dd3fc,#2563eb);color:#fff;cursor:pointer;font-size:17px;font-weight:800;margin-top:6px}
   #loginBox .cancel{width:100%;border:0;border-radius:999px;padding:12px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;margin-top:10px;font-size:15px}
   #loginMsg{color:#fda4af;font-size:14px;min-height:20px;margin:4px 0}
-  #adminOverlay{position:fixed;inset:0;z-index:305;display:none;overflow-y:auto;background:rgba(4,8,20,.88);backdrop-filter:blur(18px) saturate(160%);padding:18px 14px 40px}
-  #adminOverlay.open{display:block}
+  #adminOverlay{position:fixed;inset:0;z-index:1002;color:#f2f6fc;display:none;overflow-y:auto;background:linear-gradient(160deg,rgba(30,41,70,.97),rgba(15,23,42,.97));padding:18px 14px 60px}
+  #adminOverlay.open{display:block!important;opacity:1!important;visibility:visible!important}
+  #adminOverlay .panel{opacity:1!important;filter:none!important;transform:none!important;background:rgba(255,255,255,.10)!important;color:#f2f6fc}
+  #adminOverlay input,#adminOverlay textarea,#adminOverlay select{color:#fff;background:rgba(0,0,0,.35)}
+  #adminOverlay button{touch-action:manipulation}
   #adminOverlay .inner{max-width:860px;margin:0 auto}
   #adminOverlay .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   #adminOverlay .bar h2{flex:1;font-size:24px}
