@@ -551,7 +551,7 @@
       var box=document.getElementById('remoteVisitors');if(!box)return;
       if(!(window.ChuanBackend&&ChuanBackend.isLoggedIn())){box.textContent='登录真后端后才能看访客记录。';return;}
       box.textContent='加载中…';
-      if(ChuanBackend.visitorStats)ChuanBackend.visitorStats().then(function(st){var el=document.getElementById('visitorStats');if(el)el.textContent='总访问次数：'+(st.total||0)+' 次 · 今日访问：'+(st.today||0)+' 次（近30天记录）';}).catch(function(){});
+      if(ChuanBackend.visitorStats)ChuanBackend.visitorStats().then(function(st){var el=document.getElementById('visitorStats');if(el)el.textContent='总访问次数：'+((st.result||st).total||0)+' 次 · 今日访问：'+((st.result||st).today||0)+' 次（近30天记录）';}).catch(function(){});
       function deviceName(r){if(r.deviceName)return r.deviceName;var ua=r.userAgent||'';var m=ua.match(/\(Linux; Android [^;]+; ([^)]+?)(?: Build\/|\))/i);if(m)return m[1].trim();if(/iPhone/i.test(ua))return 'iPhone';if(/iPad/i.test(ua))return 'iPad';if(/Windows/i.test(ua))return 'Windows 电脑';if(/Macintosh/i.test(ua))return 'Mac';return r.device||'未知设备';}
       ChuanBackend.listVisitors(100).then(function(rows){
         box.innerHTML='';
