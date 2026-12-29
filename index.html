@@ -229,6 +229,26 @@
   button:active{transform:scale(.95)}
   #backendBtn:hover,#snowBtn:hover{transform:translateY(-2px) scale(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 36px rgba(255,255,255,.22)!important}
   #mBall:hover{transform:scale(1.09)} #mBall:active{transform:scale(.94)}
+
+  /* === 可拖动封面小球（2026-12-29 川要求：拖动+封面+动效） === */
+  #music{width:58px;height:58px}
+  #mPanel{position:absolute;bottom:68px;left:0;margin-bottom:0}
+  #music.flip #mPanel{bottom:auto;top:68px}
+  #music.align-right #mPanel{left:auto;right:0}
+  #mBall{width:58px;height:58px;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;
+    transform:rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,1.6,.3,1),box-shadow .35s ease}
+  #mBall img{inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+  #mBall .note{pointer-events:none}
+  #mBall.has-cover .note{display:none}
+  #mBall::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),inset 0 -10px 18px rgba(0,0,0,.28)}
+  #mBall:hover{transform:rotate(var(--tilt,0deg)) scale(1.09)}
+  #mBall.dragging{cursor:grabbing;transform:rotate(var(--tilt,0deg)) scale(1.18);
+    box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.16),0 0 34px rgba(255,255,255,.45);
+    transition:box-shadow .2s ease}
+  #music.snapping{transition:left .55s cubic-bezier(.2,1.55,.32,1),top .55s cubic-bezier(.2,1.55,.32,1)}
+  @media (prefers-reduced-motion:reduce){#music.snapping{transition:none}#mBall{transition:none}}
   .pwdwrap button:hover{transform:translateY(-50%) scale(1.06)} .pwdwrap button:active{transform:translateY(-50%) scale(.94)}
 
   /* 点击涟漪 */
@@ -288,7 +308,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     <span class="tag"><b>◆</b> 废物</span>
     <span class="tag"><b>◆</b> 忧郁</span>
   </div>
-  <div class="love">热爱 <span>生活</span></div>
+  <div class="love">热爱 <span>生活</span> · <span>音乐</span> · <span>代码</span> · <span>晚风</span> · <span>星光</span></div>
   <div class="love-line"></div>
 
   <div class="notice"><span class="horn">📣</span><b>公告：</b><span id="noticeText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。愿你今天也热爱生活。</span></div>
@@ -695,12 +715,118 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     var src='https://music.163.com/outchain/player?type=2&id='+id+'&auto=0&height=66';
     if(f.dataset.src!==src){f.dataset.src=src;f.src=src}
   }
-  function show(){updateNetease();
+
+  var coverKey='',coverUrl='';
+  function setCoverImg(url,key){
+    if(coverKey===key)return;coverKey=key;
+    if(coverUrl){URL.revokeObjectURL(coverUrl);coverUrl=''}
+    if(!url){cover.removeAttribute('src');cover.style.display='none';ball.classList.remove('has-cover');return}
+    cover.onerror=function(){
+      if(cover.dataset.fb!=='1'&&cover.dataset.songId){cover.dataset.fb='1';
+        cover.src='https://api.qijieya.cn/meting/?server=netease&type=pic&id='+cover.dataset.songId;return}
+      cover.style.display='none';ball.classList.remove('has-cover')};
+    cover.onload=function(){cover.style.display='block';ball.classList.add('has-cover')};
+    cover.src=url;
+  }
+  function localCover(t){
+    // 尝试读上传音乐内嵌封面(ID3v2 APIC)，没有就显示音符
+    t.blob.slice(0,3*1024*1024).arrayBuffer().then(function(buf){
+      var b=new Uint8Array(buf);
+      if(b.length<10||b[0]!==0x49||b[1]!==0x44||b[2]!==0x33)throw 0;
+      var ver=b[3],size=((b[6]&127)<<21)|((b[7]&127)<<14)|((b[8]&127)<<7)|(b[9]&127),pos=10,end=Math.min(b.length,10+size);
+      while(pos+10<=end){
+        var id=String.fromCharCode(b[pos],b[pos+1],b[pos+2],b[pos+3]);
+        var fsize=ver>=4?(((b[pos+4]&127)<<21)|((b[pos+5]&127)<<14)|((b[pos+6]&127)<<7)|(b[pos+7]&127))
+                        :((b[pos+4]<<24)|(b[pos+5]<<16)|(b[pos+6]<<8)|b[pos+7]);
+        if(fsize<=0||pos+10+fsize>b.length)break;
+        if(id==='APIC'){
+          var q=pos+10,enc=b[q++];while(q<b.length&&b[q])q++;q++;
+          while(q<b.length&&b[q])q++;q+=enc===1||enc===2?2:1;
+          var mime=String.fromCharCode.apply(null,b.slice(pos+11,pos+11+10)).indexOf('png')>=0?'image/png':'image/jpeg';
+          coverUrl=URL.createObjectURL(new Blob([b.slice(q,pos+10+fsize)],{type:mime}));
+          if(coverKey==='local:'+t.id)setCoverImgForce(coverUrl);
+          return;
+        }
+        pos+=10+fsize;
+      }
+      throw 0;
+    }).catch(function(){if(coverKey==='local:'+t.id){cover.style.display='none';ball.classList.remove('has-cover')}});
+  }
+  function setCoverImgForce(url){
+    cover.onload=function(){cover.style.display='block';ball.classList.add('has-cover')};
+    cover.onerror=function(){cover.style.display='none';ball.classList.remove('has-cover')};
+    cover.src=url;
+  }
+  function updateCover(){
+    if(isLocal()){
+      var t=localTracks[localCur],key='local:'+t.id;
+      if(coverKey!==key){coverKey=key;cover.style.display='none';ball.classList.remove('has-cover');localCover(t)}
+    }else{
+      var id=neteaseIds[order[cur].n];
+      if(id){cover.dataset.songId=id;cover.dataset.fb='';
+        setCoverImg('https://api.injahow.cn/meting/?server=netease&type=pic&id='+id,'netease:'+id)}
+      else setCoverImg(null,'none');
+    }
+  }
+  function show(){updateNetease();updateCover();
     if(isLocal())info.textContent='我的音乐《'+cleanName(localTracks[localCur].name)+'》（你上传的 · 共'+localTracks.length+'首，第'+(localCur+1)+'首）';
     else info.textContent=ds+' 忧郁歌单《'+order[cur].n+'》（共20首，第'+(cur+1)+'首）';
   }
   show();
-  ball.onclick=function(e){e.stopPropagation();musicBox.classList.toggle('open')};
+
+  // 可拖动小球：跟手平滑移动+倾斜，松手吸附到最近的边并回弹，位置记住
+  var dragMovedAt=0;
+  (function(){
+    var pos=null,target=null,raf=0,dragging=false,moved=false,startX=0,startY=0,offX=0,offY=0,lastX=0;
+    function clampPos(x,y){return{x:Math.max(6,Math.min(innerWidth-64,x)),y:Math.max(6,Math.min(innerHeight-64,y))}}
+    function place(p){musicBox.style.left=p.x+'px';musicBox.style.top=p.y+'px';musicBox.style.bottom='auto';
+      musicBox.classList.toggle('flip',p.y<400);
+      musicBox.classList.toggle('align-right',p.x>innerWidth-350)}
+    function save(p){try{localStorage.setItem('chuan_music_pos',JSON.stringify(p))}catch(e){}}
+    try{var saved=JSON.parse(localStorage.getItem('chuan_music_pos')||'null');
+      if(saved&&isFinite(saved.x)&&isFinite(saved.y))pos=clampPos(saved.x,saved.y)}catch(e){}
+    if(!pos)pos={x:14,y:Math.max(6,innerHeight-72)};
+    target={x:pos.x,y:pos.y};place(pos);
+    function step(){
+      pos.x+=(target.x-pos.x)*.35;pos.y+=(target.y-pos.y)*.35;
+      var tilt=Math.max(-16,Math.min(16,(target.x-pos.x)*.55));
+      ball.style.setProperty('--tilt',tilt.toFixed(1)+'deg');
+      place(pos);
+      if(dragging||Math.abs(target.x-pos.x)>.4||Math.abs(target.y-pos.y)>.4)raf=requestAnimationFrame(step);
+      else{raf=0;ball.style.setProperty('--tilt','0deg')}
+    }
+    function kick(){if(!raf)raf=requestAnimationFrame(step)}
+    ball.addEventListener('pointerdown',function(e){
+      dragging=true;moved=false;startX=e.clientX;startY=e.clientY;lastX=e.clientX;
+      offX=e.clientX-pos.x;offY=e.clientY-pos.y;
+      musicBox.classList.remove('snapping');
+      try{ball.setPointerCapture(e.pointerId)}catch(err){}
+    });
+    ball.addEventListener('pointermove',function(e){
+      if(!dragging)return;
+      if(!moved&&Math.hypot(e.clientX-startX,e.clientY-startY)>7){moved=true;ball.classList.add('dragging')}
+      if(!moved)return;
+      e.preventDefault();
+      target=clampPos(e.clientX-offX,e.clientY-offY);lastX=e.clientX;kick();
+    });
+    function endDrag(e){
+      if(!dragging)return;dragging=false;ball.classList.remove('dragging');
+      if(moved){
+        dragMovedAt=Date.now();
+        // 吸附到最近的左右边，带回弹动效
+        target=clampPos(target.x+29<innerWidth/2?10:innerWidth-68,target.y);
+        pos={x:parseFloat(musicBox.style.left)||pos.x,y:parseFloat(musicBox.style.top)||pos.y};
+        musicBox.classList.add('snapping');place(target);pos={x:target.x,y:target.y};save(target);
+        setTimeout(function(){musicBox.classList.remove('snapping')},600);
+      }
+      moved=false;
+    }
+    ball.addEventListener('pointerup',endDrag);
+    ball.addEventListener('pointercancel',endDrag);
+    addEventListener('resize',function(){pos=clampPos(pos.x,pos.y);target={x:pos.x,y:pos.y};place(pos)});
+  })();
+  ball.onclick=function(e){e.stopPropagation();if(Date.now()-dragMovedAt<350)return;musicBox.classList.toggle('open')};
+
   function setPlaying(on){ball.classList.toggle('spin',on);playBtn.textContent=on?'⏸ 暂停':'▶ 播放'}
   // 免费音乐API：GD音乐台(music-api.gdstudio.xyz,免绑卡,50次/5分钟)为主，Meting公共实例兜底
   // 热歌已逐首核对网易云原曲ID，播放时按ID取直链，避免搜到翻唱/伴奏冒充
@@ -760,7 +886,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
         if(localUrl)URL.revokeObjectURL(localUrl);
         localUrl=URL.createObjectURL(t.blob);
         audio.src=localUrl;audio.dataset.song='local:'+t.id;
-        cover.style.display='none';
       }
       try{await audio.play();setPlaying(true);statusEl.textContent='正在播放你上传的《'+cleanName(t.name)+'》'}
       catch(e){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。'}
