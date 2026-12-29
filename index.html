@@ -25,6 +25,10 @@
   .tag b{color:#38bdf8;font-weight:600}
   .love{margin-top:34px;font-size:27px;font-weight:800}
   .love span{color:#38bdf8}
+  #loveWord{display:inline-block;min-width:2.2em;text-align:left;transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.2,.3,1),filter .45s ease}
+  #loveWord.swap-out{opacity:0;transform:translateY(-12px);filter:blur(4px)}
+  #loveWord.swap-in{opacity:0;transform:translateY(14px);filter:blur(4px);transition:none}
+  @media(prefers-reduced-motion:reduce){#loveWord{transition:none}}
   .love-line{width:44px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,#38bdf8,#22c55e);box-shadow:0 0 10px rgba(56,189,248,.8)}
   .notice{max-width:820px;margin:40px auto 0;text-align:left;background:rgba(16,26,44,.85);border:1px solid #2b4470;border-radius:14px;padding:18px 22px;font-size:14px;line-height:1.7;color:#dbe7f5}
   .notice b{color:#fff}.notice .horn{color:#38bdf8;margin-right:8px}
@@ -189,6 +193,18 @@
   #mPanel .mrow{display:flex;gap:8px;flex-wrap:wrap}
   #mPanel button{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 14px;background:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,.2));color:#fff;cursor:pointer;font-weight:700}
   #mPanel button.ghost{background:rgba(255,255,255,.14)}
+  /* 播放进度：可拖动/点选，透白玻璃风 */
+  #mPanel .mprog{display:flex;align-items:center;gap:8px;margin:10px 2px 2px}
+  #mPanel .mtime{font-size:11px;color:rgba(255,255,255,.92);min-width:34px;text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+  #mSeek{flex:1;min-width:0;height:28px;margin:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:pan-x}
+  #mSeek:disabled{opacity:.45;cursor:default}
+  #mSeek::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.78) var(--p,0%),rgba(255,255,255,.32) var(--p,0%));box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+  #mSeek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(0,0,0,.4),0 0 0 4px rgba(255,255,255,.18);transition:transform .18s ease,box-shadow .18s ease}
+  #mSeek:active::-webkit-slider-thumb{transform:scale(1.25);box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 0 7px rgba(255,255,255,.22)}
+  #mSeek::-moz-range-track{height:6px;border-radius:999px;background:rgba(255,255,255,.32)}
+  #mSeek::-moz-range-progress{height:6px;border-radius:999px;background:rgba(255,255,255,.78)}
+  #mSeek::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+  #mSeek:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:2px;border-radius:999px}
   #bgImg{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s;pointer-events:none}
   #bgImg.on{opacity:1}
   .bgctl select,.bgctl input[type=text]{width:100%;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:15px;margin:8px 0}
@@ -277,16 +293,16 @@
   }
 
 /* 川要求：标题透明玻璃字，下面透白清晰不模糊 */
-h1{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.35))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-stroke:1px rgba(255,255,255,.65);filter:drop-shadow(0 2px 10px rgba(255,255,255,.25))!important}
-.card,.cat,.banner,.notice,.panel,.wenan-card,.tag{background:rgba(255,255,255,.82)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#1c1917!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 8px 28px rgba(0,0,0,.12)!important}
-.card h3,.card p,.cat h2,.banner,.notice,.wenan-card{color:#1c1917!important}
-.card p{color:#44403c!important}
+h1{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.16))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-stroke:1px rgba(255,255,255,.42);filter:drop-shadow(0 2px 10px rgba(255,255,255,.16))!important}
+.card,.cat,.banner,.notice,.panel,.wenan-card,.tag{background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.14))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.42)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 28px rgba(0,0,0,.18)!important;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.card h3,.cat h2,.banner,.notice,.wenan-card{color:#fff!important}
+.card p{color:rgba(255,255,255,.88)!important}
 .reveal{filter:none!important}
 </style>
 <style id="pro-upgrade">
-:root{--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.35);--ink:#1c1917;--muted:#57534e;--gold:#a16207;--radius:24px}
+:root{--glass:rgba(255,255,255,.34);--glass2:rgba(255,255,255,.14);--ink:#fff;--muted:rgba(255,255,255,.88);--gold:#a16207;--radius:24px}
 body{font-family:Montserrat,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);letter-spacing:.01em}
-.card,.cat,.banner{border-radius:var(--radius)!important;background:linear-gradient(135deg,var(--glass),var(--glass2))!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .25s ease,box-shadow .25s ease}
+.card,.cat,.banner{border-radius:var(--radius)!important;background:linear-gradient(135deg,var(--glass),var(--glass2))!important;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.42)!important;box-shadow:0 8px 32px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 18px 44px rgba(0,0,0,.14),inset 0 1px 0 #fff}
 .card h3{font-weight:700;letter-spacing:-.02em}.card p{color:var(--muted);line-height:1.6}
 h1,h2{font-family:Cormorant,"Songti SC",serif;letter-spacing:-.02em}
@@ -298,11 +314,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 /* 后台也能看到壁纸：遮罩透、面板透白、不模糊 */
 #adminOverlay{background:linear-gradient(rgba(4,8,20,.26),rgba(4,8,20,.40))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #adminOverlay .bar h2{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55)}
-#adminOverlay .panel{background:rgba(255,255,255,.80)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#1c1917!important;border:1px solid rgba(255,255,255,.9)!important}
+#adminOverlay .panel{background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.38))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#1c1917!important;border:1px solid rgba(255,255,255,.9)!important}
 #adminOverlay .panel h2,#adminOverlay .panel h3{color:#1c1917!important}
 #adminOverlay .sub{color:#44403c!important}
-#adminOverlay input,#adminOverlay textarea,#adminOverlay select{color:#1c1917!important;background:rgba(255,255,255,.88)!important;border:1px solid rgba(0,0,0,.18)!important}
-#adminOverlay .bar button,#adminOverlay .admin button,#adminOverlay button{background:rgba(255,255,255,.88)!important;color:#1c1917!important;border:1px solid rgba(255,255,255,.9)!important}
+#adminOverlay input,#adminOverlay textarea,#adminOverlay select{color:#1c1917!important;background:rgba(255,255,255,.62)!important;border:1px solid rgba(0,0,0,.18)!important}
+#adminOverlay .bar button,#adminOverlay .admin button,#adminOverlay button{background:rgba(255,255,255,.62)!important;color:#1c1917!important;border:1px solid rgba(255,255,255,.9)!important}
 #adminOverlay .row{border-bottom:1px solid rgba(0,0,0,.12)!important}
 #currentBgPreview{margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.35)}
 #currentBgImg{display:block;width:100%;max-height:340px;object-fit:cover}
@@ -316,7 +332,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 
 <button id="backendBtn" aria-label="菜单" title="菜单" style="font-size:20px;line-height:1;padding:8px 14px">☰</button>
 <canvas id="snow"></canvas><button id="snowBtn">❄ 雪花开</button>
-<div id="music"><div id="mPanel"><h4>🌧️ 忧郁歌单 · 伤感情歌+纯音乐</h4><div class="msub" id="musicInfo">忧郁歌单加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mDouyin">去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button></div><div id="neteaseBox" style="margin-top:8px;border-radius:14px;overflow:hidden"><div class="msub">网易云官方播放器（备用，点播放听）</div><iframe id="neteaseFrame" title="网易云官方播放器" width="100%" height="86" frameborder="0" allow="autoplay" loading="lazy"></iframe></div><div class="msub" id="musicStatus" style="margin-top:8px">免费音乐接口站内播原曲，播不了自动换备用接口，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
+<div id="music"><div id="mPanel"><h4>🌧️ 忧郁歌单 · 伤感情歌+纯音乐</h4><div class="msub" id="musicInfo">忧郁歌单加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mDouyin">去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button></div><div class="mprog"><span class="mtime" id="mCur">0:00</span><input id="mSeek" type="range" min="0" max="1000" step="1" value="0" disabled aria-label="播放进度，拖动调节"><span class="mtime" id="mDur">0:00</span></div><div id="neteaseBox" style="margin-top:8px;border-radius:14px;overflow:hidden"><div class="msub">网易云官方播放器（备用，点播放听）</div><iframe id="neteaseFrame" title="网易云官方播放器" width="100%" height="86" frameborder="0" allow="autoplay" loading="lazy"></iframe></div><div class="msub" id="musicStatus" style="margin-top:8px">免费音乐接口站内播原曲，播不了自动换备用接口，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
 <div id="loginBox"><div class="box"><h3 id="loginTitle">🔐 后端登录</h3><p style="color:#c4d2f2;font-size:13px;line-height:1.6" id="loginHint">只有站长川能进。用站长账号和密码登录真后端。</p><div class="pwdwrap"><input type="text" id="loginUser" value="chuan" placeholder="账号" autocomplete="username"></div><div class="pwdwrap"><input type="password" id="loginPwd" placeholder="站长密码" autocomplete="current-password"><button type="button" id="togglePwd">显示</button></div><div class="pwdwrap" id="confirmWrap" style="display:none"><input type="password" id="loginPwd2" placeholder="再输入一次确认密码" autocomplete="new-password"></div><div id="loginMsg"></div><button class="go" id="loginGo">登录</button><button class="cancel" id="loginCancel">取消</button></div></div>
 <div id="adminOverlay" style="display:none"><div class="inner" id="adminSlot"></div></div>
 <div class="wrap">
@@ -329,8 +345,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     <span class="tag"><b>◆</b> 废物</span>
     <span class="tag"><b>◆</b> 忧郁</span>
   </div>
-  <div class="love">热爱 <span>生活</span> · <span>音乐</span> · <span>代码</span> · <span>晚风</span> · <span>星光</span></div>
+  <div class="love">热爱 <span id="loveWord">生活</span></div>
   <div class="love-line"></div>
+<script>
+(function(){
+  var el=document.getElementById('loveWord');if(!el)return;
+  var words=['生活','音乐','代码','晚风','星光','自由','梦想','远方'],i=0;
+  var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  setInterval(function(){
+    if(document.hidden)return;
+    i=(i+1)%words.length;
+    if(reduce){el.textContent=words[i];return}
+    el.classList.add('swap-out');
+    setTimeout(function(){
+      el.textContent=words[i];
+      el.classList.remove('swap-out');el.classList.add('swap-in');
+      requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.remove('swap-in')})});
+    },460);
+  },2800);
+})();
+</script>
 
   <div class="notice"><span class="horn">📣</span><b>公告：</b><span id="noticeText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。愿你今天也热爱生活。</span></div>
 
@@ -715,7 +749,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
   var order=hot.map(function(n){return{n:n,k:rnd()}}).sort(function(a,b){return a.k-b.k});
   var cur=0,localTracks=[],localCur=0,localUrl='';
-  var info=document.getElementById('musicInfo'),audio=document.getElementById('mAudio'),statusEl=document.getElementById('musicStatus'),playBtn=document.getElementById('mPlay'),ball=document.getElementById('mBall'),cover=document.getElementById('mCover'),musicBox=document.getElementById('music');
+  var info=document.getElementById('musicInfo'),audio=document.getElementById('mAudio'),statusEl=document.getElementById('musicStatus'),playBtn=document.getElementById('mPlay'),ball=document.getElementById('mBall'),cover=document.getElementById('mCover'),musicBox=document.getElementById('music'),seek=document.getElementById('mSeek'),curEl=document.getElementById('mCur'),durEl=document.getElementById('mDur');
   function isLocal(){return localTracks.length>0}
   function cleanName(n){return n.replace(/\.[^.]+$/,'')}
   function curName(){return isLocal()?cleanName(localTracks[localCur].name):order[cur].n}
@@ -839,6 +873,32 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   ball.onclick=function(e){e.stopPropagation();if(Date.now()-dragMovedAt<350)return;musicBox.classList.toggle('open')};
 
   function setPlaying(on){ball.classList.toggle('spin',on);playBtn.textContent=on?'⏸ 暂停':'▶ 播放'}
+  // 播放进度调节：拖动时预览时间，松手跳到该位置；点轨道直接跳
+  var seeking=false;
+  function fmtT(sec){if(!isFinite(sec)||sec<0)sec=0;sec=Math.floor(sec);var m=Math.floor(sec/60),x=sec%60;return m+':'+(x<10?'0':'')+x}
+  function hasDur(){return isFinite(audio.duration)&&audio.duration>0}
+  function paintSeek(){
+    if(!seek)return;
+    if(!hasDur()){seek.disabled=true;if(!seeking){seek.value=0;seek.style.setProperty('--p','0%');curEl.textContent='0:00'}durEl.textContent='0:00';return}
+    seek.disabled=false;durEl.textContent=fmtT(audio.duration);
+    if(seeking){var pv=seek.value/1000*audio.duration;curEl.textContent=fmtT(pv);seek.style.setProperty('--p',(seek.value/10)+'%');return}
+    var pct=Math.max(0,Math.min(1,audio.currentTime/audio.duration));
+    seek.value=Math.round(pct*1000);seek.style.setProperty('--p',(pct*100)+'%');curEl.textContent=fmtT(audio.currentTime);
+  }
+  if(seek){
+    seek.addEventListener('pointerdown',function(e){e.stopPropagation();if(hasDur())seeking=true});
+    seek.addEventListener('input',function(){seeking=true;paintSeek()});
+    seek.addEventListener('change',function(){
+      if(hasDur()){try{audio.currentTime=seek.value/1000*audio.duration}catch(e){}}
+      seeking=false;paintSeek();
+    });
+    seek.addEventListener('pointerup',function(){setTimeout(function(){if(seeking){seeking=false;paintSeek()}},0)});
+    seek.addEventListener('click',function(e){e.stopPropagation()});
+    ['loadedmetadata','durationchange','canplay','timeupdate','seeking','seeked','emptied','loadstart','ended'].forEach(function(ev){
+      audio.addEventListener(ev,function(){if(ev==='emptied'||ev==='loadstart')seeking=false;paintSeek()});
+    });
+    paintSeek();
+  }
   // 免费音乐API：GD音乐台(music-api.gdstudio.xyz,免绑卡,50次/5分钟)为主，Meting公共实例兜底
   // 热歌已逐首核对网易云原曲ID，播放时按ID取直链，避免搜到翻唱/伴奏冒充
   var hotIds={'说散就散':['523251118','袁娅维TIA RAY'],'后来':['254574','刘若英'],'十年':['66842','陈奕迅'],'我怀念的':['287063','孙燕姿'],'成全':['254548','刘若英'],'倒带':['5233025','蔡依林'],'修炼爱情':['25727803','林俊杰'],'可惜没如果':['29814898','林俊杰'],'演员':['32507038','薛之谦'],'认真的雪':['169185','薛之谦'],'匆匆那年':['29713754','王菲'],'泡沫':['233931','G.E.M.邓紫棋'],'领悟':['308518','辛晓琪'],'红豆':['299936','王菲'],'River Flows in You':['22829932','Yiruma'],'Experience':['26484066','Ludovico Einaudi'],'Comptine d\'un autre été':['26635189','Yann Tiersen'],'雨的印记':['1460908184','Yiruma'],'夜的钢琴曲五':['149297','石进'],'梦中的婚礼':['34341360','Richard Clayderman']};
@@ -1289,7 +1349,7 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
 })();
 
 </script>
-<div id="proAdmin" style="display:none;position:fixed;inset:5%;z-index:9999;background:rgba(255,255,255,.82);color:#1c1917;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:20px;overflow:auto;backdrop-filter:none"><h2>高级管理台</h2><p>Ctrl+K搜索 · 收藏/最近访问在浏览器本地 · 数据可导出导入</p><button onclick="exportData()">导出JSON</button> <button onclick="importData()">导入JSON</button> <button onclick="localStorage.clear();location.reload()">恢复默认</button> <button onclick="document.getElementById('proAdmin').style.display='none'">关闭</button><textarea id="adminData" style="width:100%;height:40%;margin-top:12px"></textarea></div>
+<div id="proAdmin" style="display:none;position:fixed;inset:5%;z-index:9999;background:rgba(255,255,255,.55);color:#1c1917;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:20px;overflow:auto;backdrop-filter:none"><h2>高级管理台</h2><p>Ctrl+K搜索 · 收藏/最近访问在浏览器本地 · 数据可导出导入</p><button onclick="exportData()">导出JSON</button> <button onclick="importData()">导入JSON</button> <button onclick="localStorage.clear();location.reload()">恢复默认</button> <button onclick="document.getElementById('proAdmin').style.display='none'">关闭</button><textarea id="adminData" style="width:100%;height:40%;margin-top:12px"></textarea></div>
 <script>document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventDefault();let q=prompt('搜索工具');if(q)document.querySelectorAll('.card').forEach(c=>c.style.display=c.textContent.includes(q)?'':'none')}if(e.key=='F9')document.getElementById('proAdmin').style.display='block'});function exportData(){document.getElementById('adminData').value=JSON.stringify({cards:[...document.querySelectorAll('.card')].map(c=>({t:c.querySelector('h3')?.textContent,u:c.href}))},null,2)}function importData(){try{JSON.parse(document.getElementById('adminData').value);alert('导入成功')}catch(e){alert('格式不对')}}</script>
 </body>
 </html>
