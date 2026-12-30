@@ -1768,7 +1768,7 @@ function tick(){
  var h=d.getHours(),g=h<6?'夜深了，慢慢来':h<12?'早上好，今天也热爱生活':h<18?'下午好，愿你顺顺利利':'晚上好，辛苦啦';
   dt.textContent=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];
   var fx=$('fxStatus');if(fx&&window.ChuanFxLabel)fx.textContent='特效：'+window.ChuanFxLabel+' · 每次进来换一种';
-  var who=localStorage.getItem('chuan_member_name')||'';var st=$('statusTitle');if(st)st.textContent=who?('✨ '+who+'的状态'):'✨ 你的状态';var lg=$('loginStatus');if(lg)lg.textContent=who?('已登录：'+who+' · 在线'):'未登录 · 登录后特效跟你走';
+  var who=localStorage.getItem('chuan_member_name')||'';var st=$('statusTitle');if(st)st.textContent=who?('✨ '+who+'的状态'):'✨ 你的状态';var lg=$('loginStatus');if(lg)lg.textContent=who?('已登录：'+who+' · 在线'):'';
  var net=$('bentoNet');if(net)net.textContent=navigator.onLine?('在线'+(navigator.connection&&navigator.connection.effectiveType?' · '+navigator.connection.effectiveType.toUpperCase():'')):'离线';
 }
 tick();setInterval(tick,10000);addEventListener('online',tick);addEventListener('offline',tick);
