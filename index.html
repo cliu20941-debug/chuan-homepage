@@ -333,7 +333,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 <div id="bgImg"></div>
 <div id="loader"><img id="loaderAvatar" alt=""><div id="loadbar"><div id="loadfill"></div></div><div id="loadpct">0%</div><div id="loadtxt">正在加载...</div><div id="loadWenan"></div></div>
-<div id="popup"><div class="box"><h3>📣 公告</h3><p id="popupText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。愿你今天也热爱生活。</p><button id="popupOk">我知道了</button></div></div>
+<div id="popup"><div class="box"><h3>📣 公告</h3><p id="popupText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。只有完整功能区（AI聚合比价、超级薅羊毛空间）需要注册才能使用，其他功能不用注册、直接使用。愿你今天也热爱生活。</p><button id="popupOk">我知道了</button></div></div>
 
 <button id="backendBtn" aria-label="菜单" title="菜单" style="font-size:20px;line-height:1;padding:8px 14px">☰</button>
 <canvas id="snow"></canvas><canvas id="rain"></canvas><canvas id="sakura"></canvas><button id="snowBtn">❄ 雪花开</button><button id="rainBtn">🌧 下雨关</button><button id="sakuraBtn">🌸 樱花关</button>
@@ -371,13 +371,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 })();
 </script>
 
-  <div class="notice"><span class="horn">📣</span><b>公告：</b><span id="noticeText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。愿你今天也热爱生活。</span></div>
+  <div class="notice"><span class="horn">📣</span><b>公告：</b><span id="noticeText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。只有完整功能区（AI聚合比价、超级薅羊毛空间）需要注册才能使用，其他功能不用注册、直接使用。愿你今天也热爱生活。</span></div>
 
   
 
   
   <section class="wenan-card reveal" id="wenanSection"><h2>🌧️ 今日文案</h2><div class="wenan-text" id="wenanText"></div><div class="wenan-meta" id="wenanMeta"></div><div class="wenan-btns"><button class="ghost" id="wenanCopy">复制</button><button class="ghost" id="wenanFav">收藏</button><a class="ghost" href="wenan/">文案空间 →</a></div><div class="wenan-meta" id="wenanMsg" style="margin-top:10px"></div></section>
-<!-- 川的完整功能区：AI聚合比价 / 全球情报站 / 超级薅羊毛 / Agent总部（需注册） -->
+<!-- 川的完整功能区：AI聚合比价 / 超级薅羊毛（需注册） -->
 <style>
 #fullModules{margin:22px 0}
 .fm-glass{background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.25);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 18px 45px rgba(0,0,0,.28);backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
@@ -424,7 +424,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 </style>
 <section id="fullModules" class="fm-glass reveal fm-collapsed">
   <div class="fm-head"><h2>✨ 完整功能区</h2><button class="fm-btn" id="fmToggle">展开 ▾</button></div>
-  <div class="fm-sub">AI聚合比价 · 全球情报站 · 超级薅羊毛空间 · Agent总部 —— 这四个完整功能注册后使用，其他功能直接用。</div>
+  <div class="fm-sub">AI聚合比价 · 超级薅羊毛空间 —— 这两个完整功能注册后使用，其他功能直接用。</div>
   <div class="fm-auth">
     <span id="fmAuthStatus">未登录</span>
     <span id="fmWeather" class="fm-tag">正在定位天气…</span>
@@ -434,9 +434,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   </div>
   <div class="fm-tabs">
     <button class="fm-btn on" data-fmtab="bijia">AI聚合比价</button>
-    <button class="fm-btn" data-fmtab="qingbao">全球情报站</button>
     <button class="fm-btn" data-fmtab="yangmao">超级薅羊毛</button>
-    <button class="fm-btn" data-fmtab="agent">Agent总部</button>
   </div>
   <div class="fm-lock fm-locked" id="fmLock">
     <div class="fm-body">
@@ -450,15 +448,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
         <div id="bjCompare" style="margin-top:16px"></div>
         <div class="fm-sub" style="margin-top:12px">只做信息聚合，价格为快照示例，购买请前往原站确认；本站不下单。</div>
       </div>
-      <!-- 全球情报站 -->
-      <div class="fm-pane" id="fm-qingbao">
-        <canvas id="globeCanvas" width="640" height="640"></canvas>
-        <div class="fm-sub" style="text-align:center">拖动地球旋转 · 点下面国家看情报卡 · 小小瑶新版 · 18 个国家</div>
-        <div class="fm-row" id="qbChips" style="justify-content:center"></div>
-        <div class="fm-card" id="qbCard"></div>
-        <div class="fm-stats" id="qbClocks" style="margin-top:14px"></div>
-      </div>
-      <!-- 超级薅羊毛 -->
+
       <div class="fm-pane" id="fm-yangmao">
         <div class="fm-floors" id="ymFloors"></div>
         <div class="fm-row"><input class="fm-input" id="ymSearch" placeholder="搜索红包、外卖券、免费活动…"></div>
@@ -466,17 +456,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
         <div class="fm-grid" id="ymGrid"></div>
         <div class="fm-sub" style="margin-top:12px">每天 09:20 搜集、09:30 推送；口令类以卡包到账为准，领前看清截止时间。</div>
       </div>
-      <!-- Agent总部 -->
-      <div class="fm-pane" id="fm-agent">
-        <div class="fm-office" id="agOffice"></div>
-        <div class="fm-row">
-          <select class="fm-select" id="agMember" style="flex:0 1 200px"></select>
-          <input class="fm-input" id="agTask" placeholder="给成员派活，如：搜今天的免费活动">
-          <button class="fm-btn on" id="agSend">派活</button>
-        </div>
-        <div class="fm-grid" id="agTasks"></div>
-      </div>
-    </div>
+
   </div>
 </section>
 <div class="fm-modal" id="fmAuthModal"><div class="fm-modalbox">
@@ -500,7 +480,7 @@ setAuthUI();
 var mode='register';
 function openAuth(m){mode=m;$('fmAuthTitle').textContent=m==='register'?'注册':'登录';$('fmCodeRow').style.display=m==='register'?'':'none';$('fmAuthSubmit').textContent=m==='register'?'注册并登录':'登录';$('fmPasswordLabel').textContent=m==='register'?'设置你的密码':'你的密码';$('fmPassword').placeholder=m==='register'?'自己设置密码（至少6位）':'填写你的密码';$('fmPassword').autocomplete=m==='register'?'new-password':'current-password';$('fmAuthMsg').textContent='';$('fmAuthModal').classList.add('on')}
 $('fmOpenRegister').onclick=function(){openAuth('register')};
-(function(){var sec=$('fullModules'),btn=$('fmToggle');if(!sec||!btn)return;function apply(open){sec.classList.toggle('fm-collapsed',!open);btn.textContent=open?'收起 ▴':'展开 ▾';try{localStorage.setItem('chuan_fm_open',open?'1':'0')}catch(e){}if(open&&$('fm-qingbao')&&$('fm-qingbao').classList.contains('on')&&typeof drawGlobe==='function')drawGlobe()}var saved=null;try{saved=localStorage.getItem('chuan_fm_open')}catch(e){}apply(saved==='1');btn.onclick=function(){apply(sec.classList.contains('fm-collapsed'))}})();
+(function(){var sec=$('fullModules'),btn=$('fmToggle');if(!sec||!btn)return;function apply(open){sec.classList.toggle('fm-collapsed',!open);btn.textContent=open?'收起 ▴':'展开 ▾';try{localStorage.setItem('chuan_fm_open',open?'1':'0')}catch(e){}}var saved=null;try{saved=localStorage.getItem('chuan_fm_open')}catch(e){}apply(saved==='1');btn.onclick=function(){apply(sec.classList.contains('fm-collapsed'))}})();
 $('fmOpenLogin').onclick=function(){openAuth('login')};
 $('fmAuthClose').onclick=function(){$('fmAuthModal').classList.remove('on')};
 window.chuanMemberApi=api;window.chuanOpenAuth=openAuth;
@@ -526,7 +506,7 @@ $('fmAuthSubmit').onclick=function(){
   }).then(done).catch(function(e){$('fmAuthMsg').textContent='注册失败：'+e.message});
 };
 /* tabs */
-document.querySelectorAll('[data-fmtab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-fmtab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.fm-pane').forEach(function(p){p.classList.remove('on')});$('fm-'+b.dataset.fmtab).classList.add('on');if(b.dataset.fmtab==='qingbao')drawGlobe()}});
+document.querySelectorAll('[data-fmtab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-fmtab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.fm-pane').forEach(function(p){p.classList.remove('on')});$('fm-'+b.dataset.fmtab).classList.add('on')}});
 /* ===== AI聚合比价 ===== */
 var BJ=[
  {t:'ChatGPT Plus 代充',c:'GPT Plus',p:98,o:145,s:1204,shop:'云福寄售',src:'直抓'},
@@ -559,50 +539,6 @@ function renderBJ(){
 }
 function renderCmp(){$('bjCompare').innerHTML=bjCmp.length?'<div class="fm-card"><h3>对比（最多3个）</h3>'+bjCmp.map(function(i){var x=BJ[i];return '<p>'+x.t+'：¥'+x.p+' · 有货'+x.s+' · '+x.shop+'</p>'}).join('')+'<button class="fm-btn" onclick="this.parentNode.remove()">清空对比</button></div>':''}
 $('bjSearch').oninput=renderBJ;$('bjSort').onchange=renderBJ;renderBJ();
-/* ===== 全球情报站 ===== */
-var QB=[
- {n:'中国',city:'北京',lat:39.9,lon:116.4,info:'首都北京。东亚动态、科技与经济热点汇总。',tz:'Asia/Shanghai',clock:1},
- {n:'美国',city:'华盛顿',lat:38.9,lon:-77,info:'首都华盛顿。北美科技、AI 与市场动态。',tz:'America/New_York',clock:1},
- {n:'日本',city:'东京',lat:35.7,lon:139.7,info:'首都东京。日本科技与动漫动态。',tz:'Asia/Tokyo',clock:1},
- {n:'韩国',city:'首尔',lat:37.6,lon:127,info:'首都首尔。韩流、半导体与科技动态。',tz:'Asia/Seoul'},
- {n:'新加坡',city:'新加坡',lat:1.35,lon:103.8,info:'东南亚枢纽，时区与北京相同。',tz:'Asia/Singapore',clock:1},
- {n:'泰国',city:'曼谷',lat:13.75,lon:100.5,info:'首都曼谷。东南亚旅游与美食。',tz:'Asia/Bangkok'},
- {n:'印度',city:'新德里',lat:28.6,lon:77.2,info:'首都新德里。南亚科技与电影。',tz:'Asia/Kolkata'},
- {n:'英国',city:'伦敦',lat:51.5,lon:-0.12,info:'首都伦敦。金融与欧洲动态。',tz:'Europe/London',clock:1},
- {n:'法国',city:'巴黎',lat:48.85,lon:2.35,info:'首都巴黎。欧盟动态与时尚。',tz:'Europe/Paris',clock:1},
- {n:'德国',city:'柏林',lat:52.5,lon:13.4,info:'首都柏林。欧洲工业与科技。',tz:'Europe/Berlin'},
- {n:'俄罗斯',city:'莫斯科',lat:55.75,lon:37.6,info:'首都莫斯科。横跨欧亚的大国。',tz:'Europe/Moscow'},
- {n:'澳大利亚',city:'悉尼',lat:-33.9,lon:151.2,info:'最大城市悉尼，大洋洲动态，12月是夏季。',tz:'Australia/Sydney',clock:1},
- {n:'加拿大',city:'渥太华',lat:45.4,lon:-75.7,info:'首都渥太华。北美另一端。',tz:'America/Toronto'},
- {n:'巴西',city:'巴西利亚',lat:-15.8,lon:-47.9,info:'首都巴西利亚。南美最大国家。',tz:'America/Sao_Paulo'},
- {n:'阿联酋',city:'迪拜',lat:25.2,lon:55.3,info:'迪拜。航空枢纽，时区 UTC+4。',tz:'Asia/Dubai',clock:1},
- {n:'埃及',city:'开罗',lat:30,lon:31.2,info:'首都开罗。尼罗河与金字塔。',tz:'Africa/Cairo'},
- {n:'土耳其',city:'伊斯坦布尔',lat:41,lon:29,info:'伊斯坦布尔。横跨欧亚的城市。',tz:'Europe/Istanbul'},
- {n:'新西兰',city:'奥克兰',lat:-36.85,lon:174.76,info:'最大城市奥克兰。南半球岛国。',tz:'Pacific/Auckland'}
-];
-var rot=0.6,drag=null;
-function drawGlobe(){
- var cv=$('globeCanvas'),ctx=cv.getContext('2d'),W=cv.width,cx=W/2,cy=W/2,R=W*0.42;
- ctx.clearRect(0,0,W,W);
- var g=ctx.createRadialGradient(cx-R*0.4,cy-R*0.4,R*0.1,cx,cy,R);g.addColorStop(0,'rgba(186,230,253,.95)');g.addColorStop(1,'rgba(59,130,246,.55)');
- ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.stroke();
- ctx.strokeStyle='rgba(255,255,255,.45)';
- for(var i=0;i<12;i++){ctx.beginPath();ctx.ellipse(cx,cy,Math.abs(Math.cos(rot+i*Math.PI/6))*R,R,0,0,7);ctx.stroke()}
- for(var j=-2;j<=2;j++){ctx.beginPath();ctx.ellipse(cx,cy+j*R/3,R*Math.cos(j*0.42),R*0.18,0,0,7);ctx.stroke()}
- QB.forEach(function(q){var lon=(q.lon*Math.PI/180)+rot,lat=q.lat*Math.PI/180;var x=cx+R*Math.cos(lat)*Math.sin(lon),y=cy-R*Math.sin(lat),z=Math.cos(lat)*Math.cos(lon);if(z>-0.15){ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle='#f43f5e';ctx.fill();ctx.fillStyle='#243044';ctx.font='22px sans-serif';ctx.fillText(q.n,x+10,y+6)}});
- var issA=Date.now()/9000;ctx.beginPath();ctx.arc(cx+Math.cos(issA)*(R+34),cy+Math.sin(issA)*(R*0.45),6,0,7);ctx.fillStyle='#f59e0b';ctx.fill();ctx.fillStyle='#243044';ctx.font='20px sans-serif';ctx.fillText('ISS',cx+Math.cos(issA)*(R+34)+10,cy+Math.sin(issA)*(R*0.45));
-}
-setInterval(function(){if($('fm-qingbao').classList.contains('on')&&!drag){rot+=0.004;drawGlobe()}},50);
-var cv=$('globeCanvas');
-cv.addEventListener('pointerdown',function(e){drag=e.clientX});
-cv.addEventListener('pointermove',function(e){if(drag!==null){rot+=(e.clientX-drag)*0.01;drag=e.clientX;drawGlobe()}});
-cv.addEventListener('pointerup',function(){drag=null});
-function qbShow(q){$('qbCard').innerHTML='<span class="fm-tag">'+q.n+'</span><h3>'+q.n+' · '+q.city+'情报</h3><p>'+q.info+'</p><p>当地时间：'+new Date().toLocaleString('zh-CN',{timeZone:q.tz})+'</p><p style="opacity:.7;font-size:12px">信息为城市常识快照，实时新闻请查官方来源。</p>'}
-$('qbChips').innerHTML=QB.map(function(q,i){return '<button class="fm-chip" data-qb="'+i+'">'+q.n+'</button>'}).join('');
-document.querySelectorAll('[data-qb]').forEach(function(b){b.onclick=function(){qbShow(QB[+b.dataset.qb])}});
-qbShow(QB[0]);
-function clocks(){$('qbClocks').innerHTML=QB.filter(function(q){return q.clock}).map(function(q){return '<div class="fm-stat"><span>'+q.n+' · '+q.city+'</span><b style="font-size:16px">'+new Date().toLocaleTimeString('zh-CN',{timeZone:q.tz,hour12:false})+'</b></div>'}).join('')}
-clocks();setInterval(clocks,1000);
 /* ===== 超级薅羊毛 ===== */
 var YM=[
  {t:'支付宝消费券',c:'红包',d:'官方活动，定位符合才能领',code:'支付宝搜消费券'},
@@ -623,17 +559,6 @@ function renderYM(){var q=$('ymSearch').value.trim();var list=YM.filter(function
  document.querySelectorAll('[data-done]').forEach(function(b){b.onclick=function(){var i=+b.dataset.done;ymDone=ymDone.includes(i)?ymDone.filter(function(x){return x!==i}):ymDone.concat(i);localStorage.setItem('ym_done',JSON.stringify(ymDone));renderYM()}});
 }
 $('ymSearch').oninput=renderYM;renderYM();
-/* ===== Agent总部 ===== */
-var AG=[['Muse 队长','🦊'],['Claude','🐰'],['Gemini','🐱'],['Grok','🐺'],['豆包','🐶'],['Perplexity','🦉'],['ChatGPT','🐼'],['DeepSeek','🐳']];
-$('agMember').innerHTML=AG.map(function(a){return '<option>'+a[0]+'</option>'}).join('');
-$('agOffice').innerHTML=AG.map(function(a,i){return '<div class="fm-agent" data-ag="'+i+'" style="left:'+(6+i*11)+'%;top:'+(18+(i%3)*26)+'%"><span class="face">'+a[1]+'</span>'+a[0]+'</div>'}).join('');
-document.querySelectorAll('[data-ag]').forEach(function(el){el.onclick=function(){document.querySelectorAll('[data-ag]').forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');$('agMember').selectedIndex=+el.dataset.ag}});
-setInterval(function(){document.querySelectorAll('.fm-agent').forEach(function(el){el.style.left=(4+Math.random()*84)+'%';el.style.top=(8+Math.random()*70)+'%'})},3200);
-var agTasks=JSON.parse(localStorage.getItem('ag_tasks')||'[]');
-function renderTasks(){$('agTasks').innerHTML=agTasks.map(function(t,i){return '<div class="fm-card"><span class="fm-tag">'+t.m+'</span><span class="fm-tag">'+t.s+'</span><p>'+t.t+'</p><button class="fm-btn" data-agt="'+i+'">'+(t.s==='已完成'?'删除':'标记完成')+'</button></div>'}).join('')||'<p>还没有任务，派一个活试试。</p>';
- document.querySelectorAll('[data-agt]').forEach(function(b){b.onclick=function(){var i=+b.dataset.agt;if(agTasks[i].s==='已完成')agTasks.splice(i,1);else agTasks[i].s='已完成';localStorage.setItem('ag_tasks',JSON.stringify(agTasks));renderTasks()}})}
-$('agSend').onclick=function(){var t=$('agTask').value.trim();if(!t)return;agTasks.unshift({m:$('agMember').value,t:t,s:'进行中'});localStorage.setItem('ag_tasks',JSON.stringify(agTasks));$('agTask').value='';renderTasks()};
-renderTasks();
 })();
 </script>
 
@@ -740,10 +665,10 @@ renderTasks();
       row.appendChild(pin);row.appendChild(hide);list.appendChild(row);
     });
   }
-  var DEFAULT_NOTICE='热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。愿你今天也热爱生活。';
+  var DEFAULT_NOTICE='热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。只有完整功能区（AI聚合比价、超级薅羊毛空间）需要注册才能使用，其他功能不用注册、直接使用。愿你今天也热爱生活。';
   function getNotice(){try{return localStorage.getItem('chuan_notice')||DEFAULT_NOTICE}catch(e){return DEFAULT_NOTICE}}
   function applyNotice(){
-    var t=getNotice();if(t.indexOf('只有完整功能区')<0)t=t+'只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。';
+    var t=getNotice();if(t.indexOf('只有完整功能区')<0)t=t+'只有完整功能区（AI聚合比价、超级薅羊毛空间）需要注册才能使用，其他功能不用注册、直接使用。';
     var n=document.getElementById('noticeText');if(n)n.textContent=t;
     var pp=document.getElementById('popupText');if(pp)pp.textContent=t;
     var ta=document.getElementById('noticeEdit');if(ta)ta.value=t;
@@ -1691,7 +1616,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
         try { localStorage.setItem('chuan_notice', remote.notice); } catch (e) {}
         var n = document.getElementById('noticeText');
         var p = document.getElementById('popupText');
-        var rn=remote.notice;if(rn.indexOf('只有完整功能区')<0)rn=rn+'只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。';
+        var rn=remote.notice;if(rn.indexOf('只有完整功能区')<0)rn=rn+'只有完整功能区（AI聚合比价、超级薅羊毛空间）需要注册才能使用，其他功能不用注册、直接使用。';
         if (n) n.textContent = rn;
         if (p) p.textContent = rn;
       }
