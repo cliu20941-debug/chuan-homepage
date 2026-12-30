@@ -299,16 +299,16 @@
 
 /* 川要求：标题透明玻璃字，下面透白清晰不模糊 */
 h1{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.16))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-stroke:1px rgba(255,255,255,.42);filter:drop-shadow(0 2px 10px rgba(255,255,255,.16))!important}
-.card,.cat,.banner,.notice,.panel,.wenan-card,.tag{background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.14))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.42)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 28px rgba(0,0,0,.18)!important;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.card,.cat,.banner,.notice,.panel,.wenan-card,.tag{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 28px rgba(0,0,0,.18)!important;text-shadow:0 1px 8px rgba(0,0,0,.55)}
 .card h3,.cat h2,.banner,.notice,.wenan-card{color:#fff!important}
 .card p{color:rgba(255,255,255,.88)!important}
 .reveal{filter:none!important}
 </style>
 <style id="pro-upgrade">
-:root{--glass:rgba(255,255,255,.34);--glass2:rgba(255,255,255,.14);--ink:#fff;--muted:rgba(255,255,255,.88);--gold:#a16207;--radius:24px}
+:root{--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.02);--ink:#fff;--muted:rgba(255,255,255,.88);--gold:#a16207;--radius:24px}
 body{font-family:Montserrat,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);letter-spacing:.01em}
-.card,.cat,.banner{border-radius:var(--radius)!important;background:linear-gradient(135deg,var(--glass),var(--glass2))!important;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.42)!important;box-shadow:0 8px 32px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 18px 44px rgba(0,0,0,.14),inset 0 1px 0 #fff}
+.card,.cat,.banner{border-radius:var(--radius)!important;background:linear-gradient(135deg,var(--glass),var(--glass2))!important;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.25)!important;box-shadow:0 8px 32px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 18px 44px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.25)}
 .card h3{font-weight:700;letter-spacing:-.02em}.card p{color:var(--muted);line-height:1.6}
 h1,h2{font-family:Cormorant,"Songti SC",serif;letter-spacing:-.02em}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -1730,31 +1730,31 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
 /* Bento + 状态卡 */
 #bento{margin:28px auto 0;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;text-align:left}
 .bento-card{border-radius:26px;padding:20px;position:relative;overflow:hidden;color:#fff;
- background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.46);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 32px rgba(0,0,0,.20);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+ background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.25);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 32px rgba(0,0,0,.20);text-shadow:0 1px 8px rgba(0,0,0,.55)}
 .bento-card h3{font-size:15px;opacity:.92}.bento-big{font-size:34px;font-weight:850;margin:8px 0 4px;letter-spacing:-.02em}
 .bento-sub{font-size:13px;line-height:1.65;color:rgba(255,255,255,.92)}
 .swatch-row{display:flex;gap:9px;margin-top:13px}.swatch{width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.75);cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(0,0,0,.25)}
-.bento-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.bento-actions button{border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.24);color:#fff;border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}
+.bento-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.bento-actions button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}
 .status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;margin-right:6px}
 @media(max-width:760px){#bento{grid-template-columns:1fr 1fr}.bento-card:first-child{grid-column:1/-1}}
 @media(max-width:460px){#bento{grid-template-columns:1fr}}
 /* 命令面板 */
 #cmdPalette{position:fixed;inset:0;z-index:10020;display:none;align-items:flex-start;justify-content:center;padding:9vh 14px 14px;background:rgba(3,6,12,.55);backdrop-filter:none}
 #cmdPalette.open{display:flex}.cmd-box{width:min(640px,96vw);border-radius:28px;overflow:hidden;color:#fff;
- background:linear-gradient(150deg,rgba(255,255,255,.40),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.65);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 30px 80px rgba(0,0,0,.45)}
+ background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.3);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 80px rgba(0,0,0,.45)}
 #cmdInput{width:100%;border:0;outline:0;padding:19px 21px;font-size:17px;color:#fff;background:transparent}
 #cmdInput::placeholder{color:rgba(255,255,255,.78)}#cmdList{max-height:52vh;overflow:auto;padding:8px}
 .cmd-item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:#fff;padding:12px;border-radius:17px;cursor:pointer}
 .cmd-item.sel,.cmd-item:hover{background:rgba(255,255,255,.28)}.cmd-item small{display:block;opacity:.82;margin-top:2px}
-.cmd-ico{width:38px;height:38px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff}
+.cmd-ico{width:38px;height:38px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 /* 音乐歌词+队列 */
-#mLyric{margin-top:10px;padding:11px 12px;border-radius:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);min-height:58px}
+#mLyric{margin-top:10px;padding:11px 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.25);min-height:58px}
 #mLyricNow{font-size:14px;font-weight:750;line-height:1.55}#mLyricNext{font-size:12px;opacity:.82;margin-top:3px;line-height:1.5}
 #mQueue{margin-top:9px;max-height:150px;overflow:auto;display:none;gap:5px}
 #mQueue.open{display:grid}.q-item{display:flex;justify-content:space-between;gap:8px;border:1px solid rgba(255,255,255,.34)!important;background:rgba(255,255,255,.14)!important;padding:8px 10px!important;border-radius:13px!important;font-size:12.5px;text-align:left}
-.q-item.cur{background:rgba(255,255,255,.42)!important}.q-item span:last-child{opacity:.78}
+.q-item.cur{background:rgba(255,255,255,.14)!important}.q-item span:last-child{opacity:.78}
 /* 后端高级仪表盘 */
 #dash{margin-top:16px}.dash-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dash-head h2{flex:1}
 .live-pill{font-size:12px;font-weight:800;padding:7px 11px;border-radius:999px;background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.45);color:#166534}
