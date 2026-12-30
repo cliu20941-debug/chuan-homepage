@@ -154,6 +154,7 @@
   .cat .card .ico{width:46px;height:46px;border-radius:13px}
   /* snow + music */
   #snow,#rain,#sakura{position:fixed;inset:0;z-index:2;pointer-events:none}
+  #snowBtn,#rainBtn,#sakuraBtn{display:none!important}
   #rainBtn{position:fixed;top:64px;left:12px;z-index:300;border:1px solid rgba(255,255,255,.45);background:rgba(15,23,42,.55);backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;font-size:14px;min-height:44px}
   #sakuraBtn{position:fixed;top:116px;left:12px;z-index:300;border:1px solid rgba(255,255,255,.45);background:rgba(15,23,42,.55);backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;font-size:14px;min-height:44px}
   #snowBtn{position:fixed;top:12px;left:12px;z-index:300;border:1px solid rgba(255,255,255,.45);background:rgba(15,23,42,.55);backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;font-size:14px;min-height:44px}
@@ -955,8 +956,18 @@ renderTasks();
 
 <script>
 (function(){
+  // 特效：每次进站随机一种（雪花/下雨/樱花），跟上次不同；按登录人保存
+  var FX_LIST=[{id:'snow',label:'❄ 雪花飘落'},{id:'rain',label:'🌧 下雨'},{id:'sakura',label:'🌸 樱花飘落'}];
+  var fxWho=localStorage.getItem('chuan_member_name')||'guest';
+  var fxKey='chuan_fx_'+fxWho;
+  var fxPrev=localStorage.getItem(fxKey)||'';
+  var fxPick=FX_LIST[Math.floor(Math.random()*FX_LIST.length)];
+  if(fxPick.id===fxPrev)fxPick=FX_LIST[(FX_LIST.indexOf(fxPick)+1)%FX_LIST.length];
+  localStorage.setItem(fxKey,fxPick.id);
+  window.ChuanFx=fxPick.id;window.ChuanFxLabel=fxPick.label;
+  window.nextFx=function(){var cur=localStorage.getItem(fxKey)||window.ChuanFx;var rest=FX_LIST.filter(function(f){return f.id!==cur});var nx=rest[Math.floor(Math.random()*rest.length)];localStorage.setItem(fxKey,nx.id);location.reload()};
   // 雪花
-  var cv=document.getElementById('snow'),ctx=cv.getContext&&cv.getContext('2d'),flakes=[],snowOn=localStorage.getItem('chuan_snow')!=='0';
+  var cv=document.getElementById('snow'),ctx=cv.getContext&&cv.getContext('2d'),flakes=[],snowOn=window.ChuanFx==='snow';
   function resize(){cv.width=innerWidth;cv.height=innerHeight}
   resize();addEventListener('resize',resize);
   var N=innerWidth<640?55:90;
@@ -966,9 +977,9 @@ renderTasks();
   var sb=document.getElementById('snowBtn');
   function snowLabel(){sb.textContent=snowOn?'❄ 雪花开':'❄ 雪花关';cv.style.display=snowOn?'block':'none'}
   snowLabel();
-  sb.onclick=function(e){e.stopPropagation();snowOn=!snowOn;localStorage.setItem('chuan_snow',snowOn?'1':'0');snowLabel()};
+  sb.onclick=function(e){e.stopPropagation();window.nextFx()};
   // 下雨：斜落雨丝 + 落地水花，带阵风
-  var rcv=document.getElementById('rain'),rctx=rcv.getContext&&rcv.getContext('2d'),drops=[],splashes=[],rainOn=localStorage.getItem('chuan_rain')==='1',wind=0,windT=0;
+  var rcv=document.getElementById('rain'),rctx=rcv.getContext&&rcv.getContext('2d'),drops=[],splashes=[],rainOn=window.ChuanFx==='rain',wind=0,windT=0;
   function rresize(){rcv.width=innerWidth;rcv.height=innerHeight}
   rresize();addEventListener('resize',rresize);
   var RN=innerWidth<640?60:100;
@@ -978,9 +989,9 @@ renderTasks();
   var rb=document.getElementById('rainBtn');
   function rainLabel(){rb.textContent=rainOn?'🌧 下雨开':'🌧 下雨关';rcv.style.display=rainOn?'block':'none'}
   rainLabel();
-  rb.onclick=function(e){e.stopPropagation();rainOn=!rainOn;localStorage.setItem('chuan_rain',rainOn?'1':'0');rainLabel()};
+  rb.onclick=function(e){e.stopPropagation();window.nextFx()};
   // 樱花：花瓣翻转飘落 + 阵风 + 远近层次
-  var scv=document.getElementById('sakura'),sctx=scv.getContext&&scv.getContext('2d'),petals=[],sakuraOn=localStorage.getItem('chuan_sakura')==='1',swind=0,swindT=0;
+  var scv=document.getElementById('sakura'),sctx=scv.getContext&&scv.getContext('2d'),petals=[],sakuraOn=window.ChuanFx==='sakura',swind=0,swindT=0;
   function sresize(){scv.width=innerWidth;scv.height=innerHeight}
   sresize();addEventListener('resize',sresize);
   var SN=innerWidth<640?45:70,PCOLORS=['#ffb7c9','#ff9ebb','#ffd1dc','#f8a5c2','#ffc2d4'];
@@ -991,7 +1002,7 @@ renderTasks();
   var skb=document.getElementById('sakuraBtn');
   function sakuraLabel(){skb.textContent=sakuraOn?'🌸 樱花开':'🌸 樱花关';scv.style.display=sakuraOn?'block':'none'}
   sakuraLabel();
-  skb.onclick=function(e){e.stopPropagation();sakuraOn=!sakuraOn;localStorage.setItem('chuan_sakura',sakuraOn?'1':'0');sakuraLabel()};
+  skb.onclick=function(e){e.stopPropagation();window.nextFx()};
 
   // 音乐：QQ音乐小球 + 优先播后端上传的本地音乐(IndexedDB) + 无上传时Meting热歌 + 自动播放
   window.ChuanMusicDB=(function(){
@@ -1342,12 +1353,12 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
 <script>
 (function(){
   window.BG_PRESETS=[
-    {name:'山川河流',url:'https://picsum.photos/id/1015/1600/900'},
-    {name:'峡谷',url:'https://picsum.photos/id/1016/1600/900'},
-    {name:'雪山湖泊',url:'https://picsum.photos/id/1018/1600/900'},
-    {name:'山间云雾',url:'https://picsum.photos/id/1036/1600/900'},
-    {name:'花朵',url:'https://picsum.photos/id/1043/1600/900'},
-    {name:'城市夜景',url:'https://picsum.photos/id/1067/1600/900'}
+    {name:'山川河流',url:'https://picsum.photos/id/1015/900/1600'},
+    {name:'峡谷',url:'https://picsum.photos/id/1016/900/1600'},
+    {name:'雪山湖泊',url:'https://picsum.photos/id/1018/900/1600'},
+    {name:'山间云雾',url:'https://picsum.photos/id/1036/900/1600'},
+    {name:'花朵',url:'https://picsum.photos/id/1043/900/1600'},
+    {name:'城市夜景',url:'https://picsum.photos/id/1067/900/1600'}
   ];
   window.ANIME_WALLPAPERS=["https://w.wallhaven.cc/full/r2/wallhaven-r29w2m.jpg", "https://w.wallhaven.cc/full/gj/wallhaven-gjyoq7.png", "https://w.wallhaven.cc/full/72/wallhaven-72r8ry.jpg", "https://w.wallhaven.cc/full/we/wallhaven-we56z6.png", "https://w.wallhaven.cc/full/j3/wallhaven-j3mk8y.jpg", "https://w.wallhaven.cc/full/kw/wallhaven-kwqqkq.jpg", "https://w.wallhaven.cc/full/6k/wallhaven-6k1z3x.jpg", "https://w.wallhaven.cc/full/4y/wallhaven-4yjzd4.jpg", "https://w.wallhaven.cc/full/1p/wallhaven-1p6d79.jpg", "https://w.wallhaven.cc/full/j3/wallhaven-j323py.jpg", "https://w.wallhaven.cc/full/9o/wallhaven-9o5jq8.jpg", "https://w.wallhaven.cc/full/eo/wallhaven-eov7yl.png", "https://w.wallhaven.cc/full/o3/wallhaven-o3okm7.jpg", "https://w.wallhaven.cc/full/x6/wallhaven-x61vml.jpg", "https://w.wallhaven.cc/full/6d/wallhaven-6dxmj7.jpg", "https://w.wallhaven.cc/full/x6/wallhaven-x677lz.jpg", "https://w.wallhaven.cc/full/72/wallhaven-72o6ze.jpg", "https://w.wallhaven.cc/full/6d/wallhaven-6d5rgq.jpg", "https://w.wallhaven.cc/full/1k/wallhaven-1klodv.jpg", "https://w.wallhaven.cc/full/8o/wallhaven-8orqmj.png", "https://w.wallhaven.cc/full/95/wallhaven-95wryk.jpg", "https://w.wallhaven.cc/full/p9/wallhaven-p9pr93.jpg", "https://w.wallhaven.cc/full/1k/wallhaven-1kk2dg.jpg", "https://w.wallhaven.cc/full/vg/wallhaven-vggyrm.jpg", "https://w.wallhaven.cc/full/w5/wallhaven-w55vwr.png", "https://w.wallhaven.cc/full/nk/wallhaven-nkd2g1.jpg", "https://w.wallhaven.cc/full/8o/wallhaven-8om931.jpg", "https://w.wallhaven.cc/full/5g/wallhaven-5gwgo5.jpg", "https://w.wallhaven.cc/full/6l/wallhaven-6l2rk7.jpg", "https://w.wallhaven.cc/full/85/wallhaven-8562ko.jpg"];
   window.getBgCfg=function(){try{return JSON.parse(localStorage.getItem('chuan_bg')||'{"mode":"animeApi"}')}catch(e){return{mode:'animeApi'}}};
@@ -1357,18 +1368,18 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
     var mode=modeOverride||cfg.mode||'anime'; if(mode==='random')mode='anime';
     if(forceRandom&&mode==='animeDaily')mode='anime';
     var url='',t=Date.now()+Math.floor(Math.random()*99999);
-    if(mode==='anime')url=animePick(false);
-    else if(mode==='animeDaily')url=animePick(true);
-    else if(mode==='animeApi')url='https://www.dmoe.cc/random.php?_='+t;
+    if(mode==='anime')url=innerWidth<innerHeight?'https://t.alcy.cc/ycy?_='+t:animePick(false);
+    else if(mode==='animeDaily')url=innerWidth<innerHeight?'https://t.alcy.cc/ycy?_='+t:animePick(true);
+    else if(mode==='animeApi')url=(innerWidth<innerHeight?'https://t.alcy.cc/ycy?_=':'https://www.dmoe.cc/random.php?_='+t);
     else if(mode==='scenery')url='https://www.dmoe.cc/random.php?_='+t;
-    else if(mode==='picsum')url='https://picsum.photos/seed/chuan'+t+'/1600/900';
+    else if(mode==='picsum')url=innerWidth<innerHeight?'https://picsum.photos/seed/chuan'+t+'/900/1600':'https://picsum.photos/seed/chuan'+t+'/1600/900';
     else if(mode==='fixed')url=cfg.preset||BG_PRESETS[0].url;
     else if(mode==='custom')url=cfg.url||'';
     else{el.classList.remove('on');el.style.backgroundImage='';window._currentBgUrl='';return;}
     if(!url){el.classList.remove('on');return;}
     var img=new Image();
     img.onload=function(){window._currentBgUrl=url;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+url+'")';el.classList.add('on');if(window.refreshAdminBgPreview&&document.getElementById('adminOverlay').classList.contains('open'))refreshAdminBgPreview();};
-    img.onerror=function(){var fbs=['https://www.dmoe.cc/random.php?_='+Date.now(),'https://api.atusu.cn/dmimg.php?_='+Date.now(),'https://api.paugram.com/wallpaper/?_='+Date.now()];var i=0;var tryNext=function(){if(i>=fbs.length){el.classList.remove('on');return;}var fb=fbs[i++];var i2=new Image();i2.onload=function(){window._currentBgUrl=fb;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fb+'")';el.classList.add('on');if(window.refreshAdminBgPreview&&document.getElementById('adminOverlay').classList.contains('open'))refreshAdminBgPreview();};i2.onerror=tryNext;i2.src=fb;};tryNext();};
+    img.onerror=function(){var fbs=['https://t.alcy.cc/ycy?_='+Date.now(),'https://www.dmoe.cc/random.php?_='+Date.now(),'https://api.atusu.cn/dmimg.php?_='+Date.now(),'https://api.paugram.com/wallpaper/?_='+Date.now()];var i=0;var tryNext=function(){if(i>=fbs.length){el.classList.remove('on');return;}var fb=fbs[i++];var i2=new Image();i2.onload=function(){window._currentBgUrl=fb;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fb+'")';el.classList.add('on');if(window.refreshAdminBgPreview&&document.getElementById('adminOverlay').classList.contains('open'))refreshAdminBgPreview();};i2.onerror=tryNext;i2.src=fb;};tryNext();};
     img.src=url;
   };
   applyBg();
@@ -1732,7 +1743,7 @@ document.querySelectorAll('.card .ico').forEach(function(el){
 var wrap=document.querySelector('.wrap'),wenan=$('wenanSection');
 if(wrap&&wenan&&!$('bento')){
  var b=document.createElement('section');b.id='bento';b.setAttribute('aria-label','状态与快捷入口');
- b.innerHTML='<div class="bento-card"><h3>✨ 川的状态</h3><div class="bento-big" id="bentoClock">--:--</div><div class="bento-sub" id="bentoDate"></div><div class="bento-sub"><span class="status-dot"></span><span id="bentoNet">在线</span> · <span id="bentoBattery">电量读取中</span></div></div>'
+ b.innerHTML='<div class="bento-card"><h3>✨ 你的状态</h3><div class="bento-big" id="bentoClock">--:--</div><div class="bento-sub" id="bentoDate"></div><div class="bento-sub" id="fxStatus"></div><div class="bento-sub"><span class="status-dot"></span><span id="bentoNet">在线</span> · <span id="bentoBattery">电量读取中</span></div></div>'
  +'<div class="bento-card"><h3>🎨 壁纸取色</h3><div class="bento-sub" id="paletteMsg">自动跟随当前壁纸，也可以点色块换氛围。</div><div class="swatch-row">'
  +[['#7dd3fc','#a78bfa'],['#f9a8d4','#fda4af'],['#86efac','#5eead4'],['#fde68a','#fca5a5'],['#c4b5fd','#93c5fd']].map(function(c){return '<button class="swatch" aria-label="换氛围色" data-a="'+c[0]+'" data-b="'+c[1]+'" style="background:linear-gradient(145deg,'+c[0]+','+c[1]+')"></button>'}).join('')
  +'</div><div class="bento-actions"><button id="bentoWall">换一张壁纸</button></div></div>'
@@ -1743,7 +1754,8 @@ function tick(){
  var d=new Date(),c=$('bentoClock'),dt=$('bentoDate');if(!c)return;
  c.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
  var h=d.getHours(),g=h<6?'夜深了，慢慢来':h<12?'早上好，今天也热爱生活':h<18?'下午好，愿你顺顺利利':'晚上好，辛苦啦';
- dt.textContent=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];
+  dt.textContent=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];
+  var fx=$('fxStatus');if(fx&&window.ChuanFxLabel)fx.textContent='特效：'+window.ChuanFxLabel+' · 每次进来换一种';
  var net=$('bentoNet');if(net)net.textContent=navigator.onLine?('在线'+(navigator.connection&&navigator.connection.effectiveType?' · '+navigator.connection.effectiveType.toUpperCase():'')):'离线';
 }
 tick();setInterval(tick,10000);addEventListener('online',tick);addEventListener('offline',tick);
@@ -1781,9 +1793,7 @@ function collectCmd(){
  items.push({title:'换一张壁纸',sub:'随机壁纸，自动取色',icon:'🖼',run:function(){if(window.applyBg)applyBg(true);setTimeout(sampleWallpaper,1400)}});
  items.push({title:'播放 / 暂停音乐',sub:'打开音乐小球',icon:'♪',run:function(){var m=$('music');if(m)m.classList.add('open');var p=$('mPlay');if(p)p.click()}});
  items.push({title:'换一条今日文案',sub:'忧郁文青文案',icon:'🌧',run:function(){var w=$('wenanNext');if(w)w.click();var s=$('wenanSection');if(s)s.scrollIntoView({behavior:'smooth'})}});
- items.push({title:'雪花开 / 关',sub:'切换雪花效果',icon:'❄',run:function(){var s=$('snowBtn');if(s)s.click()}});
- items.push({title:'下雨开 / 关',sub:'雨丝加水花效果',icon:'🌧',run:function(){var s=$('rainBtn');if(s)s.click()}});
- items.push({title:'樱花开 / 关',sub:'花瓣飘落效果',icon:'🌸',run:function(){var s=$('sakuraBtn');if(s)s.click()}});
+ items.push({title:'换一种特效',sub:'雪花 / 下雨 / 樱花随机换',icon:'✨',run:function(){window.nextFx()}});
  items.push({title:'站长后端',sub:'只有川能登录',icon:'🔐',run:function(){var s=$('backendBtn');if(s)s.click()}});
  return items;
 }
