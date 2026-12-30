@@ -1743,7 +1743,7 @@ document.querySelectorAll('.card .ico').forEach(function(el){
 var wrap=document.querySelector('.wrap'),wenan=$('wenanSection');
 if(wrap&&wenan&&!$('bento')){
  var b=document.createElement('section');b.id='bento';b.setAttribute('aria-label','状态与快捷入口');
- b.innerHTML='<div class="bento-card"><h3>✨ 你的状态</h3><div class="bento-big" id="bentoClock">--:--</div><div class="bento-sub" id="bentoDate"></div><div class="bento-sub" id="fxStatus"></div><div class="bento-sub"><span class="status-dot"></span><span id="bentoNet">在线</span> · <span id="bentoBattery">电量读取中</span></div></div>'
+ b.innerHTML='<div class="bento-card"><h3 id="statusTitle">✨ 你的状态</h3><div class="bento-big" id="bentoClock">--:--</div><div class="bento-sub" id="bentoDate"></div><div class="bento-sub" id="loginStatus"></div><div class="bento-sub" id="fxStatus"></div><div class="bento-sub"><span class="status-dot"></span><span id="bentoNet">在线</span> · <span id="bentoBattery">电量读取中</span></div></div>'
  +'<div class="bento-card"><h3>🎨 壁纸取色</h3><div class="bento-sub" id="paletteMsg">自动跟随当前壁纸，也可以点色块换氛围。</div><div class="swatch-row">'
  +[['#7dd3fc','#a78bfa'],['#f9a8d4','#fda4af'],['#86efac','#5eead4'],['#fde68a','#fca5a5'],['#c4b5fd','#93c5fd']].map(function(c){return '<button class="swatch" aria-label="换氛围色" data-a="'+c[0]+'" data-b="'+c[1]+'" style="background:linear-gradient(145deg,'+c[0]+','+c[1]+')"></button>'}).join('')
  +'</div><div class="bento-actions"><button id="bentoWall">换一张壁纸</button></div></div>'
@@ -1756,6 +1756,7 @@ function tick(){
  var h=d.getHours(),g=h<6?'夜深了，慢慢来':h<12?'早上好，今天也热爱生活':h<18?'下午好，愿你顺顺利利':'晚上好，辛苦啦';
   dt.textContent=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];
   var fx=$('fxStatus');if(fx&&window.ChuanFxLabel)fx.textContent='特效：'+window.ChuanFxLabel+' · 每次进来换一种';
+  var who=localStorage.getItem('chuan_member_name')||'';var st=$('statusTitle');if(st)st.textContent=who?('✨ '+who+'的状态'):'✨ 你的状态';var lg=$('loginStatus');if(lg)lg.textContent=who?('已登录：'+who+' · 在线'):'未登录 · 登录后特效跟你走';
  var net=$('bentoNet');if(net)net.textContent=navigator.onLine?('在线'+(navigator.connection&&navigator.connection.effectiveType?' · '+navigator.connection.effectiveType.toUpperCase():'')):'离线';
 }
 tick();setInterval(tick,10000);addEventListener('online',tick);addEventListener('offline',tick);
