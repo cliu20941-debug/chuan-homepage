@@ -1577,7 +1577,9 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
 
   async function listUsers() {
     var data = await api('/functions/listUsers', { method: 'POST', body: {} });
-    return data.users || [];
+    // Parse 云函数成功时返回值包在 data.result 里，直接读 data.users 永远是空的
+    var r = data.result || data;
+    return r.users || [];
   }
 
   async function listMusic() {
