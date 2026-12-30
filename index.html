@@ -888,7 +888,9 @@ $('ymSearch').oninput=renderYM;renderYM();
     }catch(e){
       try{if(ChuanBackend.clearToken)ChuanBackend.clearToken();}catch(_e){}
       try{sessionStorage.removeItem('chuan_admin')}catch(_e){}
-      msg.textContent='⚠️ 登录失败：账号或密码不对，或后端暂时连不上，请检查后重试';
+      var em=(e&&e.message)||'';
+      // 后端限流被触发时（输错 5 次锁定 15 分钟）把原话显示出来，其余仍用通用提示
+      msg.textContent=(em.indexOf('15 分钟')>=0)?('⚠️ '+em):'⚠️ 登录失败：账号或密码不对，或后端暂时连不上，请检查后重试';
     }
   }
   document.getElementById('loginGo').onclick=doLogin;
