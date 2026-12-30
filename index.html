@@ -741,7 +741,7 @@ renderTasks();
     +'<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button id="noticeSave">保存公告</button><button id="noticeReset">恢复默认公告</button></div><div id="noticeMsg"></div></div>'
     +'<div class="bgctl" style="margin-top:22px;position:relative;z-index:1"><h3 style="margin:0 0 8px">🖼️ 背景设置（你自己选图）</h3>'
     +'<div class="sub">壁纸API已接：动漫忧郁女角色（Wallhaven热门收藏筛选，雨夜/夜窗/孤独氛围）随机/每日一张，也可切换动漫随机接口、风景、Picsum；固定/自定义/关闭保留。设置只存这台设备浏览器。</div>'
-    +'<select id="bgMode"><option value="anime">🌧️ 动漫忧郁女角色 · 热门随机（推荐）</option><option value="animeDaily">🌙 动漫忧郁女角色 · 每日一张</option><option value="animeApi">🎲 动漫随机接口（每次刷新换）</option><option value="scenery">🏞️ 风景壁纸接口随机</option><option value="picsum">📷 Picsum摄影随机</option><option value="fixed">固定一张预设图</option><option value="custom">自定义（URL或上传本地图）</option><option value="off">关闭背景图</option></select>'
+    +'<select id="bgMode"><option value="anime">🌧️ 动漫忧郁女角色 · 热门随机（推荐）</option><option value="animeDaily">🌙 动漫忧郁女角色 · 每日一张</option><option value="animeApi">🎲 动漫随机接口（每次刷新换）</option><option value="picsum">📷 Picsum摄影随机</option><option value="fixed">固定一张预设图</option><option value="custom">自定义（URL或上传本地图）</option><option value="off">关闭背景图</option></select>'
     +'<select id="bgPreset"></select>'
     +'<input type="text" id="bgUrl" placeholder="自定义图片URL（https://...）">'
     +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label style="border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 16px;cursor:pointer;background:rgba(255,255,255,.14)">上传本地图片<input type="file" id="bgFile" accept="image/*" style="display:none"></label>'
@@ -1333,7 +1333,7 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
     if(mode==='anime')url=animePick(false);
     else if(mode==='animeDaily')url=animePick(true);
     else if(mode==='animeApi')url='https://www.dmoe.cc/random.php?_='+t;
-    else if(mode==='scenery')url='https://api.imlcd.cn/bg/high.php?_='+t;
+    else if(mode==='scenery')url='https://www.dmoe.cc/random.php?_='+t;
     else if(mode==='picsum')url='https://picsum.photos/seed/chuan'+t+'/1600/900';
     else if(mode==='fixed')url=cfg.preset||BG_PRESETS[0].url;
     else if(mode==='custom')url=cfg.url||'';
