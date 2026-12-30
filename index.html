@@ -153,7 +153,9 @@
   .card .ico svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .cat .card .ico{width:46px;height:46px;border-radius:13px}
   /* snow + music */
-  #snow{position:fixed;inset:0;z-index:2;pointer-events:none}
+  #snow,#rain,#sakura{position:fixed;inset:0;z-index:2;pointer-events:none}
+  #rainBtn{position:fixed;top:64px;left:12px;z-index:300;border:1px solid rgba(255,255,255,.45);background:rgba(15,23,42,.55);backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;font-size:14px;min-height:44px}
+  #sakuraBtn{position:fixed;top:116px;left:12px;z-index:300;border:1px solid rgba(255,255,255,.45);background:rgba(15,23,42,.55);backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;font-size:14px;min-height:44px}
   #snowBtn{position:fixed;top:12px;left:12px;z-index:300;border:1px solid rgba(255,255,255,.45);background:rgba(15,23,42,.55);backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;font-size:14px;min-height:44px}
   #music{position:fixed;left:12px;bottom:12px;z-index:300;width:min(88vw,320px);background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.4);border-radius:22px;padding:14px;backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 44px rgba(0,0,0,.45);text-align:left}
   #music h4{font-size:14px}#music .msub{font-size:12px;color:#c4d2f2;margin:3px 0 8px;line-height:1.5}
@@ -176,7 +178,7 @@
     border:1px solid rgba(255,255,255,.5)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -14px 28px rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.35)!important}
   .card:hover{border-color:rgba(255,255,255,.8)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 22px 48px rgba(255,255,255,.18)!important}
-  #backendBtn,#snowBtn{background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,.14))!important;border:1px solid rgba(255,255,255,.65)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 28px rgba(0,0,0,.35)!important}
+  #backendBtn,#snowBtn,#rainBtn,#sakuraBtn{background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,.14))!important;border:1px solid rgba(255,255,255,.65)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 28px rgba(0,0,0,.35)!important}
   #popup button,#loginBox .go,.wenan-btns button,.wenan-btns a{background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.22))!important;color:#fff!important;border:1px solid rgba(255,255,255,.6)!important}
   #music{position:fixed;left:14px;bottom:14px;z-index:300;width:auto;background:none!important;border:0!important;box-shadow:none!important;padding:0;backdrop-filter:none}
   #mBall{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.7);cursor:pointer;position:relative;overflow:hidden;
@@ -243,7 +245,7 @@
   .tag:active,.social a:active{transform:scale(.96)}
   button:hover{transform:translateY(-2px);filter:brightness(1.08)}
   button:active{transform:scale(.95)}
-  #backendBtn:hover,#snowBtn:hover{transform:translateY(-2px) scale(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 36px rgba(255,255,255,.22)!important}
+  #backendBtn:hover,#snowBtn:hover,#rainBtn:hover,#sakuraBtn:hover{transform:translateY(-2px) scale(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 36px rgba(255,255,255,.22)!important}
   #mBall:hover{transform:scale(1.09)} #mBall:active{transform:scale(.94)}
 
   /* === 可拖动封面小球（2026-12-29 川要求：拖动+封面+动效） === */
@@ -269,7 +271,7 @@
 
   /* 点击涟漪 */
   .card,.tag,.social a,#popup button,#loginBox .go,#loginBox .cancel,.wenan-btns button,.wenan-btns a,#mPanel button{position:relative;overflow:hidden}
-  #backendBtn,#snowBtn{overflow:hidden}
+  #backendBtn,#snowBtn,#rainBtn,#sakuraBtn{overflow:hidden}
   .ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,.18) 60%,transparent 72%);
     transform:translate(-50%,-50%) scale(0);animation:rippleGo .65s ease-out forwards;z-index:3}
   @keyframes rippleGo{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
@@ -331,7 +333,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <div id="popup"><div class="box"><h3>📣 公告</h3><p id="popupText">热爱生活，慢慢来。这里是川的小站：常用工具、薅羊毛入口和 AI 服务点卡片直达，超级薅羊毛空间每天 09:20 搜集、09:30 推送，记得来领。只有完整功能区（AI聚合比价、全球情报站、超级薅羊毛空间、Agent总部）需要注册才能使用，其他功能不用注册、直接使用。愿你今天也热爱生活。</p><button id="popupOk">我知道了</button></div></div>
 
 <button id="backendBtn" aria-label="菜单" title="菜单" style="font-size:20px;line-height:1;padding:8px 14px">☰</button>
-<canvas id="snow"></canvas><button id="snowBtn">❄ 雪花开</button>
+<canvas id="snow"></canvas><canvas id="rain"></canvas><canvas id="sakura"></canvas><button id="snowBtn">❄ 雪花开</button><button id="rainBtn">🌧 下雨关</button><button id="sakuraBtn">🌸 樱花关</button>
 <div id="music"><div id="mPanel"><h4>🌧️ 忧郁歌单 · 伤感情歌+纯音乐</h4><div class="msub" id="musicInfo">忧郁歌单加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mDouyin">去抖音听原曲</button><button class="ghost" id="mQQ">QQ音乐搜歌</button></div><div class="mprog"><span class="mtime" id="mCur">0:00</span><input id="mSeek" type="range" min="0" max="1000" step="1" value="0" disabled aria-label="播放进度，拖动调节"><span class="mtime" id="mDur">0:00</span></div><div id="neteaseBox" style="margin-top:8px;border-radius:14px;overflow:hidden"><div class="msub">网易云官方播放器（备用，点播放听）</div><iframe id="neteaseFrame" title="网易云官方播放器" width="100%" height="86" frameborder="0" allow="autoplay" loading="lazy"></iframe></div><div class="msub" id="musicStatus" style="margin-top:8px">免费音乐接口站内播原曲，播不了自动换备用接口，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
 <div id="loginBox"><div class="box"><h3 id="loginTitle">🔐 后端登录</h3><p style="color:#c4d2f2;font-size:13px;line-height:1.6" id="loginHint">只有站长川能进。用站长账号和密码登录真后端。</p><div class="pwdwrap"><input type="text" id="loginUser" value="chuan" placeholder="账号" autocomplete="username"></div><div class="pwdwrap"><input type="password" id="loginPwd" placeholder="站长密码" autocomplete="current-password"><button type="button" id="togglePwd">显示</button></div><div class="pwdwrap" id="confirmWrap" style="display:none"><input type="password" id="loginPwd2" placeholder="再输入一次确认密码" autocomplete="new-password"></div><div id="loginMsg"></div><button class="go" id="loginGo">登录</button><button class="cancel" id="loginCancel">取消</button></div></div>
 <div id="adminOverlay" style="display:none"><div class="inner" id="adminSlot"></div></div>
@@ -965,6 +967,31 @@ renderTasks();
   function snowLabel(){sb.textContent=snowOn?'❄ 雪花开':'❄ 雪花关';cv.style.display=snowOn?'block':'none'}
   snowLabel();
   sb.onclick=function(e){e.stopPropagation();snowOn=!snowOn;localStorage.setItem('chuan_snow',snowOn?'1':'0');snowLabel()};
+  // 下雨：斜落雨丝 + 落地水花，带阵风
+  var rcv=document.getElementById('rain'),rctx=rcv.getContext&&rcv.getContext('2d'),drops=[],splashes=[],rainOn=localStorage.getItem('chuan_rain')==='1',wind=0,windT=0;
+  function rresize(){rcv.width=innerWidth;rcv.height=innerHeight}
+  rresize();addEventListener('resize',rresize);
+  var RN=innerWidth<640?60:100;
+  for(var ri=0;ri<RN;ri++)drops.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,len:Math.random()*12+10,s:Math.random()*7+9,a:.25+Math.random()*.45});
+  function drawRain(){if(!rctx)return;rctx.clearRect(0,0,rcv.width,rcv.height);if(rainOn){windT++;if(windT>140){windT=0;wind=(Math.random()-.5)*2.4}rctx.lineCap='round';drops.forEach(function(dr){dr.y+=dr.s;dr.x+=wind+1.6;if(dr.y>rcv.height){splashes.push({x:dr.x,y:rcv.height-4,r:1,a:.5});if(splashes.length>24)splashes.shift();dr.y=-dr.len;dr.x=Math.random()*rcv.width}rctx.strokeStyle='rgba(174,194,224,'+dr.a+')';rctx.lineWidth=1.2;rctx.beginPath();rctx.moveTo(dr.x,dr.y);rctx.lineTo(dr.x-2.2,dr.y-dr.len);rctx.stroke()});splashes.forEach(function(sp){sp.r+=1.1;sp.a-=.02;rctx.strokeStyle='rgba(174,194,224,'+Math.max(sp.a,0)+')';rctx.beginPath();rctx.ellipse(sp.x,sp.y,sp.r,sp.r*.32,0,0,6.29);rctx.stroke()});splashes=splashes.filter(function(sp){return sp.a>0})}requestAnimationFrame(drawRain)}
+  drawRain();
+  var rb=document.getElementById('rainBtn');
+  function rainLabel(){rb.textContent=rainOn?'🌧 下雨开':'🌧 下雨关';rcv.style.display=rainOn?'block':'none'}
+  rainLabel();
+  rb.onclick=function(e){e.stopPropagation();rainOn=!rainOn;localStorage.setItem('chuan_rain',rainOn?'1':'0');rainLabel()};
+  // 樱花：花瓣翻转飘落 + 阵风 + 远近层次
+  var scv=document.getElementById('sakura'),sctx=scv.getContext&&scv.getContext('2d'),petals=[],sakuraOn=localStorage.getItem('chuan_sakura')==='1',swind=0,swindT=0;
+  function sresize(){scv.width=innerWidth;scv.height=innerHeight}
+  sresize();addEventListener('resize',sresize);
+  var SN=innerWidth<640?45:70,PCOLORS=['#ffb7c9','#ff9ebb','#ffd1dc','#f8a5c2','#ffc2d4'];
+  for(var si=0;si<SN;si++)petals.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:Math.random()*7+5,r:Math.random()*6.28,vr:(Math.random()-.5)*.03,vy:Math.random()*.9+.5,ph:Math.random()*6.28,depth:Math.random()*.6+.4,c:PCOLORS[si%PCOLORS.length],a:Math.random()*.4+.5});
+  function drawPetal(c,x,y,s,rot){c.save();c.translate(x,y);c.rotate(rot);c.scale(s/10,s/10);c.beginPath();c.moveTo(0,-6);c.bezierCurveTo(5,-6,7,-1,4,4);c.bezierCurveTo(2,7,0,6,0,4);c.bezierCurveTo(0,6,-2,7,-4,4);c.bezierCurveTo(-7,-1,-5,-6,0,-6);c.closePath();c.fill();c.restore()}
+  function drawSakura(){if(!sctx)return;sctx.clearRect(0,0,scv.width,scv.height);if(sakuraOn){swindT++;if(swindT>150){swindT=0;swind=(Math.random()-.5)*1.6}petals.forEach(function(p){p.y+=p.vy*p.depth;p.x+=Math.sin(p.ph+=.012)*.7+swind*p.depth;p.r+=p.vr;if(p.y>scv.height+12){p.y=-12;p.x=Math.random()*scv.width}if(p.x>scv.width+12)p.x=-12;if(p.x<-12)p.x=scv.width+12;sctx.globalAlpha=p.a*(0.55+p.depth*.45);sctx.fillStyle=p.c;drawPetal(sctx,p.x,p.y,p.s*p.depth,p.r)});sctx.globalAlpha=1}requestAnimationFrame(drawSakura)}
+  drawSakura();
+  var skb=document.getElementById('sakuraBtn');
+  function sakuraLabel(){skb.textContent=sakuraOn?'🌸 樱花开':'🌸 樱花关';scv.style.display=sakuraOn?'block':'none'}
+  sakuraLabel();
+  skb.onclick=function(e){e.stopPropagation();sakuraOn=!sakuraOn;localStorage.setItem('chuan_sakura',sakuraOn?'1':'0');sakuraLabel()};
 
   // 音乐：QQ音乐小球 + 优先播后端上传的本地音乐(IndexedDB) + 无上传时Meting热歌 + 自动播放
   window.ChuanMusicDB=(function(){
@@ -1755,6 +1782,8 @@ function collectCmd(){
  items.push({title:'播放 / 暂停音乐',sub:'打开音乐小球',icon:'♪',run:function(){var m=$('music');if(m)m.classList.add('open');var p=$('mPlay');if(p)p.click()}});
  items.push({title:'换一条今日文案',sub:'忧郁文青文案',icon:'🌧',run:function(){var w=$('wenanNext');if(w)w.click();var s=$('wenanSection');if(s)s.scrollIntoView({behavior:'smooth'})}});
  items.push({title:'雪花开 / 关',sub:'切换雪花效果',icon:'❄',run:function(){var s=$('snowBtn');if(s)s.click()}});
+ items.push({title:'下雨开 / 关',sub:'雨丝加水花效果',icon:'🌧',run:function(){var s=$('rainBtn');if(s)s.click()}});
+ items.push({title:'樱花开 / 关',sub:'花瓣飘落效果',icon:'🌸',run:function(){var s=$('sakuraBtn');if(s)s.click()}});
  items.push({title:'站长后端',sub:'只有川能登录',icon:'🔐',run:function(){var s=$('backendBtn');if(s)s.click()}});
  return items;
 }
