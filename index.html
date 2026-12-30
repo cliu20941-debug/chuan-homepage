@@ -316,16 +316,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 @media(max-width:640px){.card{border-radius:18px!important}}
 </style>
 <style id="admin-wallpaper">
-/* 后台也能看到壁纸：遮罩透、面板透白、不模糊 */
+/* 后台和前端一样透明：遮罩透、面板透明玻璃、不模糊 */
 #adminOverlay{background:linear-gradient(rgba(4,8,20,.26),rgba(4,8,20,.40))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #adminOverlay .bar h2{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55)}
-#adminOverlay .panel{background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.38))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#1c1917!important;border:1px solid rgba(255,255,255,.9)!important}
-#adminOverlay .panel h2,#adminOverlay .panel h3{color:#1c1917!important}
-#adminOverlay .sub{color:#44403c!important}
-#adminOverlay input,#adminOverlay textarea,#adminOverlay select{color:#1c1917!important;background:rgba(255,255,255,.62)!important;border:1px solid rgba(0,0,0,.18)!important}
-#adminOverlay .bar button,#adminOverlay .admin button,#adminOverlay button{background:rgba(255,255,255,.62)!important;color:#1c1917!important;border:1px solid rgba(255,255,255,.9)!important}
-#adminOverlay .row{border-bottom:1px solid rgba(0,0,0,.12)!important}
-#currentBgPreview{margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.35)}
+#adminOverlay .panel{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02) 45%,rgba(255,255,255,.01))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 28px rgba(0,0,0,.28)!important;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+#adminOverlay .panel h2,#adminOverlay .panel h3{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+#adminOverlay .sub{color:rgba(255,255,255,.88)!important}
+#adminOverlay input,#adminOverlay textarea,#adminOverlay select{color:#fff!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.4)!important}
+#adminOverlay .bar button,#adminOverlay .admin button,#adminOverlay button{background:rgba(56,189,248,.22)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+#adminOverlay .row{border-bottom:1px solid rgba(255,255,255,.1)!important}
+#currentBgPreview{margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.03)}
 #currentBgImg{display:block;width:100%;max-height:340px;object-fit:cover}
 #bgPreview{height:220px!important}
 </style>
