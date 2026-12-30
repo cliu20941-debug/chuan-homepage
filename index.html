@@ -374,7 +374,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   
 
   
-  <section class="wenan-card reveal" id="wenanSection"><h2>🌧️ 今日文案</h2><div class="wenan-text" id="wenanText"></div><div class="wenan-meta" id="wenanMeta"></div><div class="wenan-btns"><button id="wenanNext">换一条</button><button class="ghost" id="wenanCopy">复制</button><button class="ghost" id="wenanFav">收藏</button><a class="ghost" href="wenan/">文案空间 →</a></div><div class="wenan-meta" id="wenanMsg" style="margin-top:10px"></div></section>
+  <section class="wenan-card reveal" id="wenanSection"><h2>🌧️ 今日文案</h2><div class="wenan-text" id="wenanText"></div><div class="wenan-meta" id="wenanMeta"></div><div class="wenan-btns"><button class="ghost" id="wenanCopy">复制</button><button class="ghost" id="wenanFav">收藏</button><a class="ghost" href="wenan/">文案空间 →</a></div><div class="wenan-meta" id="wenanMsg" style="margin-top:10px"></div></section>
 <!-- 川的完整功能区：AI聚合比价 / 全球情报站 / 超级薅羊毛 / Agent总部（需注册） -->
 <style>
 #fullModules{margin:22px 0}
@@ -387,9 +387,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .fm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .fm-pane{display:none}.fm-pane.on{display:block}
 .fm-lock{position:relative}
-.fm-locked .fm-body{filter:blur(7px);pointer-events:none;user-select:none}
+.fm-locked .fm-body{filter:none;pointer-events:auto}
 .fm-lockmask{display:none;position:absolute;inset:0;z-index:5;align-items:center;justify-content:center;text-align:center}
-.fm-locked .fm-lockmask{display:flex}
+.fm-locked .fm-lockmask{display:none}
 .fm-lockcard{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.85);border-radius:24px;padding:26px;backdrop-filter:blur(16px);box-shadow:0 18px 45px rgba(60,80,120,.25);max-width:340px}
 .fm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px}
 .fm-stat{background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.2));border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:14px;box-shadow:inset 0 1px 0 #fff}
@@ -423,6 +423,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   <div class="fm-sub">AI聚合比价 · 全球情报站 · 超级薅羊毛空间 · Agent总部 —— 这四个完整功能注册后使用，其他功能直接用。</div>
   <div class="fm-auth">
     <span id="fmAuthStatus">未登录</span>
+    <span id="fmWeather" class="fm-tag">正在定位天气…</span>
     <button class="fm-btn" id="fmOpenRegister">注册</button>
     <button class="fm-btn" id="fmOpenLogin">登录</button>
     <button class="fm-btn" id="fmLogout" style="display:none">退出登录</button>
@@ -434,7 +435,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     <button class="fm-btn" data-fmtab="agent">Agent总部</button>
   </div>
   <div class="fm-lock fm-locked" id="fmLock">
-    <div class="fm-lockmask"><div class="fm-lockcard"><h3>🔒 注册后解锁完整功能</h3><p>用邮箱注册，验证码会由QQ邮箱发到你的邮箱。</p><button class="fm-btn on" onclick="document.getElementById('fmOpenRegister').click()">去注册</button> <button class="fm-btn" onclick="document.getElementById('fmOpenLogin').click()">已有账号登录</button></div></div>
     <div class="fm-body">
       <!-- AI聚合比价 -->
       <div class="fm-pane on" id="fm-bijia">
@@ -492,11 +492,14 @@ function api(path,opts){opts=opts||{};cfg=window.CHUAN_BACKEND||cfg;var headers=
 function setAuthUI(){var u=localStorage.getItem('chuan_member_name');$('fmAuthStatus').textContent=u?('已登录：'+u):'未登录';$('fmLogout').style.display=u?'':'none';$('fmOpenRegister').style.display=u?'none':'';$('fmOpenLogin').style.display=u?'none':'';$('fmLock').classList.toggle('fm-locked',!u)}
 if(localStorage.getItem('chuan_member_token')){api('/users/me').then(function(d){localStorage.setItem('chuan_member_name',d.username||d.email||'');setAuthUI()}).catch(function(){localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');setAuthUI()})}
 setAuthUI();
+(function(){var w=document.getElementById('fmWeather');if(!w)return;var WM={0:'晴',1:'晴转多云',2:'多云',3:'阴',45:'雾',48:'雾凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'冻毛毛雨',57:'冻毛毛雨',61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'冻雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'阵雨',81:'阵雨',82:'暴雨',85:'阵雪',86:'阵雪',95:'雷阵雨',96:'雷阵雨伴冰雹',99:'雷阵雨伴冰雹'};function show(d){if(!d||d.latitude==null)return Promise.reject(new Error('no geo'));return fetch('https://api.open-meteo.com/v1/forecast?latitude='+d.latitude+'&longitude='+d.longitude+'&current=temperature_2m,weather_code&timezone=auto').then(function(r){return r.json()}).then(function(m){var c=m.current||{};w.textContent='📍 '+(d.city?d.city+' · ':'')+(WM[c.weather_code]||'天气')+' '+c.temperature_2m+'°C'})}fetch('https://ipapi.co/json/').then(function(r){return r.json()}).then(show).catch(function(){return fetch('https://api.ip.sb/geoip').then(function(r){return r.json()}).then(show)}).catch(function(){w.textContent='天气暂不可用'})})();
 var mode='register';
 function openAuth(m){mode=m;$('fmAuthTitle').textContent=m==='register'?'注册':'登录';$('fmCodeRow').style.display=m==='register'?'':'none';$('fmAuthSubmit').textContent=m==='register'?'注册并登录':'登录';$('fmPasswordLabel').textContent=m==='register'?'设置你的密码':'你的密码';$('fmPassword').placeholder=m==='register'?'自己设置密码（至少6位）':'填写你的密码';$('fmPassword').autocomplete=m==='register'?'new-password':'current-password';$('fmAuthMsg').textContent='';$('fmAuthModal').classList.add('on')}
 $('fmOpenRegister').onclick=function(){openAuth('register')};
 $('fmOpenLogin').onclick=function(){openAuth('login')};
 $('fmAuthClose').onclick=function(){$('fmAuthModal').classList.remove('on')};
+window.chuanMemberApi=api;window.chuanOpenAuth=openAuth;
+$('fmLock').addEventListener('click',function(e){if(localStorage.getItem('chuan_member_name'))return;var b=e.target.closest?e.target.closest('.fm-body'):null;if(!b)return;e.preventDefault();e.stopPropagation();openAuth('login');$('fmAuthMsg').textContent='登录后才能用完整功能哦';},true);
 $('fmLogout').onclick=function(){localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');setAuthUI()};
 var codeTimer=null;
 $('fmSendCode').onclick=function(){
@@ -617,12 +620,12 @@ renderTasks();
 })();
 </script>
 
-  <div class="sec-label">热门站点</div>
+  <div class="sec-label">自建站点</div>
   <div class="grid4">
-    <a class="card" href="#fullModules"><div class="ico" style="background:linear-gradient(145deg,#f472b6,#e11d48)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div><h3>超级薅羊毛空间</h3><p>全网红包、外卖券、免费活动 · 公开版点开就能用</p></a>
-    <a class="card" href="https://www.douyin.com/user/MS4wLjABAAAAqbD9SDBxSm-mfkEC8WfUer4wF05upJMN2GS6x_dIeK0" target="_blank" rel="noopener"><div class="ico" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div><h3>川的抖音</h3><p>時間稀釋的真的是痛苦嗎 · lhc090411Love</p></a>
-    <a class="card" href="#fullModules"><div class="ico" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg></div><h3>Agent 总部</h3><p>8 个 AI 成员的 3D 办公室，点小人派活 · 在 Muse 里打开</p></a>
-    <a class="card" href="#fullModules"><div class="ico" style="background:linear-gradient(145deg,#34d399,#059669)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>全球情报站</h3><p>3D 地球看全球动态，点选看信息卡 · 公开版</p></a>
+    <a class="card" href="./"><div class="ico" style="background:linear-gradient(145deg,#f472b6,#e11d48)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div><h3>川的个人网站</h3><p>我的小站 · 工具、文案、薅羊毛都在这</p></a>
+    <a class="card" href="wenan/"><div class="ico" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div><h3>文案空间</h3><p>忧郁文青文案 · 每天更新最新 50 句</p></a>
+    <a class="card" href="yangmao/"><div class="ico" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg></div><h3>超级薅羊毛</h3><p>红包、外卖券、免费活动 · 每天 09:30 推送</p></a>
+    <a class="card" href="qingbao/"><div class="ico" style="background:linear-gradient(145deg,#34d399,#059669)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>全球情报站</h3><p>3D 地球看全球动态，点选看信息卡 · 公开版</p></a>
   </div>
 
   <div class="panel">
@@ -1340,13 +1343,13 @@ renderTasks();
 </script>
 
 <script>
-(function(){var W=[{"text": "时间稀释的，真的只是痛苦吗。", "cat": "忧郁", "source": "川的抖音昵称"}, {"text": "暗透了，才看得见星光。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "回不去的路，我比谁都清楚。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "融雪没有留下一句话，大地却已泪流满面。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "我的演技一定很好，好到难过都没人知道。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "最难过的不是不曾遇见，而是遇见了又匆匆失去。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "翻遍通讯录，却发现没有一个可以打扰的人。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "少年心动是仲夏夜的荒原，割不完，烧不尽。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "突然鼻子一酸，才发现自己小到什么都做不了。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "月亮坠入雾里，我坠入想你的夜里。", "cat": "思念", "source": "文案库原创"}, {"text": "雨下了一整夜，心事也潮了一整夜。", "cat": "忧郁", "source": "文案库原创"}, {"text": "我们把告别说得很轻，回忆却重得走不动。", "cat": "遗憾", "source": "文案库原创"}, {"text": "后来风停了，我也学会了不回头。", "cat": "成长", "source": "文案库原创"}, {"text": "城市灯火通明，却没有一盏为我留。", "cat": "孤独", "source": "文案库原创"}, {"text": "想念是无声的雪，落满了没说出口的话。", "cat": "思念", "source": "文案库原创"}, {"text": "青春是一场大雨，即使感冒了，还想再淋一次。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "我把心事折成纸船，放进凌晨的河。", "cat": "忧郁", "source": "文案库原创"}, {"text": "有些人光是遇见，就已经是上上签。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "夜深了，连影子都比我安静。", "cat": "孤独", "source": "文案库原创"}, {"text": "风吹散了云，也吹散了没说完的话。", "cat": "遗憾", "source": "文案库原创"}, {"text": "我站在人群里，像一片迟到的雪。", "cat": "孤独", "source": "文案库原创"}, {"text": "旧照片会褪色，旧心动不会。", "cat": "思念", "source": "文案库原创"}, {"text": "把眼泪藏进笑里，是长大的第一课。", "cat": "成长", "source": "文案库原创"}, {"text": "海很远，梦很近，醒来还是一个人。", "cat": "忧郁", "source": "文案库原创"}, {"text": "你路过我的青春，像雨路过屋檐。", "cat": "青春", "source": "文案库原创"}, {"text": "凌晨三点的天花板，听过我所有心事。", "cat": "孤独", "source": "文案库原创"}, {"text": "如果思念有声音，今夜一定震耳欲聋。", "cat": "思念", "source": "网络短句·佚名"}, {"text": "我们都在等一个不会回来的人。", "cat": "遗憾", "source": "文案库原创"}, {"text": "雪落无声，心碎也无声。", "cat": "忧郁", "source": "文案库原创"}, {"text": "长大后才懂，沉默也是一种回答。", "cat": "成长", "source": "文案库原创"}, {"text": "我收集了一整个冬天的冷，只为等一句晚安。", "cat": "思念", "source": "文案库原创"}, {"text": "青春散场时，连风都带着告别。", "cat": "青春", "source": "文案库原创"}, {"text": "心里的雨停了，眼睛却还在下。", "cat": "忧郁", "source": "文案库原创"}, {"text": "一个人走夜路久了，连月亮都成了朋友。", "cat": "孤独", "source": "文案库原创"}, {"text": "愿你走出半生，归来仍是少年。", "cat": "成长", "source": "网络短句·佚名"}, {"text": "把遗憾酿成酒，敬那个回不去的夏天。", "cat": "遗憾", "source": "文案库原创"}, {"text": "第一眼就心动的人，要怎么做朋友。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "总有一个名字能让你先嘴角上翘，再眼泪下掉。", "cat": "思念", "source": "网络短句·佚名"}, {"text": "时间不是让人忘了痛，而是让人习惯了痛。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "世界上有两个我，一个假装快乐，一个真心难过。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "相见的时候我们红了脸，离别的时候我们红了眼。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "余味苦涩，终有回甘。", "cat": "成长", "source": "网易云文案·佚名"}, {"text": "偶然想你，经常偶然。", "cat": "思念", "source": "网易云文案·佚名"}, {"text": "大海深处的便利店，售卖着蓝色的孤独。", "cat": "孤独", "source": "网易云文案·佚名"}, {"text": "万物皆有裂痕，那是光照进来的地方。", "cat": "成长", "source": "莱昂纳德·科恩"}, {"text": "夜暗方显万颗星，灯明始见一缕尘。", "cat": "忧郁", "source": "七堇年"}, {"text": "何必让回忆比经历还长，何必让自己一再负伤。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "对话框停在你说“在忙”的那个晚上，后来我们默契地都没再开口。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "尝遍人间苦楚，也拼命留温柔。", "cat": "成长", "source": "网易云文案·佚名"}, {"text": "小时候难过会哭，长大后难过会笑。", "cat": "成长", "source": "网易云文案·佚名"}, {"text": "总有一个人住在心里，消失在生活里。", "cat": "思念", "source": "网易云文案·佚名"}, {"text": "孤独不是没人爱你，而是你谁也不爱。", "cat": "孤独", "source": "网易云文案·佚名"}, {"text": "回忆终究是回忆，回不到最初的美丽。", "cat": "遗憾", "source": "网易云文案·佚名"}, {"text": "得到了再失去，总比从来没得到更伤人。", "cat": "遗憾", "source": "网易云文案·佚名"}, {"text": "哭给自己听，笑给别人看，这就是所谓的人生。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "那首关于我们的歌，你把结局唱给了谁听。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "孤单不是有没有朋友，而是有没有人住在你心里。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "从前不会回头，往后不会将就。", "cat": "成长", "source": "网络短句·佚名"}, {"text": "过错是暂时的遗憾，而错过则是永远的遗憾。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "心里不舒坦也不会多说，或许这就是长大。", "cat": "成长", "source": "网络短句·佚名"}, {"text": "宁可孤独，也不违心，宁可抱憾，也不将就。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "除非相互喜欢，否则所有的喜欢都只是心酸。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "最痛的，不是离别，而是离别后的回忆。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "知世故而不世故，才是最善良的成熟。", "cat": "成长", "source": "网络短句·佚名"}, {"text": "喜欢是棋逢对手，爱是甘拜下风。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "我把晚安说给月亮，月亮替我沉默。", "cat": "忧郁", "source": "文案库原创"}, {"text": "雾起的时候，连告别都看不清。", "cat": "忧郁", "source": "文案库原创"}, {"text": "眼泪先于语言，抵达了所有心事。", "cat": "忧郁", "source": "文案库原创"}, {"text": "天亮之前，我和难过短暂和解。", "cat": "忧郁", "source": "文案库原创"}, {"text": "把心事晾在窗边，风也不肯带走。", "cat": "忧郁", "source": "文案库原创"}, {"text": "雨停了，鞋里的潮湿还没干。", "cat": "忧郁", "source": "文案库原创"}, {"text": "我数着星星，数丢了睡意。", "cat": "忧郁", "source": "文案库原创"}, {"text": "难过没有声音，却震耳欲聋。", "cat": "忧郁", "source": "文案库原创"}, {"text": "后来我们都有了新故事，只是没有彼此。", "cat": "遗憾", "source": "文案库原创"}, {"text": "错过那班车，也错过了那年夏天。", "cat": "遗憾", "source": "文案库原创"}, {"text": "没说出口的话，成了最重的行李。", "cat": "遗憾", "source": "文案库原创"}, {"text": "你转身那一刻，风都慢了下来。", "cat": "遗憾", "source": "文案库原创"}, {"text": "一个人吃饭久了，连热闹都陌生。", "cat": "孤独", "source": "文案库原创"}, {"text": "房间很安静，安静到听见心跳。", "cat": "孤独", "source": "文案库原创"}, {"text": "我和影子并肩走，谁也不说话。", "cat": "孤独", "source": "文案库原创"}, {"text": "热闹散场后，我把自己领回家。", "cat": "孤独", "source": "文案库原创"}, {"text": "没人等我的夜，我走得很慢。", "cat": "孤独", "source": "文案库原创"}, {"text": "想你的时候，月亮刚好路过窗。", "cat": "思念", "source": "文案库原创"}, {"text": "旧歌一响，旧人就站在回忆里。", "cat": "思念", "source": "文案库原创"}, {"text": "我把想念折进信里，寄给冬天。", "cat": "思念", "source": "文案库原创"}, {"text": "风一吹，全是你的名字。", "cat": "思念", "source": "文案库原创"}, {"text": "梦里见你，醒来只剩枕边的凉。", "cat": "思念", "source": "文案库原创"}, {"text": "思念无声，却把夜熬得很长。", "cat": "思念", "source": "文案库原创"}, {"text": "远方的人啊，今夜也要睡个好觉。", "cat": "思念", "source": "文案库原创"}, {"text": "校服的夏天，藏着没说完的喜欢。", "cat": "青春", "source": "文案库原创"}, {"text": "操场的风，吹散了少年心事。", "cat": "青春", "source": "文案库原创"}, {"text": "那年蝉鸣很吵，心动也很吵。", "cat": "青春", "source": "文案库原创"}, {"text": "青春的课桌，刻满了以后。", "cat": "青春", "source": "文案库原创"}, {"text": "我们笑着散场，眼里全是夏天。", "cat": "青春", "source": "文案库原创"}, {"text": "少年不识愁滋味，一识已是局中人。", "cat": "青春", "source": "文案库原创"}, {"text": "长大是学会把委屈咽下去，还笑着说没事。", "cat": "成长", "source": "文案库原创"}, {"text": "后来我不再解释，懂的人自然懂。", "cat": "成长", "source": "文案库原创"}, {"text": "伤口会结痂，心也会慢慢变硬一点。", "cat": "成长", "source": "文案库原创"}];function pick(){return W[Math.floor(Math.random()*W.length)]}var cur=pick();
+(function(){var W=[{"text": "时间稀释的，真的只是痛苦吗。", "cat": "忧郁", "source": "川的抖音昵称"}, {"text": "暗透了，才看得见星光。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "回不去的路，我比谁都清楚。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "融雪没有留下一句话，大地却已泪流满面。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "我的演技一定很好，好到难过都没人知道。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "最难过的不是不曾遇见，而是遇见了又匆匆失去。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "翻遍通讯录，却发现没有一个可以打扰的人。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "少年心动是仲夏夜的荒原，割不完，烧不尽。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "突然鼻子一酸，才发现自己小到什么都做不了。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "月亮坠入雾里，我坠入想你的夜里。", "cat": "思念", "source": "文案库原创"}, {"text": "雨下了一整夜，心事也潮了一整夜。", "cat": "忧郁", "source": "文案库原创"}, {"text": "我们把告别说得很轻，回忆却重得走不动。", "cat": "遗憾", "source": "文案库原创"}, {"text": "后来风停了，我也学会了不回头。", "cat": "成长", "source": "文案库原创"}, {"text": "城市灯火通明，却没有一盏为我留。", "cat": "孤独", "source": "文案库原创"}, {"text": "想念是无声的雪，落满了没说出口的话。", "cat": "思念", "source": "文案库原创"}, {"text": "青春是一场大雨，即使感冒了，还想再淋一次。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "我把心事折成纸船，放进凌晨的河。", "cat": "忧郁", "source": "文案库原创"}, {"text": "有些人光是遇见，就已经是上上签。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "夜深了，连影子都比我安静。", "cat": "孤独", "source": "文案库原创"}, {"text": "风吹散了云，也吹散了没说完的话。", "cat": "遗憾", "source": "文案库原创"}, {"text": "我站在人群里，像一片迟到的雪。", "cat": "孤独", "source": "文案库原创"}, {"text": "旧照片会褪色，旧心动不会。", "cat": "思念", "source": "文案库原创"}, {"text": "把眼泪藏进笑里，是长大的第一课。", "cat": "成长", "source": "文案库原创"}, {"text": "海很远，梦很近，醒来还是一个人。", "cat": "忧郁", "source": "文案库原创"}, {"text": "你路过我的青春，像雨路过屋檐。", "cat": "青春", "source": "文案库原创"}, {"text": "凌晨三点的天花板，听过我所有心事。", "cat": "孤独", "source": "文案库原创"}, {"text": "如果思念有声音，今夜一定震耳欲聋。", "cat": "思念", "source": "网络短句·佚名"}, {"text": "我们都在等一个不会回来的人。", "cat": "遗憾", "source": "文案库原创"}, {"text": "雪落无声，心碎也无声。", "cat": "忧郁", "source": "文案库原创"}, {"text": "长大后才懂，沉默也是一种回答。", "cat": "成长", "source": "文案库原创"}, {"text": "我收集了一整个冬天的冷，只为等一句晚安。", "cat": "思念", "source": "文案库原创"}, {"text": "青春散场时，连风都带着告别。", "cat": "青春", "source": "文案库原创"}, {"text": "心里的雨停了，眼睛却还在下。", "cat": "忧郁", "source": "文案库原创"}, {"text": "一个人走夜路久了，连月亮都成了朋友。", "cat": "孤独", "source": "文案库原创"}, {"text": "愿你走出半生，归来仍是少年。", "cat": "成长", "source": "网络短句·佚名"}, {"text": "把遗憾酿成酒，敬那个回不去的夏天。", "cat": "遗憾", "source": "文案库原创"}, {"text": "第一眼就心动的人，要怎么做朋友。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "总有一个名字能让你先嘴角上翘，再眼泪下掉。", "cat": "思念", "source": "网络短句·佚名"}, {"text": "时间不是让人忘了痛，而是让人习惯了痛。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "世界上有两个我，一个假装快乐，一个真心难过。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "相见的时候我们红了脸，离别的时候我们红了眼。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "余味苦涩，终有回甘。", "cat": "成长", "source": "网易云文案·佚名"}, {"text": "偶然想你，经常偶然。", "cat": "思念", "source": "网易云文案·佚名"}, {"text": "大海深处的便利店，售卖着蓝色的孤独。", "cat": "孤独", "source": "网易云文案·佚名"}, {"text": "万物皆有裂痕，那是光照进来的地方。", "cat": "成长", "source": "莱昂纳德·科恩"}, {"text": "夜暗方显万颗星，灯明始见一缕尘。", "cat": "忧郁", "source": "七堇年"}, {"text": "何必让回忆比经历还长，何必让自己一再负伤。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "对话框停在你说“在忙”的那个晚上，后来我们默契地都没再开口。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "尝遍人间苦楚，也拼命留温柔。", "cat": "成长", "source": "网易云文案·佚名"}, {"text": "小时候难过会哭，长大后难过会笑。", "cat": "成长", "source": "网易云文案·佚名"}, {"text": "总有一个人住在心里，消失在生活里。", "cat": "思念", "source": "网易云文案·佚名"}, {"text": "孤独不是没人爱你，而是你谁也不爱。", "cat": "孤独", "source": "网易云文案·佚名"}, {"text": "回忆终究是回忆，回不到最初的美丽。", "cat": "遗憾", "source": "网易云文案·佚名"}, {"text": "得到了再失去，总比从来没得到更伤人。", "cat": "遗憾", "source": "网易云文案·佚名"}, {"text": "哭给自己听，笑给别人看，这就是所谓的人生。", "cat": "忧郁", "source": "网络短句·佚名"}, {"text": "那首关于我们的歌，你把结局唱给了谁听。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "孤单不是有没有朋友，而是有没有人住在你心里。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "从前不会回头，往后不会将就。", "cat": "成长", "source": "网络短句·佚名"}, {"text": "过错是暂时的遗憾，而错过则是永远的遗憾。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "心里不舒坦也不会多说，或许这就是长大。", "cat": "成长", "source": "网络短句·佚名"}, {"text": "宁可孤独，也不违心，宁可抱憾，也不将就。", "cat": "孤独", "source": "网络短句·佚名"}, {"text": "除非相互喜欢，否则所有的喜欢都只是心酸。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "最痛的，不是离别，而是离别后的回忆。", "cat": "遗憾", "source": "网络短句·佚名"}, {"text": "知世故而不世故，才是最善良的成熟。", "cat": "成长", "source": "网络短句·佚名"}, {"text": "喜欢是棋逢对手，爱是甘拜下风。", "cat": "青春", "source": "网络短句·佚名"}, {"text": "我把晚安说给月亮，月亮替我沉默。", "cat": "忧郁", "source": "文案库原创"}, {"text": "雾起的时候，连告别都看不清。", "cat": "忧郁", "source": "文案库原创"}, {"text": "眼泪先于语言，抵达了所有心事。", "cat": "忧郁", "source": "文案库原创"}, {"text": "天亮之前，我和难过短暂和解。", "cat": "忧郁", "source": "文案库原创"}, {"text": "把心事晾在窗边，风也不肯带走。", "cat": "忧郁", "source": "文案库原创"}, {"text": "雨停了，鞋里的潮湿还没干。", "cat": "忧郁", "source": "文案库原创"}, {"text": "我数着星星，数丢了睡意。", "cat": "忧郁", "source": "文案库原创"}, {"text": "难过没有声音，却震耳欲聋。", "cat": "忧郁", "source": "文案库原创"}, {"text": "后来我们都有了新故事，只是没有彼此。", "cat": "遗憾", "source": "文案库原创"}, {"text": "错过那班车，也错过了那年夏天。", "cat": "遗憾", "source": "文案库原创"}, {"text": "没说出口的话，成了最重的行李。", "cat": "遗憾", "source": "文案库原创"}, {"text": "你转身那一刻，风都慢了下来。", "cat": "遗憾", "source": "文案库原创"}, {"text": "一个人吃饭久了，连热闹都陌生。", "cat": "孤独", "source": "文案库原创"}, {"text": "房间很安静，安静到听见心跳。", "cat": "孤独", "source": "文案库原创"}, {"text": "我和影子并肩走，谁也不说话。", "cat": "孤独", "source": "文案库原创"}, {"text": "热闹散场后，我把自己领回家。", "cat": "孤独", "source": "文案库原创"}, {"text": "没人等我的夜，我走得很慢。", "cat": "孤独", "source": "文案库原创"}, {"text": "想你的时候，月亮刚好路过窗。", "cat": "思念", "source": "文案库原创"}, {"text": "旧歌一响，旧人就站在回忆里。", "cat": "思念", "source": "文案库原创"}, {"text": "我把想念折进信里，寄给冬天。", "cat": "思念", "source": "文案库原创"}, {"text": "风一吹，全是你的名字。", "cat": "思念", "source": "文案库原创"}, {"text": "梦里见你，醒来只剩枕边的凉。", "cat": "思念", "source": "文案库原创"}, {"text": "思念无声，却把夜熬得很长。", "cat": "思念", "source": "文案库原创"}, {"text": "远方的人啊，今夜也要睡个好觉。", "cat": "思念", "source": "文案库原创"}, {"text": "校服的夏天，藏着没说完的喜欢。", "cat": "青春", "source": "文案库原创"}, {"text": "操场的风，吹散了少年心事。", "cat": "青春", "source": "文案库原创"}, {"text": "那年蝉鸣很吵，心动也很吵。", "cat": "青春", "source": "文案库原创"}, {"text": "青春的课桌，刻满了以后。", "cat": "青春", "source": "文案库原创"}, {"text": "我们笑着散场，眼里全是夏天。", "cat": "青春", "source": "文案库原创"}, {"text": "少年不识愁滋味，一识已是局中人。", "cat": "青春", "source": "文案库原创"}, {"text": "长大是学会把委屈咽下去，还笑着说没事。", "cat": "成长", "source": "文案库原创"}, {"text": "后来我不再解释，懂的人自然懂。", "cat": "成长", "source": "文案库原创"}, {"text": "伤口会结痂，心也会慢慢变硬一点。", "cat": "成长", "source": "文案库原创"}];function pick(){var w;do{w=W[Math.floor(Math.random()*W.length)]}while(W.length>1&&cur&&w.text===cur.text);return w}var cur=pick();
 var lw=document.getElementById('loadWenan');if(lw)lw.textContent='“'+cur.text+'”';
 function show(w){cur=w;document.getElementById('wenanText').textContent='“'+w.text+'”';document.getElementById('wenanMeta').textContent=w.cat+' · '+w.source}
 show(pick());
-document.getElementById('wenanNext').onclick=function(){show(pick())};
+setInterval(function(){show(pick())},5000);
 document.getElementById('wenanCopy').onclick=function(){var m=document.getElementById('wenanMsg');if(navigator.clipboard)navigator.clipboard.writeText(cur.text).then(function(){m.textContent='已复制'});else m.textContent=cur.text};
-document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localStorage.getItem('chuan_wenan_fav')||'[]');if(f.indexOf(cur.text)<0)f.push(cur.text);localStorage.setItem('chuan_wenan_fav',JSON.stringify(f));document.getElementById('wenanMsg').textContent='已收藏，共'+f.length+'条'};
+document.getElementById('wenanFav').onclick=function(){var m=document.getElementById('wenanMsg');var f=JSON.parse(localStorage.getItem('chuan_wenan_fav')||'[]');if(f.indexOf(cur.text)<0)f.push(cur.text);localStorage.setItem('chuan_wenan_fav',JSON.stringify(f));if(!localStorage.getItem('chuan_member_token')){m.textContent='已收藏到这台设备 · 登录后存到你的账号';if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}if(!window.chuanMemberApi){m.textContent='已收藏，共'+f.length+'条';return}window.chuanMemberApi('/functions/saveWenanFav',{method:'POST',body:{text:cur.text,cat:cur.cat,source:cur.source}}).then(function(){m.textContent='已收藏到你的账号，共'+f.length+'条'}).catch(function(){m.textContent='已收藏到这台设备（账号同步失败），共'+f.length+'条'})};
 })();
 </script>
 
@@ -1569,6 +1572,11 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
     return data.results || [];
   }
 
+  async function listUsers() {
+    var data = await api('/functions/listUsers', { method: 'POST', body: {} });
+    return data.users || [];
+  }
+
   async function listMusic() {
     var where = encodeURIComponent(JSON.stringify({ enabled: true }));
     var data = await api('/classes/MusicTrack?where=' + where + '&order=sort,createdAt&limit=100');
@@ -1631,6 +1639,7 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
     isLoggedIn: function () { return !!token(); },
     logVisit: logVisit,
     listVisitors: listVisitors,
+    listUsers: listUsers,
     visitorStats: visitorStats,
     listMusic: listMusic,
     uploadMusic: uploadMusic,
@@ -1793,7 +1802,7 @@ function collectCmd(){
  });
  items.push({title:'换一张壁纸',sub:'随机壁纸，自动取色',icon:'🖼',run:function(){if(window.applyBg)applyBg(true);setTimeout(sampleWallpaper,1400)}});
  items.push({title:'播放 / 暂停音乐',sub:'打开音乐小球',icon:'♪',run:function(){var m=$('music');if(m)m.classList.add('open');var p=$('mPlay');if(p)p.click()}});
- items.push({title:'换一条今日文案',sub:'忧郁文青文案',icon:'🌧',run:function(){var w=$('wenanNext');if(w)w.click();var s=$('wenanSection');if(s)s.scrollIntoView({behavior:'smooth'})}});
+ items.push({title:'今日文案',sub:'5 秒自动换一条',icon:'🌧',run:function(){var s=$('wenanSection');if(s)s.scrollIntoView({behavior:'smooth'})}});
  items.push({title:'换一种特效',sub:'雪花 / 下雨 / 樱花随机换',icon:'✨',run:function(){window.nextFx()}});
  items.push({title:'站长后端',sub:'只有川能登录',icon:'🔐',run:function(){var s=$('backendBtn');if(s)s.click()}});
  return items;
@@ -1943,6 +1952,15 @@ async function refreshDash(){
    renderDash();
  }catch(e){var m=$('dashMeta');if(m)m.textContent='访客数据加载失败，请重新登录再试。'}
 }
+async function refreshUsers(){
+  var list=$('userList'),meta=$('userMeta');if(!list)return;
+  if(!(window.ChuanBackend&&ChuanBackend.isLoggedIn())){list.innerHTML='<div class="dash-row">登录真后端后才能看注册用户。</div>';return}
+  try{
+    var users=await ChuanBackend.listUsers();
+    if(meta)meta.textContent='共 '+users.length+' 个注册账号 · 只显示账号名和注册时间，不显示密码。';
+    list.innerHTML=users.length?users.map(function(u){var d=document.createElement('div');d.className='dash-row';d.textContent=[u.username||u.email||'未命名',u.email?('邮箱：'+u.email):'',u.createdAt?('注册：'+new Date(u.createdAt).toLocaleString('zh-CN')):''].filter(Boolean).join(' · ');return d.outerHTML}).join(''):'<div class="dash-row">还没有人注册。</div>';
+  }catch(e){list.innerHTML='<div class="dash-row">注册用户加载失败，请重新登录再试。</div>'}
+}
 function download(name,text,type){
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},800);
 }
@@ -1959,7 +1977,8 @@ function injectDash(){
  +'<div class="kpi"><span>近5分钟</span><b id="kpiLive">-</b><small>实时活跃访客</small></div></div>'
  +'<canvas id="trendCanvas" aria-label="近14天访问趋势图"></canvas>'
  +'<div class="dash-tools"><input id="dashSearch" placeholder="筛选 IP / 城市 / 设备 / 路径"><select id="dashRange"><option value="all">全部时间</option><option value="today">今天</option><option value="7">近7天</option><option value="30">近30天</option></select><select id="dashDevice"><option value="">全部设备</option></select><button id="dashCsv">导出 CSV</button><button id="dashJson">导出 JSON</button></div>'
- +'<div class="dash-list" id="dashList"></div>'
+  +'<div class="dash-list" id="dashList"></div>'
+  +'<h3 style="margin-top:22px">👥 注册用户</h3><div class="sub" id="userMeta">只显示账号名和注册时间，不显示密码。</div><div class="dash-list" id="userList"></div>'
  +'<h3 style="margin-top:22px">🧩 内容管理</h3><div class="cms-grid">'
  +'<div class="cms-card"><b>公告与壁纸</b><p>在下方编辑公告、换壁纸；前台会自动按壁纸取色。</p><button id="cmsNotice">去编辑公告</button></div>'
  +'<div class="cms-card"><b>工具卡片</b><p>置顶 / 隐藏在下方后端管理里，设置保存在这台设备。</p><button id="cmsTools">管理工具</button></div>'
@@ -1988,8 +2007,9 @@ function injectDash(){
    var f=this.files&&this.files[0];if(!f)return;
    f.text().then(function(tx){var data=JSON.parse(tx);Object.keys(data).forEach(function(k){if(data[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,data[k])});alert('设置导入成功，刷新页面生效。')}).catch(function(){alert('导入失败，文件格式不对。')});
  };
- refreshDash();
- clearInterval(dashTimer);
+  refreshUsers();
+  refreshDash();
+  clearInterval(dashTimer);
  dashTimer=setInterval(function(){
    var ov=$('adminOverlay');
    if(!ov||!ov.classList.contains('open')){clearInterval(dashTimer);return}
