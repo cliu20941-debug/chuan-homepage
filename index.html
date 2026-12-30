@@ -1038,7 +1038,7 @@ renderTasks();
       clear:function(){return tx('readwrite',function(st){st.clear()})}
     };
   })();
-  var hot=['说散就散','后来','十年','我怀念的','成全','倒带','修炼爱情','可惜没如果','演员','认真的雪','匆匆那年','泡沫','领悟','红豆'];
+  var hot=['甲乙丙丁','如果爱忘了','我会等','不要忘记我爱你','少一点天份','还是错过他','跳楼机','总会有人','断送青春爱错人','座位','回不去的何止时间','人生怎么选都有遗憾','怎敌','承认我不会爱','隔着月亮','海屿你','River Flows in You','Experience','Comptine d\'un autre été','雨的印记','夜的钢琴曲五','梦中的婚礼'];
   var today=new Date(),ds=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   var seed=0;for(var i=0;i<ds.length;i++)seed=(seed*31+ds.charCodeAt(i))>>>0;
   function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
@@ -1048,7 +1048,7 @@ renderTasks();
   function isLocal(){return localTracks.length>0}
   function cleanName(n){return n.replace(/\.[^.]+$/,'')}
   function curName(){return isLocal()?cleanName(localTracks[localCur].name):order[cur].n}
-  var neteaseIds={'说散就散':'523251118','后来':'254574','十年':'66842','我怀念的':'287063','成全':'254548','倒带':'5233025','修炼爱情':'25727803','可惜没如果':'29814898','演员':'32507038','认真的雪':'169185','匆匆那年':'29713754','泡沫':'233931','领悟':'308518','红豆':'299936','River Flows in You':'22829932','Experience':'26484066','Comptine d\'un autre été':'26635189','雨的印记':'1460908184','夜的钢琴曲五':'149297','梦中的婚礼':'34341360'};
+  var neteaseIds={'甲乙丙丁':'3399839173','如果爱忘了':'285321','我会等':'2032798905','不要忘记我爱你':'32507737','少一点天份':'29790225','还是错过他':'2736591718','跳楼机':'2645500113','总会有人':'2088768300','断送青春爱错人':'2632181682','座位':'2674096278','回不去的何止时间':'2095786648','人生怎么选都有遗憾':'2153119154','怎敌':'2026587305','承认我不会爱':'3419459656','隔着月亮':'2640689415','海屿你':'1973665667','River Flows in You':'22829932','Experience':'26484066','Comptine d\'un autre été':'26635189','雨的印记':'1460908184','夜的钢琴曲五':'149297','梦中的婚礼':'34341360'};
   function updateNetease(){
     var f=document.getElementById('neteaseFrame');if(!f)return;
     var id=isLocal()?'3676572357':(neteaseIds[order[cur].n]||'3676572357');
@@ -1112,7 +1112,7 @@ renderTasks();
   }
   function show(){updateNetease();updateCover();
     if(isLocal())info.textContent='我的音乐《'+cleanName(localTracks[localCur].name)+'》（你上传的 · 共'+localTracks.length+'首，第'+(localCur+1)+'首）';
-    else info.textContent=ds+' 忧郁歌单《'+order[cur].n+'》（共20首，第'+(cur+1)+'首）';
+    else info.textContent=ds+' 忧郁歌单《'+order[cur].n+'》（共22首，第'+(cur+1)+'首）';
   }
   show();
 
@@ -1198,7 +1198,7 @@ renderTasks();
   }
   // 免费音乐API：星之阁网易云为主，Meting/GD音乐台/QQ备用
   // 热歌已逐首核对网易云原曲ID，播放时按ID取直链，避免搜到翻唱/伴奏冒充
-  var hotIds={'说散就散':['523251118','袁娅维TIA RAY'],'后来':['254574','刘若英'],'十年':['66842','陈奕迅'],'我怀念的':['287063','孙燕姿'],'成全':['254548','刘若英'],'倒带':['5233025','蔡依林'],'修炼爱情':['25727803','林俊杰'],'可惜没如果':['29814898','林俊杰'],'演员':['32507038','薛之谦'],'认真的雪':['169185','薛之谦'],'匆匆那年':['29713754','王菲'],'泡沫':['233931','G.E.M.邓紫棋'],'领悟':['308518','辛晓琪'],'红豆':['299936','王菲'],'River Flows in You':['22829932','Yiruma'],'Experience':['26484066','Ludovico Einaudi'],'Comptine d\'un autre été':['26635189','Yann Tiersen'],'雨的印记':['1460908184','Yiruma'],'夜的钢琴曲五':['149297','石进'],'梦中的婚礼':['34341360','Richard Clayderman']};
+  var hotIds={'甲乙丙丁':['3399839173','李佳薇'],'如果爱忘了':['285321','戚薇'],'我会等':['2032798905','承桓'],'不要忘记我爱你':['32507737','张碧晨'],'少一点天份':['29790225','孙盛希'],'还是错过他':['2736591718','王晴'],'跳楼机':['2645500113','LBI利比'],'总会有人':['2088768300','向思思'],'断送青春爱错人':['2632181682','沼沼'],'座位':['2674096278','于冬然'],'回不去的何止时间':['2095786648','是吖毛吖'],'人生怎么选都有遗憾':['2153119154','清凉一夏'],'怎敌':['2026587305','小时姑娘'],'承认我不会爱':['3419459656','承桓'],'隔着月亮':['2640689415','古云飞'],'海屿你':['1973665667','马也_Crabbit'],'River Flows in You':['22829932','Yiruma'],'Experience':['26484066','Ludovico Einaudi'],'Comptine d\'un autre été':['26635189','Yann Tiersen'],'雨的印记':['1460908184','Yiruma'],'夜的钢琴曲五':['149297','石进'],'梦中的婚礼':['34341360','Richard Clayderman']};
   function musicApiBase(){
     try{var v=(localStorage.getItem('chuan_music_api')||'').trim();if(v&&/^https:\/\//.test(v))return v.replace(/\?.*$/,'')}catch(e){}
     return 'https://music-api.gdstudio.xyz/api.php';
@@ -1877,7 +1877,7 @@ if(panel&&!$('mLyric')){
  if(prog){prog.parentNode.insertBefore(lyric,prog.nextSibling);lyric.parentNode.insertBefore(queue,lyric.nextSibling)}
  else{panel.appendChild(lyric);panel.appendChild(queue)}
 }
-var neteaseIds={'说散就散':'523251118','后来':'254574','十年':'66842','我怀念的':'287063','成全':'254548','倒带':'5233025','修炼爱情':'25727803','可惜没如果':'29814898','演员':'32507038','认真的雪':'169185','匆匆那年':'29713754','泡沫':'233931','领悟':'308518','红豆':'299936'};
+var neteaseIds={'甲乙丙丁':'3399839173','如果爱忘了':'285321','我会等':'2032798905','不要忘记我爱你':'32507737','少一点天份':'29790225','还是错过他':'2736591718','跳楼机':'2645500113','总会有人':'2088768300','断送青春爱错人':'2632181682','座位':'2674096278','回不去的何止时间':'2095786648','人生怎么选都有遗憾':'2153119154','怎敌':'2026587305','承认我不会爱':'3419459656','隔着月亮':'2640689415','海屿你':'1973665667','River Flows in You':'22829932','Experience':'26484066','Comptine d\'un autre été':'26635189','雨的印记':'1460908184','夜的钢琴曲五':'149297','梦中的婚礼':'34341360'};
 var lyricLines=[],lyricSong='';
 function currentSongName(){
  if(window.ChuanMusic&&ChuanMusic.current)return ChuanMusic.current().name;
