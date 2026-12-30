@@ -1266,9 +1266,9 @@ renderTasks();
       var r=await fetchT(XZ_API+'?name='+encodeURIComponent(title)+'&max=5',8000);
       var d=await r.json();var arr=(d&&d.data)||[];if(!arr.length)return null;
       var bad=/伴奏|翻唱|cover|dj|slowed|氛围|钢琴|纯音乐|karaoke/i;
-      var findIdx=function(onlyFree){for(var i=0;i<arr.length;i++){var a=arr[i];if(!a||!a.songname)continue;if(onlyFree&&a.pay!=='免费')continue;if(norm(a.songname)===norm(title)&&(!artist||(a.name||'').indexOf(artist)>=0)&&!bad.test(a.songname))return i}return -1};
+      var findIdx=function(onlyFree){for(var i=0;i<arr.length;i++){var a=arr[i];if(!a||!a.songname)continue;if(onlyFree&&a.pay!=='免费')continue;if(norm(a.songname)===norm(title)&&(!artist||(a.name||'').indexOf(artist)>=0)&&!bad.test(a.songname)&&!bad.test(a.name||''))return i}return -1};
       var idx=findIdx(true);if(idx<0)idx=findIdx(false);
-      if(idx<0){for(var j=0;j<arr.length;j++){if(arr[j]&&arr[j].songname&&norm(arr[j].songname).indexOf(norm(title))===0&&!bad.test(arr[j].songname)){idx=j;break}}}
+      if(idx<0){for(var j=0;j<arr.length;j++){if(arr[j]&&arr[j].songname&&norm(arr[j].songname).indexOf(norm(title))===0&&(!artist||(arr[j].name||'').indexOf(artist)>=0)&&!bad.test(arr[j].songname)&&!bad.test(arr[j].name||'')){idx=j;break}}}
       if(idx<0)return null;
       var r2=await fetchT(XZ_API+'?name='+encodeURIComponent(title)+'&n='+(idx+1),8000);
       var d2=await r2.json();var one=d2&&d2.data;
@@ -1279,7 +1279,7 @@ renderTasks();
   async function fetchCandidates(name){
     var out=[],known=hotIds[name];
     if(known){
-      var xz0=await xzSearch(name);if(xz0)out.push(xz0);
+      var xz0=await xzSearch(name+' - '+known[1]);if(xz0)out.push(xz0);
       out.push({url:METING_API+'?server=netease&type=url&id='+known[0],name:name.split(' - ')[0],artist:known[1],via:'Meting·网易云',timeoutMs:8000});
       ['https://api.injahow.cn/meting/','https://api.qijieya.cn/meting/'].forEach(function(b){
         out.push({url:b+'?server=netease&type=url&id='+known[0],name:name.split(' - ')[0],artist:known[1],via:'Meting备用接口'});
