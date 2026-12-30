@@ -706,7 +706,7 @@ $('ymSearch').oninput=renderYM;renderYM();
     +'<button id="musicClearAll">清空上传的音乐</button></div>'
     +'<div id="musicMsg" class="sub" style="margin-top:8px"></div><div id="musicList" style="margin-top:8px"></div></div>'
     +'<div style="margin-top:22px;position:relative;z-index:1"><h3 style="margin:0 0 8px">🎧 音乐接口 API（已接入免费接口）</h3>'
-    +'<div class="sub">默认已接入江江音源播忧郁歌单原曲，Meting/GD音乐台/QQ为备用，播不了自动换兜底。想换接口把 GD 格式接口地址（.../api.php）填这里保存（只存这台设备），清空恢复默认。</div>'
+    +'<div class="sub">默认已接入星之阁网易云接口播忧郁歌单原曲，江江音源、Meting/GD音乐台/QQ为备用，播不了自动换兜底。想换接口把 GD 格式接口地址（.../api.php）填这里保存（只存这台设备），清空恢复默认。</div>'
     +'<input type="text" id="musicApiUrl" placeholder="自定义音乐API地址（留空用默认免费接口）">'
     +'<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button id="musicApiSave">保存音乐API地址</button></div><div id="musicApiMsg" class="sub" style="margin-top:8px"></div></div>'
     +'<div id="adminList" style="margin-top:12px"></div>'
@@ -1124,7 +1124,25 @@ $('ymSearch').oninput=renderYM;renderYM();
     });
     paintSeek();
   }
-  // 免费音乐API：江江音源（洛雪源）为主，Meting/GD音乐台/QQ备用
+  // 免费音乐API：星之阁网易云为主（快），江江音源（洛雪源）为备用，Meting/GD音乐台/QQ兜底
+  // 星之阁网易云：2026-12-30 实测可用。先搜列表（JSON），再用 n=序号取直链 mp3，优先免费、避开伴奏/翻唱/live
+  var XZ_API='https://api.xingzhige.com/API/NetEase_CloudMusic/';
+  async function xzSearch(name){
+    var parts=name.split(' - '),title=parts[0],artist=parts[1]||'';
+    try{
+      var r=await fetchT(XZ_API+'?name='+encodeURIComponent(title)+'&max=5',8000);
+      var d=await r.json();var arr=(d&&d.data)||[];if(!arr.length)return null;
+      var bad=/伴奏|翻唱|cover|dj|slowed|氛围|钢琴|纯音乐|karaoke/i;
+      var findIdx=function(onlyFree){for(var i=0;i<arr.length;i++){var a=arr[i];if(!a||!a.songname)continue;if(onlyFree&&a.pay!=='免费')continue;if(norm(a.songname)===norm(title)&&(!artist||(a.name||'').indexOf(artist)>=0)&&!bad.test(a.songname)&&!bad.test(a.name||''))return i}return -1};
+      var idx=findIdx(true);if(idx<0)idx=findIdx(false);
+      if(idx<0){for(var j=0;j<arr.length;j++){if(arr[j]&&arr[j].songname&&norm(arr[j].songname).indexOf(norm(title))===0&&(!artist||(arr[j].name||'').indexOf(artist)>=0)&&!bad.test(arr[j].songname)&&!bad.test(arr[j].name||'')){idx=j;break}}}
+      if(idx<0)return null;
+      var r2=await fetchT(XZ_API+'?name='+encodeURIComponent(title)+'&n='+(idx+1),8000);
+      var d2=await r2.json();var one=d2&&d2.data;
+      if(!one||!one.src)return null;
+      return {url:one.src,name:one.songname,artist:one.name,via:'星之阁·网易云',cover:one.cover};
+    }catch(e){return null}
+  }
   // 江江音源：洛雪音乐自定义源脚本（公益版 v5），取歌地址 https://yy.xn--9swa.com/url?key=...&source=wy&songId=<网易云ID>&quality=320k，返回 {code:200,url}；2026-12-30 实测 320k 可播（m701.music.126.net，206 audio/mpeg）
   // 热歌已逐首核对网易云原曲ID，播放时按ID取直链，避免搜到翻唱/伴奏冒充
   var hotIds={'甲乙丙丁':['3399839173','李佳薇'],'如果爱忘了':['285321','戚薇'],'我会等':['2032798905','承桓'],'不要忘记我爱你':['32507737','张碧晨'],'少一点天份':['29790225','孙盛希'],'还是错过他':['2736591718','王晴'],'跳楼机':['2645500113','LBI利比'],'总会有人':['2088768300','向思思'],'断送青春爱错人':['2632181682','沼沼'],'座位':['2674096278','于冬然'],'回不去的何止时间':['2095786648','是吖毛吖'],'人生怎么选都有遗憾':['2153119154','清凉一夏'],'怎敌':['2026587305','小时姑娘'],'承认我不会爱':['3419459656','承桓'],'隔着月亮':['2640689415','古云飞'],'海屿你':['1973665667','马也_Crabbit'],'River Flows in You':['22829932','Yiruma'],'Experience':['26484066','Ludovico Einaudi'],'Comptine d\'un autre été':['26635189','Yann Tiersen'],'雨的印记':['1460908184','Yiruma'],'夜的钢琴曲五':['149297','石进'],'梦中的婚礼':['34341360','Richard Clayderman']};
@@ -1154,7 +1172,8 @@ $('ymSearch').oninput=renderYM;renderYM();
       try{
         var r=await fetchT(JJ_API+'&source=wy&songId='+id+'&quality='+q,10000);
         var d=await r.json();
-        if(d&&Number(d.code)===200&&d.url)return d.url;
+        // 江江返回的是 http 直链，在 HTTPS 站上会慢/被拦，改成 https 再播
+        if(d&&Number(d.code)===200&&d.url)return d.url.replace(/^http:\/\//,'https://');
       }catch(e){}
     }
     return null;
@@ -1201,6 +1220,7 @@ $('ymSearch').oninput=renderYM;renderYM();
   async function fetchCandidates(name){
     var out=[],known=hotIds[name];
     if(known){
+      var xz0=await xzSearch(name+' - '+known[1]);if(xz0)out.push(xz0);
       out.push({jjId:known[0],name:name.split(' - ')[0],artist:known[1],via:'江江音源·网易云'});
       out.push({url:METING_API+'?server=netease&type=url&id='+known[0],name:name.split(' - ')[0],artist:known[1],via:'Meting·网易云',timeoutMs:8000});
       ['https://api.injahow.cn/meting/','https://api.qijieya.cn/meting/'].forEach(function(b){
@@ -1209,6 +1229,7 @@ $('ymSearch').oninput=renderYM;renderYM();
       out.push({gdId:known[0],name:name.split(' - ')[0],artist:known[1],via:'GD音乐台'});
       var qqKnown=await qqCandidates(name);return out.concat(qqKnown);
     }
+    var x=await xzSearch(name);if(x)out.push(x);
     var m=await metingSearch(name);if(m)out.push(m);
     var g=await gdSearch(name);if(g)out.push(g);
     var qq=await qqCandidates(name);return out.concat(qq);
