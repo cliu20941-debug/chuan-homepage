@@ -1323,7 +1323,7 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
     {name:'城市夜景',url:'https://picsum.photos/id/1067/1600/900'}
   ];
   window.ANIME_WALLPAPERS=["https://w.wallhaven.cc/full/r2/wallhaven-r29w2m.jpg", "https://w.wallhaven.cc/full/gj/wallhaven-gjyoq7.png", "https://w.wallhaven.cc/full/72/wallhaven-72r8ry.jpg", "https://w.wallhaven.cc/full/we/wallhaven-we56z6.png", "https://w.wallhaven.cc/full/j3/wallhaven-j3mk8y.jpg", "https://w.wallhaven.cc/full/kw/wallhaven-kwqqkq.jpg", "https://w.wallhaven.cc/full/6k/wallhaven-6k1z3x.jpg", "https://w.wallhaven.cc/full/4y/wallhaven-4yjzd4.jpg", "https://w.wallhaven.cc/full/1p/wallhaven-1p6d79.jpg", "https://w.wallhaven.cc/full/j3/wallhaven-j323py.jpg", "https://w.wallhaven.cc/full/9o/wallhaven-9o5jq8.jpg", "https://w.wallhaven.cc/full/eo/wallhaven-eov7yl.png", "https://w.wallhaven.cc/full/o3/wallhaven-o3okm7.jpg", "https://w.wallhaven.cc/full/x6/wallhaven-x61vml.jpg", "https://w.wallhaven.cc/full/6d/wallhaven-6dxmj7.jpg", "https://w.wallhaven.cc/full/x6/wallhaven-x677lz.jpg", "https://w.wallhaven.cc/full/72/wallhaven-72o6ze.jpg", "https://w.wallhaven.cc/full/6d/wallhaven-6d5rgq.jpg", "https://w.wallhaven.cc/full/1k/wallhaven-1klodv.jpg", "https://w.wallhaven.cc/full/8o/wallhaven-8orqmj.png", "https://w.wallhaven.cc/full/95/wallhaven-95wryk.jpg", "https://w.wallhaven.cc/full/p9/wallhaven-p9pr93.jpg", "https://w.wallhaven.cc/full/1k/wallhaven-1kk2dg.jpg", "https://w.wallhaven.cc/full/vg/wallhaven-vggyrm.jpg", "https://w.wallhaven.cc/full/w5/wallhaven-w55vwr.png", "https://w.wallhaven.cc/full/nk/wallhaven-nkd2g1.jpg", "https://w.wallhaven.cc/full/8o/wallhaven-8om931.jpg", "https://w.wallhaven.cc/full/5g/wallhaven-5gwgo5.jpg", "https://w.wallhaven.cc/full/6l/wallhaven-6l2rk7.jpg", "https://w.wallhaven.cc/full/85/wallhaven-8562ko.jpg"];
-  window.getBgCfg=function(){try{return JSON.parse(localStorage.getItem('chuan_bg')||'{"mode":"anime"}')}catch(e){return{mode:'anime'}}};
+  window.getBgCfg=function(){try{return JSON.parse(localStorage.getItem('chuan_bg')||'{"mode":"animeApi"}')}catch(e){return{mode:'animeApi'}}};
   function animePick(daily){var a=window.ANIME_WALLPAPERS;if(daily){var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();return a[seed%a.length]}return a[Math.floor(Math.random()*a.length)]}
   window.applyBg=function(forceRandom,modeOverride){
     var cfg=getBgCfg(),el=document.getElementById('bgImg');if(!el)return;
@@ -1332,8 +1332,8 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
     var url='',t=Date.now()+Math.floor(Math.random()*99999);
     if(mode==='anime')url=animePick(false);
     else if(mode==='animeDaily')url=animePick(true);
-    else if(mode==='animeApi')url='https://api.btstu.cn/sjbz/api.php?lx=dongman&format=images&_='+t;
-    else if(mode==='scenery')url='https://api.btstu.cn/sjbz/api.php?lx=fengjing&format=images&_='+t;
+    else if(mode==='animeApi')url='https://www.dmoe.cc/random.php?_='+t;
+    else if(mode==='scenery')url='https://api.imlcd.cn/bg/high.php?_='+t;
     else if(mode==='picsum')url='https://picsum.photos/seed/chuan'+t+'/1600/900';
     else if(mode==='fixed')url=cfg.preset||BG_PRESETS[0].url;
     else if(mode==='custom')url=cfg.url||'';
@@ -1341,7 +1341,7 @@ document.getElementById('wenanFav').onclick=function(){var f=JSON.parse(localSto
     if(!url){el.classList.remove('on');return;}
     var img=new Image();
     img.onload=function(){window._currentBgUrl=url;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+url+'")';el.classList.add('on');if(window.refreshAdminBgPreview&&document.getElementById('adminOverlay').classList.contains('open'))refreshAdminBgPreview();};
-    img.onerror=function(){var fb=animePick(false);var i2=new Image();i2.onload=function(){window._currentBgUrl=fb;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fb+'")';el.classList.add('on');if(window.refreshAdminBgPreview&&document.getElementById('adminOverlay').classList.contains('open'))refreshAdminBgPreview();};i2.onerror=function(){el.classList.remove('on')};i2.src=fb;};
+    img.onerror=function(){var fbs=['https://www.dmoe.cc/random.php?_='+Date.now(),'https://api.atusu.cn/dmimg.php?_='+Date.now(),'https://api.paugram.com/wallpaper/?_='+Date.now()];var i=0;var tryNext=function(){if(i>=fbs.length){el.classList.remove('on');return;}var fb=fbs[i++];var i2=new Image();i2.onload=function(){window._currentBgUrl=fb;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fb+'")';el.classList.add('on');if(window.refreshAdminBgPreview&&document.getElementById('adminOverlay').classList.contains('open'))refreshAdminBgPreview();};i2.onerror=tryNext;i2.src=fb;};tryNext();};
     img.src=url;
   };
   applyBg();
