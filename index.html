@@ -449,7 +449,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
       <!-- 全球情报站 -->
       <div class="fm-pane" id="fm-qingbao">
         <canvas id="globeCanvas" width="640" height="640"></canvas>
-        <div class="fm-sub" style="text-align:center">拖动地球旋转 · 点下面国家看情报卡</div>
+        <div class="fm-sub" style="text-align:center">拖动地球旋转 · 点下面国家看情报卡 · 小小瑶新版 · 18 个国家</div>
         <div class="fm-row" id="qbChips" style="justify-content:center"></div>
         <div class="fm-card" id="qbCard"></div>
         <div class="fm-stats" id="qbClocks" style="margin-top:14px"></div>
@@ -556,12 +556,24 @@ function renderCmp(){$('bjCompare').innerHTML=bjCmp.length?'<div class="fm-card"
 $('bjSearch').oninput=renderBJ;$('bjSort').onchange=renderBJ;renderBJ();
 /* ===== 全球情报站 ===== */
 var QB=[
- {n:'中国',lat:35,lon:105,info:'东亚动态、科技与经济热点汇总。',tz:'Asia/Shanghai'},
- {n:'美国',lat:39,lon:-98,info:'北美科技、AI 与市场动态。',tz:'America/New_York'},
- {n:'日本',lat:36,lon:138,info:'东京时间与日本科技动态。',tz:'Asia/Tokyo'},
- {n:'英国',lat:54,lon:-2,info:'伦敦金融与欧洲动态。',tz:'Europe/London'},
- {n:'法国',lat:47,lon:2,info:'巴黎与欧盟动态。',tz:'Europe/Paris'},
- {n:'澳大利亚',lat:-25,lon:134,info:'悉尼与大洋洲动态。',tz:'Australia/Sydney'}
+ {n:'中国',city:'北京',lat:39.9,lon:116.4,info:'首都北京。东亚动态、科技与经济热点汇总。',tz:'Asia/Shanghai',clock:1},
+ {n:'美国',city:'华盛顿',lat:38.9,lon:-77,info:'首都华盛顿。北美科技、AI 与市场动态。',tz:'America/New_York',clock:1},
+ {n:'日本',city:'东京',lat:35.7,lon:139.7,info:'首都东京。日本科技与动漫动态。',tz:'Asia/Tokyo',clock:1},
+ {n:'韩国',city:'首尔',lat:37.6,lon:127,info:'首都首尔。韩流、半导体与科技动态。',tz:'Asia/Seoul'},
+ {n:'新加坡',city:'新加坡',lat:1.35,lon:103.8,info:'东南亚枢纽，时区与北京相同。',tz:'Asia/Singapore',clock:1},
+ {n:'泰国',city:'曼谷',lat:13.75,lon:100.5,info:'首都曼谷。东南亚旅游与美食。',tz:'Asia/Bangkok'},
+ {n:'印度',city:'新德里',lat:28.6,lon:77.2,info:'首都新德里。南亚科技与电影。',tz:'Asia/Kolkata'},
+ {n:'英国',city:'伦敦',lat:51.5,lon:-0.12,info:'首都伦敦。金融与欧洲动态。',tz:'Europe/London',clock:1},
+ {n:'法国',city:'巴黎',lat:48.85,lon:2.35,info:'首都巴黎。欧盟动态与时尚。',tz:'Europe/Paris',clock:1},
+ {n:'德国',city:'柏林',lat:52.5,lon:13.4,info:'首都柏林。欧洲工业与科技。',tz:'Europe/Berlin'},
+ {n:'俄罗斯',city:'莫斯科',lat:55.75,lon:37.6,info:'首都莫斯科。横跨欧亚的大国。',tz:'Europe/Moscow'},
+ {n:'澳大利亚',city:'悉尼',lat:-33.9,lon:151.2,info:'最大城市悉尼，大洋洲动态，12月是夏季。',tz:'Australia/Sydney',clock:1},
+ {n:'加拿大',city:'渥太华',lat:45.4,lon:-75.7,info:'首都渥太华。北美另一端。',tz:'America/Toronto'},
+ {n:'巴西',city:'巴西利亚',lat:-15.8,lon:-47.9,info:'首都巴西利亚。南美最大国家。',tz:'America/Sao_Paulo'},
+ {n:'阿联酋',city:'迪拜',lat:25.2,lon:55.3,info:'迪拜。航空枢纽，时区 UTC+4。',tz:'Asia/Dubai',clock:1},
+ {n:'埃及',city:'开罗',lat:30,lon:31.2,info:'首都开罗。尼罗河与金字塔。',tz:'Africa/Cairo'},
+ {n:'土耳其',city:'伊斯坦布尔',lat:41,lon:29,info:'伊斯坦布尔。横跨欧亚的城市。',tz:'Europe/Istanbul'},
+ {n:'新西兰',city:'奥克兰',lat:-36.85,lon:174.76,info:'最大城市奥克兰。南半球岛国。',tz:'Pacific/Auckland'}
 ];
 var rot=0.6,drag=null;
 function drawGlobe(){
@@ -580,11 +592,11 @@ var cv=$('globeCanvas');
 cv.addEventListener('pointerdown',function(e){drag=e.clientX});
 cv.addEventListener('pointermove',function(e){if(drag!==null){rot+=(e.clientX-drag)*0.01;drag=e.clientX;drawGlobe()}});
 cv.addEventListener('pointerup',function(){drag=null});
-function qbShow(q){$('qbCard').innerHTML='<span class="fm-tag">'+q.n+'</span><h3>'+q.n+'情报</h3><p>'+q.info+'</p><p>当地时间：'+new Date().toLocaleString('zh-CN',{timeZone:q.tz})+'</p>'}
+function qbShow(q){$('qbCard').innerHTML='<span class="fm-tag">'+q.n+'</span><h3>'+q.n+' · '+q.city+'情报</h3><p>'+q.info+'</p><p>当地时间：'+new Date().toLocaleString('zh-CN',{timeZone:q.tz})+'</p><p style="opacity:.7;font-size:12px">信息为城市常识快照，实时新闻请查官方来源。</p>'}
 $('qbChips').innerHTML=QB.map(function(q,i){return '<button class="fm-chip" data-qb="'+i+'">'+q.n+'</button>'}).join('');
 document.querySelectorAll('[data-qb]').forEach(function(b){b.onclick=function(){qbShow(QB[+b.dataset.qb])}});
 qbShow(QB[0]);
-function clocks(){$('qbClocks').innerHTML=QB.map(function(q){return '<div class="fm-stat"><span>'+q.n+'</span><b style="font-size:16px">'+new Date().toLocaleTimeString('zh-CN',{timeZone:q.tz,hour12:false})+'</b></div>'}).join('')}
+function clocks(){$('qbClocks').innerHTML=QB.filter(function(q){return q.clock}).map(function(q){return '<div class="fm-stat"><span>'+q.n+' · '+q.city+'</span><b style="font-size:16px">'+new Date().toLocaleTimeString('zh-CN',{timeZone:q.tz,hour12:false})+'</b></div>'}).join('')}
 clocks();setInterval(clocks,1000);
 /* ===== 超级薅羊毛 ===== */
 var YM=[
