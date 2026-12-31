@@ -1,0 +1,482 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的足迹 · 川的个人网站</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eef4ff;background:radial-gradient(900px 600px at 50% -10%,#1c4ed866,transparent),#040816;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 50px}h1{font-size:30px;margin:8px 0}.sub{color:#b9c7e8;line-height:1.6}a{color:#7cc4ff}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02) 45%,rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.25);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 44px rgba(0,0,0,.5);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat{padding:14px 10px;text-align:center}.stat b{display:block;font-size:26px;color:#ffd166}.stat span{font-size:13px;color:#b9c7e8}
+#mapWrap{position:relative;padding:12px}#map{width:100%;height:min(78vw,520px);min-height:320px}
+#mapMsg{position:absolute;left:0;right:0;top:44%;text-align:center;color:#b9c7e8;padding:0 20px;line-height:1.8;display:none}
+.mapbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{border:1px solid #ffffff33;background:#ffffff12;color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+.btn.primary{background:linear-gradient(145deg,#7dd3fc,#2563eb);border:0;font-weight:800}
+.btn.danger{background:rgba(244,63,94,.18);border-color:rgba(244,63,94,.5)}
+.btn:disabled{opacity:.5;cursor:default}
+#cityCard{padding:16px;margin:14px 0;display:none}#cityCard h3{margin:0 0 6px}#cityCard p{margin:4px 0;color:#cfe0ff;line-height:1.6;font-size:14px}
+.empty{padding:34px 18px;text-align:center}.empty .big{font-size:44px}.empty p{color:#c4d2f2;line-height:1.8}
+.tl-year{font-size:20px;margin:26px 0 10px;color:#ffd166}
+.tl-item{padding:16px;margin-bottom:12px}.tl-item h3{margin:0 0 4px}.tl-item .meta{color:#93a7d4;font-size:13px;margin:4px 0}.tl-item p{color:#cfe0ff;line-height:1.7;font-size:14px;margin:8px 0}
+.trip{display:inline-block;background:rgba(125,211,252,.18);border:1px solid rgba(125,211,252,.45);border-radius:999px;padding:2px 10px;font-size:12px;margin-left:6px}
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.photos img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.3);cursor:pointer}
+.rowbtns{display:flex;gap:8px;margin-top:10px}
+#authBar{padding:14px 16px;margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#authBar .st{font-size:14px;color:#cfe0ff}
+#loginForm{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#loginForm input{padding:9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:14px;width:130px}
+#loginMsg{color:#fda4af;font-size:13px;width:100%}
+#formModal{position:fixed;inset:0;z-index:1001;display:none;align-items:flex-start;justify-content:center;background:rgba(3,6,12,.6);backdrop-filter:none;padding:20px 12px;overflow:auto}
+#formModal.open{display:flex}
+#formModal .box{width:min(94vw,520px);padding:22px}
+#formModal h3{margin:0 0 12px}
+#formModal label{display:block;font-size:13px;color:#b9c7e8;margin:10px 0 4px}
+#formModal input,#formModal textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-family:inherit}
+#formModal textarea{min-height:70px;resize:vertical}
+#formModal .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#formMsg{color:#fda4af;font-size:13px;min-height:18px;margin:6px 0}
+.foot{color:#93a7d4;font-size:13px;line-height:1.7;margin-top:20px}
+.src{color:#93a7d4;font-size:12px;margin-top:8px}
+</style></head><body><div class="wrap">
+<a href="../">← 回川的个人网站</a>
+<h1>🗺️ 我的足迹</h1>
+<p class="sub">去过的地方，一个一个亮起来 ✨ 点地图上的城市，或者往下翻时间轴，看看每一段旅途的故事。</p>
+
+<div id="authBar" class="glass">
+  <span class="st" id="authStatus">未登录</span>
+  <span id="authBtns"></span>
+  <form id="loginForm" style="display:none" onsubmit="return false">
+    <input id="loginUser" type="text" value="chuan" placeholder="账号" autocomplete="username">
+    <input id="loginPwd" type="password" placeholder="站长密码" autocomplete="current-password">
+    <button class="btn primary" id="loginGo" type="button">登录</button>
+    <span id="loginMsg"></span>
+  </form>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<div id="mapWrap" class="glass"><div id="map"></div><div id="mapMsg"></div></div>
+<div class="mapbar">
+  <button class="btn" id="replayBtn" type="button">▶ 重播路线动画</button>
+  <button class="btn primary" id="addBtn" type="button" style="display:none">＋ 添加足迹</button>
+</div>
+<div class="src" id="srcNote"></div>
+
+<div id="cityCard" class="glass"></div>
+<div id="emptyBox" class="glass empty" style="display:none">
+  <div class="big">✈️</div>
+  <p><b>还没有足迹</b><br>川还没有在这里留下足迹。<br>等她去过的地方越来越多，这张地图就会一座一座亮起来 ✨</p>
+  <p id="emptyHint" style="font-size:13px;color:#93a7d4"></p>
+</div>
+
+<div id="timeline"></div>
+
+<p class="foot">说明：地图来自公开的中国地图数据（阿里云 DataV），城市坐标是公开常识数据；足迹只记川自己去过的地方，不编造。照片用图片链接展示。</p>
+</div>
+
+<div id="formModal"><div class="box glass">
+  <h3 id="formTitle">＋ 添加足迹</h3>
+  <form id="fpForm" onsubmit="return false">
+    <input type="hidden" id="fId">
+    <label>城市 *（输入后自动带出省份和坐标）</label>
+    <input id="fCity" list="cityList" placeholder="比如 宜春" autocomplete="off"><datalist id="cityList"></datalist>
+    <div class="two">
+      <div><label>省份</label><input id="fProvince" placeholder="比如 江西"></div>
+      <div><label>日期 *</label><input id="fDate" type="date"></div>
+    </div>
+    <div class="two">
+      <div><label>玩了几天</label><input id="fDays" type="number" min="1" max="365" value="1"></div>
+      <div><label>旅途名称（可选）</label><input id="fTrip" placeholder="比如 毕业旅行"></div>
+    </div>
+    <div class="two">
+      <div><label>经度（可选，选城市自动填）</label><input id="fLon" type="number" step="0.01" placeholder="116.40"></div>
+      <div><label>纬度（可选）</label><input id="fLat" type="number" step="0.01" placeholder="39.90"></div>
+    </div>
+    <label>故事（可选）</label>
+    <textarea id="fStory" placeholder="那天发生了什么好玩的事…"></textarea>
+    <label>照片链接（可选，一行一个图片链接，可以用首页的图床上传后粘贴）</label>
+    <textarea id="fPhotos" placeholder="https://…/photo1.jpg"></textarea>
+    <div id="formMsg"></div>
+    <div class="rowbtns">
+      <button class="btn primary" id="saveBtn" type="button" style="flex:1">保存</button>
+      <button class="btn" id="cancelBtn" type="button">取消</button>
+    </div>
+  </form>
+</div></div>
+
+<script>window.CHUAN_BACKEND={appId:'swVQ2eufUXctG9cr3luPhrvxO5IpbgIYpBpidvBo',jsKey:'5W8BN0BfG7lmstshvIM84GCUQzxcMRZWHCWrkJZv',serverURL:'https://chuan-parse-proxy-production.up.railway.app',adminUsername:'chuan'};</script>
+<script>
+(function(){
+'use strict';
+var cfg=window.CHUAN_BACKEND||{};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+
+/* 城市坐标表：公开常识数据（城市经纬度），不在表里的城市可以在表单里手动填经纬度 */
+var CITIES={
+'北京':['北京',116.40,39.90],'上海':['上海',121.47,31.23],'天津':['天津',117.20,39.08],'重庆':['重庆',106.55,29.56],
+'广州':['广东',113.26,23.13],'深圳':['广东',114.06,22.55],'珠海':['广东',113.58,22.27],'佛山':['广东',113.12,23.02],'东莞':['广东',113.75,23.02],'汕头':['广东',116.68,23.35],
+'成都':['四川',104.07,30.57],'绵阳':['四川',104.68,31.47],'乐山':['四川',103.77,29.55],'宜宾':['四川',104.64,28.75],
+'武汉':['湖北',114.30,30.59],'宜昌':['湖北',111.29,30.69],'襄阳':['湖北',112.12,32.01],
+'西安':['陕西',108.94,34.34],'宝鸡':['陕西',107.24,34.36],'延安':['陕西',109.49,36.59],'汉中':['陕西',107.02,33.07],
+'杭州':['浙江',120.15,30.28],'宁波':['浙江',121.55,29.87],'温州':['浙江',120.70,27.99],'嘉兴':['浙江',120.76,30.75],'绍兴':['浙江',120.58,30.03],
+'南京':['江苏',118.80,32.06],'苏州':['江苏',120.62,31.30],'无锡':['江苏',120.30,31.57],'扬州':['江苏',119.41,32.39],'常州':['江苏',119.97,31.81],
+'长沙':['湖南',112.98,28.19],'株洲':['湖南',113.13,27.83],'湘潭':['湖南',112.94,27.83],'张家界':['湖南',110.48,29.32],'岳阳':['湖南',113.13,29.37],
+'郑州':['河南',113.65,34.75],'洛阳':['河南',112.45,34.62],'开封':['河南',114.35,34.80],
+'济南':['山东',117.12,36.65],'青岛':['山东',120.38,36.07],'烟台':['山东',121.45,37.46],'威海':['山东',122.12,37.51],'泰安':['山东',117.09,36.20],'曲阜':['山东',116.99,35.59],
+'沈阳':['辽宁',123.43,41.80],'大连':['辽宁',121.61,38.91],'鞍山':['辽宁',122.99,41.11],'丹东':['辽宁',124.35,40.00],
+'哈尔滨':['黑龙江',126.53,45.80],'齐齐哈尔':['黑龙江',123.92,47.35],'牡丹江':['黑龙江',129.63,44.55],'大庆':['黑龙江',125.10,46.59],'漠河':['黑龙江',122.54,52.97],
+'长春':['吉林',125.32,43.89],'吉林':['吉林',126.55,43.84],'延吉':['吉林',129.51,42.89],'长白山':['吉林',128.06,42.01],
+'石家庄':['河北',114.51,38.04],'唐山':['河北',118.18,39.63],'秦皇岛':['河北',119.60,39.94],'承德':['河北',117.96,40.95],'张家口':['河北',114.89,40.82],'保定':['河北',115.46,38.87],
+'太原':['山西',112.55,37.87],'大同':['山西',113.30,40.08],'平遥':['山西',112.18,37.20],'五台山':['山西',113.59,38.95],
+'呼和浩特':['内蒙古',111.75,40.84],'包头':['内蒙古',109.83,40.66],'鄂尔多斯':['内蒙古',109.78,39.61],'呼伦贝尔':['内蒙古',119.77,49.21],
+'合肥':['安徽',117.28,31.86],'黄山':['安徽',118.34,29.71],'芜湖':['安徽',118.43,31.35],'安庆':['安徽',117.06,30.53],
+'福州':['福建',119.30,26.08],'厦门':['福建',118.09,24.48],'泉州':['福建',118.59,24.88],'武夷山':['福建',118.01,27.75],
+'南昌':['江西',115.86,28.68],'宜春':['江西',114.42,27.80],'赣州':['江西',114.93,25.83],'九江':['江西',116.00,29.71],'上饶':['江西',117.94,28.45],'吉安':['江西',114.99,27.11],'景德镇':['江西',117.18,29.27],'萍乡':['江西',113.85,27.62],'抚州':['江西',116.36,27.95],'新余':['江西',114.92,27.82],'鹰潭':['江西',117.07,28.26],
+'南宁':['广西',108.33,22.84],'桂林':['广西',110.29,25.27],'北海':['广西',109.12,21.48],'柳州':['广西',109.43,24.33],
+'海口':['海南',110.35,20.02],'三亚':['海南',109.51,18.25],
+'贵阳':['贵州',106.71,26.57],'遵义':['贵州',106.93,27.73],'安顺':['贵州',105.95,26.25],
+'昆明':['云南',102.71,25.04],'大理':['云南',100.27,25.61],'丽江':['云南',100.23,26.88],'西双版纳':['云南',100.80,22.01],'香格里拉':['云南',99.71,27.83],
+'拉萨':['西藏',91.13,29.66],'日喀则':['西藏',88.88,29.27],'林芝':['西藏',94.36,29.65],
+'兰州':['甘肃',103.82,36.06],'敦煌':['甘肃',94.66,40.14],'天水':['甘肃',105.72,34.58],'张掖':['甘肃',100.45,38.93],
+'西宁':['青海',101.78,36.62],'格尔木':['青海',94.88,36.41],
+'银川':['宁夏',106.27,38.47],'中卫':['宁夏',105.19,37.51],
+'乌鲁木齐':['新疆',87.62,43.82],'喀什':['新疆',75.99,39.47],'吐鲁番':['新疆',89.19,42.95],'伊宁':['新疆',81.32,43.92],'阿勒泰':['新疆',88.14,47.85],
+'台北':['台湾',121.56,25.03],'高雄':['台湾',120.31,22.62],
+'香港':['香港',114.17,22.32],'澳门':['澳门',113.55,22.20]
+};
+
+/* ---------- 后端调用（跟首页同一套：Parse REST + Railway 代理） ---------- */
+function api(path,opts){
+  opts=opts||{};
+  var headers={'X-Parse-Application-Id':cfg.appId||'','X-Parse-Javascript-Key':cfg.jsKey||'','Content-Type':'application/json'};
+  var tk=localStorage.getItem('chuan_member_token');
+  if(tk)headers['X-Parse-Session-Token']=tk;
+  return fetch((cfg.serverURL||'https://parseapi.back4app.com')+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||('请求失败 '+r.status));return d})});
+}
+var LOCAL_KEY='chuan_zuji_local';
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]')}catch(e){return[]}}
+function saveLocal(list){try{localStorage.setItem(LOCAL_KEY,JSON.stringify(list))}catch(e){}}
+
+var entries=[];      // 到访记录
+var source='local';  // cloud | local
+var isAdmin=false;
+var chart=null, geoJson=null, echartsOK=false;
+
+/* ---------- 登录 ---------- */
+function refreshAuth(){
+  var name=localStorage.getItem('chuan_member_name')||'';
+  isAdmin=!!name&&name===(cfg.adminUsername||'chuan');
+  $('authStatus').textContent=name?('已登录：'+name+(isAdmin?'（站长）':'')):'未登录';
+  $('addBtn').style.display=isAdmin?'':'none';
+  $('authBtns').innerHTML=isAdmin
+    ?'<button class="btn" id="logoutBtn" type="button">退出登录</button>'
+    :'<button class="btn" id="showLoginBtn" type="button">站长登录</button>';
+  var lb=$('logoutBtn');if(lb)lb.onclick=function(){localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');refreshAuth();renderAll();};
+  var sb=$('showLoginBtn');if(sb)sb.onclick=function(){$('loginForm').style.display='flex';$('loginUser').focus();};
+  $('emptyHint').textContent=isAdmin?'点右上角「＋ 添加足迹」，记下你的第一站吧 ✈️':'登录站长账号后，可以添加第一站足迹。';
+  if(localStorage.getItem('chuan_member_token')){
+    api('/users/me').then(function(d){
+      localStorage.setItem('chuan_member_name',d.username||d.email||'');
+      refreshAuth();
+    }).catch(function(){
+      localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');refreshAuth();
+    });
+  }
+}
+$('loginGo').onclick=function(){
+  var u=$('loginUser').value.trim(),p=$('loginPwd').value;
+  if(!u||!p){$('loginMsg').textContent='账号和密码都要填哦';return}
+  $('loginMsg').textContent='登录中…';
+  api('/login',{method:'POST',body:{username:u,password:p}}).then(function(d){
+    localStorage.setItem('chuan_member_token',d.sessionToken);
+    localStorage.setItem('chuan_member_name',d.username||u);
+    $('loginMsg').textContent='';$('loginForm').style.display='none';
+    refreshAuth();loadData();
+  }).catch(function(e){$('loginMsg').textContent='登录失败：'+e.message});
+};
+
+/* ---------- 数据 ---------- */
+function loadData(){
+  api('/functions/getFootprint',{method:'POST',body:{}}).then(function(d){
+    var cloud=(d&&d.result&&d.result.entries)||(d&&d.entries)||[];
+    var local=loadLocal();
+    if(cloud.length){entries=cloud;source='cloud';}
+    else if(local.length){entries=local;source='local';} // 云端还是空的，先用这台设备的草稿顶着
+    else{entries=[];source='cloud';}
+    renderAll();
+  }).catch(function(){
+    entries=loadLocal();source='local'; // 云函数还没部署：退回本地，不报错白屏
+    renderAll();
+  });
+}
+function saveEntry(data,objectId){
+  var done=function(){closeForm();loadData();};
+  if(isAdmin){
+    return api('/functions/saveFootprint',{method:'POST',body:Object.assign({},data,{objectId:objectId||undefined})}).then(function(){
+      source='cloud';done();
+    }).catch(function(){
+      // 云端还没部署或写失败：先存这台设备，等云函数部署后再由站长重新保存同步
+      var list=loadLocal();
+      if(objectId){var i=list.findIndex(function(x){return x.objectId===objectId});if(i>=0)list[i]=Object.assign({},data,{objectId:objectId});else list.push(Object.assign({},data,{objectId:objectId}));}
+      else list.push(Object.assign({},data,{objectId:'local-'+Date.now()}));
+      saveLocal(list);source='local';done();
+    });
+  }
+  return Promise.resolve(done());
+}
+function deleteEntry(objectId){
+  if(!confirm('确定删掉这一条足迹吗？'))return;
+  if(isAdmin&&objectId.indexOf('local-')!==0){
+    api('/functions/deleteFootprint',{method:'POST',body:{objectId:objectId}}).then(function(){loadData();}).catch(function(){
+      var list=loadLocal().filter(function(x){return x.objectId!==objectId});saveLocal(list);loadData();
+    });
+  }else{
+    var list=loadLocal().filter(function(x){return x.objectId!==objectId});saveLocal(list);loadData();
+  }
+}
+
+/* ---------- 统计 ---------- */
+function renderStats(){
+  var cities={},provs={},trips={},days=0,photos=0,stories=0;
+  entries.forEach(function(e){
+    if(e.city)cities[e.city]=1;
+    if(e.province)provs[e.province]=1;
+    if(e.trip)trips[e.trip]=1;
+    days+=Number(e.days)||1;
+    photos+=(e.photos||[]).length;
+    if(e.story)stories++;
+  });
+  var tripCount=Object.keys(trips).length||entries.length;
+  var cells=[
+    [Object.keys(cities).length,'城市'],
+    [Object.keys(provs).length,'省份'],
+    [tripCount,'旅途'],
+    [days,'天数'],
+    [photos,'照片'],
+    [stories,'故事']
+  ];
+  $('stats').innerHTML=cells.map(function(c){return '<div class="glass stat"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>'}).join('');
+  $('srcNote').textContent=source==='cloud'?'数据来源：云端（Back4app）':'数据来源：这台设备本地（云函数还没部署，换设备看不到；部署后站长重新保存一次即可同步到云端）';
+}
+
+/* ---------- 地图 ---------- */
+function loadScript(src){
+  return new Promise(function(res,rej){
+    var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error(src))};document.head.appendChild(s);
+  });
+}
+function loadECharts(){
+  if(window.echarts)return Promise.resolve();
+  var cdns=[
+    'https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js',
+    'https://unpkg.com/echarts@5.6.0/dist/echarts.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js'
+  ];
+  var p=Promise.reject();
+  cdns.forEach(function(u){p=p.catch(function(){return loadScript(u)})});
+  return p.then(function(){echartsOK=!!window.echarts});
+}
+function loadGeo(){
+  var urls=[
+    'https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json',
+    'https://geo.datav.aliyun.com/areas_v3/bound/100000.json'
+  ];
+  var p=Promise.reject();
+  urls.forEach(function(u){p=p.catch(function(){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()})})});
+  return p;
+}
+function cityAgg(){
+  var m={};
+  entries.forEach(function(e){
+    var c=CITIES[e.city];
+    var lon=e.lon!=null?Number(e.lon):(c?c[1]:null);
+    var lat=e.lat!=null?Number(e.lat):(c?c[2]:null);
+    if(lon==null||lat==null||isNaN(lon)||isNaN(lat))return;
+    if(!m[e.city])m[e.city]={name:e.city,province:e.province||(c?c[0]:''),coord:[lon,lat],count:0,last:''};
+    m[e.city].count++;
+    if(!m[e.city].last||e.date>m[e.city].last)m[e.city].last=e.date;
+  });
+  return Object.keys(m).map(function(k){return m[k]});
+}
+function routeCoords(){
+  var pts=[];
+  entries.slice().sort(function(a,b){return (a.date||'')<(b.date||'')?-1:1}).forEach(function(e){
+    var c=CITIES[e.city];
+    var lon=e.lon!=null?Number(e.lon):(c?c[1]:null);
+    var lat=e.lat!=null?Number(e.lat):(c?c[2]:null);
+    if(lon==null||lat==null||isNaN(lon)||isNaN(lat))return;
+    var last=pts[pts.length-1];
+    if(!last||last[0]!==lon||last[1]!==lat)pts.push([lon,lat]);
+  });
+  return pts;
+}
+function buildOption(){
+  var cities=cityAgg();
+  var route=routeCoords();
+  var regions=[];
+  if(geoJson){
+    var provs={};entries.forEach(function(e){if(e.province)provs[e.province]=1});
+    Object.keys(provs).forEach(function(p){
+      var f=geoJson.features.find(function(ft){return ft.properties&&ft.properties.name&&ft.properties.name.indexOf(p)===0});
+      if(f)regions.push({name:f.properties.name,itemStyle:{areaColor:'rgba(64,158,255,.45)'}});
+    });
+  }
+  var lines=route.length>1?[{coords:route}]:[];
+  return {
+    tooltip:{trigger:'item',formatter:function(p){
+      if(p.seriesType==='scatter')return p.data.name+' · '+p.data.province+'<br>到访 '+p.data.count+' 次 · 最近 '+p.data.last;
+      return p.name||'';
+    }},
+    geo:{map:'china',roam:true,scaleLimit:{min:.8,max:6},label:{show:false},
+      itemStyle:{areaColor:'rgba(255,255,255,.07)',borderColor:'rgba(255,255,255,.4)'},
+      emphasis:{label:{show:false},itemStyle:{areaColor:'rgba(64,158,255,.35)'}},
+      regions:regions},
+    series:[
+      {type:'lines',coordinateSystem:'geo',zlevel:2,polyline:false,
+        effect:{show:true,period:6,trailLength:.4,symbol:'circle',symbolSize:6,color:'#ffd166'},
+        lineStyle:{color:'rgba(255,209,102,.55)',width:2,curveness:.15},
+        data:lines},
+      {type:'effectScatter',coordinateSystem:'geo',zlevel:3,rippleEffect:{brushType:'stroke',scale:2.6},
+        label:{show:true,formatter:'{b}',position:'right',color:'#fff',fontSize:12,textBorderColor:'rgba(0,0,0,.6)',textBorderWidth:2},
+        symbolSize:function(v,d){return 8+Math.min(d.data.count,5)*2},
+        itemStyle:{color:'#ff5d8f',shadowBlur:8,shadowColor:'#ff5d8f'},
+        data:cities.map(function(c){return {name:c.name,province:c.province,count:c.count,last:c.last,value:c.coord.concat([c.count])}})}
+    ]
+  };
+}
+function initMap(){
+  var msg=$('mapMsg');
+  if(!echartsOK){msg.style.display='block';msg.textContent='地图组件没加载出来（网络可能打不开 CDN），时间轴和统计在下面还能看，刷新再试试。';return}
+  loadGeo().then(function(g){
+    geoJson=g;echarts.registerMap('china',g);
+    chart=echarts.init($('map'));
+    chart.setOption(buildOption());
+    chart.on('click',function(p){if(p.seriesType==='effectScatter')showCity(p.data.name)});
+    addEventListener('resize',function(){if(chart)chart.resize()});
+  }).catch(function(){
+    msg.style.display='block';msg.textContent='中国地图数据没加载出来（地图源暂时打不开），时间轴和统计在下面还能看，刷新再试试。';
+  });
+}
+function refreshMap(){if(chart)chart.setOption(buildOption(),true)}
+$('replayBtn').onclick=function(){refreshMap()};
+
+/* ---------- 城市详情 ---------- */
+function showCity(city){
+  var list=entries.filter(function(e){return e.city===city});
+  if(!list.length)return;
+  var c=CITIES[city];
+  var prov=list[0].province||(c?c[0]:'');
+  var html='<h3>📍 '+esc(city)+(prov?' · '+esc(prov):'')+'</h3><p>到访 '+list.length+' 次 · 最近 '+esc(list.map(function(e){return e.date}).sort().pop()||'')+'</p>';
+  list.slice().sort(function(a,b){return (b.date||'')<(a.date||'')?1:-1}).forEach(function(e){
+    html+='<p><b>'+esc(e.date)+'</b>'+(e.trip?' · '+esc(e.trip):'')+' · '+esc(e.days||1)+' 天'+(e.story?'<br>'+esc(e.story):'')+'</p>';
+  });
+  html+='<p><a href="#timeline" onclick="document.getElementById(\'timeline\').scrollIntoView({behavior:\'smooth\'});return false">↓ 看时间轴里的记录</a></p>';
+  var card=$('cityCard');card.innerHTML=html;card.style.display='block';
+  card.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ---------- 时间轴 ---------- */
+function photoHtml(photos){
+  if(!photos||!photos.length)return '';
+  return '<div class="photos">'+photos.map(function(u){
+    return '<img loading="lazy" src="'+esc(u)+'" alt="足迹照片" onclick="window.open(this.src,\'_blank\')">';
+  }).join('')+'</div>';
+}
+function renderTimeline(){
+  var box=$('timeline');
+  if(!entries.length){
+    box.innerHTML='';
+    $('emptyBox').style.display='block';
+    return;
+  }
+  $('emptyBox').style.display='none';
+  var byYear={};
+  entries.slice().sort(function(a,b){return (b.date||'')<(a.date||'')?1:-1}).forEach(function(e){
+    var y=(e.date||'').slice(0,4)||'未知年份';
+    (byYear[y]=byYear[y]||[]).push(e);
+  });
+  var html='';
+  Object.keys(byYear).sort().reverse().forEach(function(y){
+    html+='<h2 class="tl-year">'+esc(y)+' 年</h2>';
+    byYear[y].forEach(function(e){
+      html+='<div class="glass tl-item"><h3>📍 '+esc(e.city)+(e.province?' · '+esc(e.province):'')+(e.trip?'<span class="trip">'+esc(e.trip)+'</span>':'')+'</h3>'
+        +'<div class="meta">'+esc(e.date)+' · '+esc(e.days||1)+' 天</div>'
+        +(e.story?'<p>'+esc(e.story)+'</p>':'')
+        +photoHtml(e.photos)
+        +(isAdmin?'<div class="rowbtns"><button class="btn" type="button" data-edit="'+esc(e.objectId)+'">编辑</button><button class="btn danger" type="button" data-del="'+esc(e.objectId)+'">删除</button></div>':'')
+        +'</div>';
+    });
+  });
+  box.innerHTML=html;
+  box.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){openForm(entries.find(function(x){return x.objectId===b.getAttribute('data-edit')}))}});
+  box.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){deleteEntry(b.getAttribute('data-del'))}});
+}
+
+/* ---------- 添加 / 编辑表单 ---------- */
+var dl=$('cityList');
+Object.keys(CITIES).sort().forEach(function(name){
+  var o=document.createElement('option');o.value=name;dl.appendChild(o);
+});
+$('fCity').addEventListener('change',function(){
+  var c=CITIES[$('fCity').value.trim()];
+  if(c){if(!$('fProvince').value)$('fProvince').value=c[0];$('fLon').value=c[1];$('fLat').value=c[2];}
+});
+function openForm(e){
+  $('formTitle').textContent=e?'编辑足迹':'＋ 添加足迹';
+  $('fId').value=e?e.objectId:'';
+  $('fCity').value=e?e.city:'';
+  $('fProvince').value=e?e.province:'';
+  $('fDate').value=e?e.date:new Date().toISOString().slice(0,10);
+  $('fDays').value=e?(e.days||1):1;
+  $('fTrip').value=e?e.trip||'':'';
+  $('fStory').value=e?e.story||'':'';
+  $('fPhotos').value=e?(e.photos||[]).join('\n'):'';
+  var c=e?CITIES[e.city]:null;
+  $('fLon').value=e?(e.lon!=null?e.lon:(c?c[1]:'')):'';
+  $('fLat').value=e?(e.lat!=null?e.lat:(c?c[2]:'')):'';
+  $('formMsg').textContent='';
+  $('formModal').classList.add('open');
+}
+function closeForm(){$('formModal').classList.remove('open')}
+$('addBtn').onclick=function(){openForm(null)};
+$('cancelBtn').onclick=closeForm;
+$('saveBtn').onclick=function(){
+  var city=$('fCity').value.trim();
+  var date=$('fDate').value.trim();
+  if(!city){$('formMsg').textContent='城市要填一下哦';return}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){$('formMsg').textContent='日期要选一下哦';return}
+  var c=CITIES[city];
+  var photos=$('fPhotos').value.split('\n').map(function(s){return s.trim()}).filter(function(s){return /^https?:\/\//i.test(s)});
+  var data={
+    city:city,
+    province:$('fProvince').value.trim()||(c?c[0]:''),
+    date:date,
+    days:Math.max(1,Math.min(365,parseInt($('fDays').value,10)||1)),
+    trip:$('fTrip').value.trim(),
+    story:$('fStory').value.trim(),
+    photos:photos,
+    lon:$('fLon').value.trim()===''?null:Number($('fLon').value),
+    lat:$('fLat').value.trim()===''?null:Number($('fLat').value)
+  };
+  if(data.lon!=null&&(isNaN(data.lon)||data.lon<-180||data.lon>180)){$('formMsg').textContent='经度不对哦';return}
+  if(data.lat!=null&&(isNaN(data.lat)||data.lat<-90||data.lat>90)){$('formMsg').textContent='纬度不对哦';return}
+  $('formMsg').textContent='保存中…';
+  saveEntry(data,$('fId').value||null).then(function(){$('formMsg').textContent=''});
+};
+
+/* ---------- 渲染总入口 ---------- */
+function renderAll(){
+  refreshAuth();
+  renderStats();
+  renderTimeline();
+  if(chart)refreshMap();
+  else if(echartsOK)initMap();
+}
+
+refreshAuth();
+loadData();
+loadECharts().then(function(){if(!chart)initMap()}).catch(function(){
+  echartsOK=false;
+  var m=$('mapMsg');m.style.display='block';m.textContent='地图组件没加载出来（网络可能打不开 CDN），时间轴和统计在下面还能看，刷新再试试。';
+});
+})();
+</script></body></html>
