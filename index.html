@@ -459,6 +459,10 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
 .talk-sec.talk-collapsed>:not(h2){display:none}
 .talk-sec.talk-collapsed>h2::after{content:' 展开 ▾';font-size:13px;opacity:.7;font-weight:400}
 .talk-sec:not(.talk-collapsed)>h2::after{content:' 收起 ▴';font-size:13px;opacity:.7;font-weight:400}
+/* 好友/树洞：透明玻璃，透出后面壁纸，跟站里其他卡片统一（不加磨砂模糊） */
+#friendSection,#treeholeSection{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* 海里瓶子数：白字加粗，亮一点看得清 */
+#btCount{opacity:1!important;color:#fff!important;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.55)}
 /* 聊天页面：全屏浮层，好友聊天和树洞聊天都在这儿 */
 .chat-page{position:fixed;inset:0;z-index:1006;display:none;flex-direction:column;background:linear-gradient(180deg,rgba(5,10,20,.97),rgba(10,18,36,.97));color:#fff}
 .chat-page.open{display:flex}
@@ -2509,7 +2513,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
   function loadBottleCount(){
     var el=document.getElementById('btCount');if(!el)return;
     callFn('/functions/countBottles',{}).then(function(d){
-      var n=resultOf(d).count;
+      var r=resultOf(d),n=(typeof r.total==='number'?r.total:r.count);
       el.textContent='海里已有 '+(typeof n==='number'?n:'…')+' 只瓶子';
     }).catch(function(){el.textContent='海里已有 … 只瓶子'});
   }
@@ -2881,7 +2885,12 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
     Promise.all([
       callFn('/functions/listConversations',{}).then(function(d){return resultOf(d).conversations||[]}).catch(function(){return []}),
       callFn('/functions/listTreeHoleChats',{}).then(function(d){return resultOf(d).chats||[]}).catch(function(){return []})
-    ]).then(function(rs){renderConvList(rs[0],rs[1])});
+    ]).then(function(rs){
+      var convs=rs[0]||[];
+      if(typeof fillMissingNames==='function'){
+        fillMissingNames(convs,function(c){return c.peerId},function(c){return c}).then(function(){renderConvList(convs,rs[1])});
+      }else{renderConvList(convs,rs[1])}
+    });
   }
   function showConvList(){
     chatState={kind:null,peerId:null,chatId:null};
@@ -2914,6 +2923,14 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
       var r=resultOf(d);
       var p=r.peer||{};
       var t=$('chatTitle');if(t)t.textContent='💬 '+(p.displayName||p.username||'好友');
+      if(!p.displayName&&!p.username&&chatState.peerId&&typeof fetchUserInfo==='function'){
+        var pid=chatState.peerId;
+        fetchUserInfo(pid).then(function(u){
+          if(u&&(u.displayName||u.username)&&chatState.kind==='friend'&&chatState.peerId===pid){
+            var t2=$('chatTitle');if(t2)t2.textContent='💬 '+(u.displayName||u.username);
+          }
+        });
+      }
       renderChatMsgs(r.items||[],!quiet);
     }).catch(function(err){
       if(!quiet&&box)box.innerHTML='<div class="gb-sub">'+(isNotDeployed(err)?'聊天正在上线，稍后再来看看':'加载失败：'+esc(err&&err.message||'请稍后再试'))+'</div>';
@@ -3760,6 +3777,26 @@ if(meAvFile)meAvFile.addEventListener('change',function(){
 })();
 
 /* ---------- 好友（交流 Tab） ---------- */
+/* 好友名字：后端没带名字时，按对方编号再查一次用户公开资料补名字（displayName/username/头像） */
+function fetchUserInfo(userId){
+  if(!userId||!window.chuanMemberApi)return Promise.resolve(null);
+  return window.chuanMemberApi('/users/'+encodeURIComponent(userId)).then(function(u){
+    if(!u)return null;
+    return {displayName:u.displayName||'',username:u.username||'',avatar:u.avatar||''};
+  }).catch(function(){return null});
+}
+function fillMissingNames(list,getId,getObj){
+  var jobs=[];
+  (list||[]).forEach(function(it){
+    var o=getObj(it),id=getId(it);
+    if(o&&id&&!o.displayName&&!o.username){
+      jobs.push(fetchUserInfo(id).then(function(u){
+        if(u){if(u.displayName)o.displayName=u.displayName;if(u.username)o.username=u.username;if(u.avatar)o.avatar=u.avatar}
+      }));
+    }
+  });
+  return Promise.all(jobs);
+}
 function loadFriends(){
   var loginEl=$('frLogin'),body=$('frBody');
   if(!loginEl||!body)return;
@@ -3775,20 +3812,24 @@ function loadFriends(){
     var items=resultOf(d).items||[];
     if(!rq)return;
     if(!items.length){rq.innerHTML='<div class="gb-sub">没有待处理的好友申请</div>';return}
+    fillMissingNames(items,function(it){return (it.from||{}).objectId},function(it){return it.from||{}}).then(function(){
     rq.innerHTML=items.map(function(it){
       var f=it.from||{};
       var nm=f.displayName||f.username||'匿名';
       return '<div class="fr-item"><span class="fr-av">'+avatarHtml(f.avatar)+'</span><span class="fr-name">'+esc(nm)+'<small>'+esc(fmtTime(it.createdAt))+' · 想加你为好友</small></span><button class="gb-mini" type="button" data-fr-ok="'+esc(it.objectId)+'">通过</button><button class="gb-mini" type="button" data-fr-no="'+esc(it.objectId)+'">拒绝</button></div>';
     }).join('');
+    });
   }).catch(function(){if(rq)rq.innerHTML='<div class="gb-sub">好友申请加载失败，稍后再试</div>'});
   callFn('/functions/listFriends',{}).then(function(d){
     var list=resultOf(d).friends||[];
     if(!ls)return;
     if(!list.length){ls.innerHTML='<div class="gb-sub">还没有好友，去漂流瓶里捞一个认识一下吧 ✨</div>';return}
+    fillMissingNames(list,function(f){return f.userId},function(f){return f}).then(function(){
     ls.innerHTML=list.map(function(f){
       var nm=f.displayName||f.username||'匿名';
       return '<div class="fr-item"><span class="fr-av">'+avatarHtml(f.avatar)+'</span><span class="fr-name">'+esc(nm)+'<small>'+esc(f.username||'')+'</small></span><button class="gb-mini" type="button" data-fr-chat="'+esc(f.userId)+'"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> 聊天</button></div>';
     }).join('');
+    });
   }).catch(function(){if(ls)ls.innerHTML='<div class="gb-sub">好友列表加载失败，稍后再试</div>'});
 }
 var frListBox=$('frList');
