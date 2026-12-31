@@ -2393,6 +2393,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
   }
   function resultOf(d){return (d&&d.result)||d||{}}
   function isNotDeployed(err){var m=(err&&err.message)||'';return m.indexOf('Invalid function')>=0||m.indexOf('后端未就绪')>=0}
+  function onReady(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
   var BAD=['操','傻逼','妈的','滚蛋','贱人','婊子','你妈','艹','屌','加微信','加QQ','微信号','兼职赚钱','贷款','赌博','色情','嫖娼','办证','发票'];
   function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BAD[i])>=0)return true}return false}
 
@@ -2556,6 +2557,8 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
   if(btPick)btPick.addEventListener('click',pickBottle);
   loadBottleCount();
   loadBottleReplies();
+  // 捞瓶子弹窗的 HTML 在这个脚本块之后才解析，绑定要等 DOM 解析完（跟 fmAuthModal/聊天页同类问题）
+  onReady(function(){
   var btModal=document.getElementById('btModal');
   if(btModal){
     btModal.addEventListener('click',function(e){if(e.target===btModal)closeBottleModal()});
@@ -2634,6 +2637,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
       setTimeout(function(){bRepSend.disabled=false},1500);
     });
   }
+  });
 
   /* ---------- 头像联系方式 ---------- */
   var CONTACTS=[
