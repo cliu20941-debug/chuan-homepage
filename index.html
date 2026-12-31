@@ -358,7 +358,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 <div id="bgImg"></div>
 <div id="loader"><div id="loadStage"><div id="loadPlanet"></div><span class="lp-ring"></span><span class="lp-moon"></span><div id="loadAvatarWrap"><img id="loaderAvatar" alt=""></div></div><div id="loadbar"><div id="loadfill"></div></div><div id="loadpct">0%</div><div id="loadtxt">正在加载...</div><div id="loadWenan"></div></div>
-<div id="popup"><div class="box"><h3><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> 公告</h3><p id="popupText">欢迎来到我的小窝 ✨ 这次大更新：底部多了主页、交流、关于、我的 4 个导航，左右滑也能切换；交流里有漂流瓶和好友，捞到瓶子能加好友；关于里写了川的介绍；我的里能换头像、改名字；主页多了足迹地图，登录就能加自己的足迹。慢慢逛，热爱生活 ✨</p><button id="popupOk">我知道了</button></div></div>
+<div id="popup"><div class="box"><h3><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> 公告</h3><p id="popupText">欢迎来到我的小窝 ✨ 这次大更新：底部多了首页、交流、关于、我的 4 个导航，左右滑也能切换；交流里有漂流瓶和好友，捞到瓶子能加好友；关于里写了川的介绍；我的里能换头像、改名字；首页多了足迹地图，登录就能加自己的足迹。慢慢逛，热爱生活 ✨</p><button id="popupOk">我知道了</button></div></div>
 
 <button id="backendBtn" aria-label="菜单" title="菜单" style="font-size:20px;line-height:1;padding:8px 14px">☰</button>
 <canvas id="snow"></canvas><canvas id="rain"></canvas><canvas id="sakura"></canvas><button id="snowBtn">❄ 雪花开</button><button id="rainBtn">🌧 下雨关</button><button id="sakuraBtn">🌸 樱花关</button>
@@ -576,7 +576,6 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
 
   
   <section class="wenan-card reveal" id="wenanSection"><h2><span class="h2-chip" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 .8-9.93A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 18v2M12 18v2M16 18v2"/></svg></span>今日文案</h2><div class="wenan-text" id="wenanText"></div><div class="wenan-meta" id="wenanMeta"></div><div class="wenan-btns"><button class="ghost" id="wenanCopy">复制</button><button class="ghost" id="wenanFav">收藏</button><a class="ghost" href="wenan/">文案空间 →</a></div><div class="wenan-meta" id="wenanMsg" style="margin-top:10px"></div></section>
-<section class="wenan-card reveal" id="wenanFavSection"><h2><span class="h2-chip" style="background:linear-gradient(145deg,#f472b6,#db2777)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>文案收藏 <span id="wenanFavCount" style="font-size:13px;opacity:.75"></span></h2><div class="wenan-meta">喜欢的句子都收在这里</div><div id="wenanFavList"></div><div class="wenan-meta" id="wenanFavEmpty" style="display:none">还没有收藏的文案，看到喜欢的点收藏</div></section>
 <!-- 川的完整功能区：AI聚合比价 / 超级薅羊毛（需注册） -->
 <style>
 .fm-glass{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.2);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:none;-webkit-backdrop-filter:none;padding:28px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
@@ -948,6 +947,7 @@ onReady(function(){
         </div>
         <div class="me-ver">网站版本：<span id="meVersion">2026-12-31 版</span> · 源码：<a href="https://github.com/cliu20941-debug/chuan-homepage" target="_blank" rel="noopener">github.com/cliu20941-debug/chuan-homepage</a></div>
       </section>
+      <section class="wenan-card reveal" id="wenanFavSection"><h2><span class="h2-chip" style="background:linear-gradient(145deg,#f472b6,#db2777)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>文案收藏 <span id="wenanFavCount" style="font-size:13px;opacity:.75"></span></h2><div class="wenan-meta">喜欢的句子都收在这里</div><div id="wenanFavList"></div><div class="wenan-meta" id="wenanFavEmpty" style="display:none">还没有收藏的文案，看到喜欢的点收藏</div></section>
     </section>
   </div>
   </div>
@@ -1081,7 +1081,7 @@ onReady(function(){
       row.appendChild(pin);row.appendChild(hide);list.appendChild(row);
     });
   }
-  var DEFAULT_NOTICE='欢迎来到我的小窝 ✨ 这次大更新：底部多了主页、交流、关于、我的 4 个导航，左右滑也能切换；交流里有漂流瓶和好友，捞到瓶子能加好友；关于里写了川的介绍；我的里能换头像、改名字；主页多了足迹地图，登录就能加自己的足迹。慢慢逛，热爱生活 ✨';
+  var DEFAULT_NOTICE='欢迎来到我的小窝 ✨ 这次大更新：底部多了首页、交流、关于、我的 4 个导航，左右滑也能切换；交流里有漂流瓶和好友，捞到瓶子能加好友；关于里写了川的介绍；我的里能换头像、改名字；首页多了足迹地图，登录就能加自己的足迹。慢慢逛，热爱生活 ✨';
   function getNotice(){try{return localStorage.getItem('chuan_notice')||DEFAULT_NOTICE}catch(e){return DEFAULT_NOTICE}}
   function applyNotice(){
     var t=getNotice();
@@ -1195,7 +1195,7 @@ onReady(function(){
         if(c.mode==='custom'){c.url=url.value.trim()||pendingData;if(!c.url){msg.textContent='⚠️ 先填图片URL或上传本地图片';return;}}
         try{localStorage.setItem('chuan_bg',JSON.stringify(c))}catch(e){msg.textContent='⚠️ 存不下：图片太大，换小图或用URL';return;}
         if(window.applyBg)applyBg();showPrev(c.mode==='custom'?c.url:(c.mode==='fixed'?c.preset:''));
-        msg.textContent='✅ 背景已保存，这台设备打开主页就是这个背景';
+        msg.textContent='✅ 背景已保存，这台设备打开首页就是这个背景';
       };
       document.getElementById('bgRandomNow').onclick=function(){if(window.applyBg)applyBg(true,mode.value);msg.textContent='🎲 已刷新换一张壁纸（当前壁纸源：'+mode.options[mode.selectedIndex].text+'）'};
     })();
@@ -1902,7 +1902,7 @@ var lw=document.getElementById('loadWenan');if(lw)lw.textContent='“'+cur.text+
 function show(w){cur=w;document.getElementById('wenanText').textContent='“'+w.text+'”';document.getElementById('wenanMeta').textContent=w.cat+' · '+w.source}
 show(pick());
 setInterval(function(){show(pick())},5000);
-/* ---------- 文案收藏模块（主页） ---------- */
+/* ---------- 文案收藏模块（我的） ---------- */
 var FAV_KEY='chuan_wenan_fav',FAV_REMOVED_KEY='chuan_wenan_fav_removed';
 function favLocal(){try{return JSON.parse(localStorage.getItem(FAV_KEY)||'[]')}catch(e){return[]}}
 function favRemoved(){try{return JSON.parse(localStorage.getItem(FAV_REMOVED_KEY)||'[]')}catch(e){return[]}}
@@ -1922,7 +1922,8 @@ function renderWenanFavs(items){
     var item=window._favItems&&window._favItems[idx];if(!item)return;
     if(t.classList.contains('fav-view')){
       show({text:item.text,cat:item.cat||'我的收藏',source:item.source||''});
-      var s=document.getElementById('wenanSection');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});
+      if(window.switchTab)window.switchTab(0);
+      setTimeout(function(){var s=document.getElementById('wenanSection');if(s)s.scrollIntoView({behavior:'smooth',block:'center'})},450);
     }else if(t.classList.contains('fav-del')){
       unfavWenan(item.text);
     }
@@ -2695,8 +2696,8 @@ function avatarHtml(av){
 var BAD=['操','傻逼','妈的','滚蛋','贱人','婊子','你妈','艹','屌','加微信','加QQ','微信号','兼职赚钱','贷款','赌博','色情','嫖娼','办证','发票'];
 function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BAD[i])>=0)return true}return false}
 
-  /* ---------- 交流分区：默认不展开，点标题展开/收起 ---------- */
-  ['bottleSection','friendSection','guestbookSection','treeholeSection'].forEach(function(id){
+  /* ---------- 交流分区 + 我的文案收藏：默认不展开，点标题展开/收起 ---------- */
+  ['bottleSection','friendSection','guestbookSection','treeholeSection','wenanFavSection'].forEach(function(id){
     var sec=$(id);if(!sec)return;
     sec.classList.add('talk-sec','talk-collapsed');
     var h=sec.querySelector('h2');if(!h)return;
@@ -3403,7 +3404,7 @@ setInterval(function(){var ov=$('adminOverlay');if(ov&&ov.classList.contains('op
 
 <nav class="tab-nav" id="tabNav" aria-label="底部导航">
   <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
-  <button type="button" data-tab="0" class="on"><span class="ti" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>主页</button>
+  <button type="button" data-tab="0" class="on"><span class="ti" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>首页</button>
   <button type="button" data-tab="1"><span class="ti" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V6.5z"/></svg></span>交流</button>
   <button type="button" data-tab="2"><span class="ti" style="background:linear-gradient(145deg,#fbbf24,#f97316)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg></span>关于</button>
   <button type="button" data-tab="3"><span class="ti" style="background:linear-gradient(145deg,#34d399,#059669)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></svg></span>我的</button>
