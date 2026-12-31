@@ -404,6 +404,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   .contact-row .c-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
   .contact-row a.c-value{color:#7dd3fc;text-decoration:none}
   .contact-row .c-copy{flex:none;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:12px;color:#fff}
+  .tip-box{max-width:420px;margin:36px auto 0;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:20px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 28px rgba(0,0,0,.28)}
+  .tip-title{font-size:15px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55);margin-bottom:14px}
+  .tip-qr{width:200px;max-width:72%;height:auto;border-radius:12px;background:#fff;padding:6px}
   .ss-up{display:inline-flex;align-items:baseline;gap:2px}
   .ss-up i{font-style:normal;font-size:12px;opacity:.65;letter-spacing:.14em;margin-right:6px}
   .ss-up b{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
@@ -738,6 +741,11 @@ $('ymSearch').oninput=renderYM;renderYM();
       <a class="dead" onclick="return false" title="微信里喊瑶瑶">💬 微信喊瑶瑶</a>
     </div>
   </footer>
+  <!-- 赞赏码：川 2026-12-31 要求加在页面最底下 -->
+  <div class="tip-box" id="tipBox">
+    <div class="tip-title">💛 如果喜欢，可以支持站长</div>
+    <img class="tip-qr" src="assets/zanshangma.png" alt="川的赞赏码">
+  </div>
 </div>
 <script>
 (function(){
@@ -2112,11 +2120,9 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
   });
 
   /* ---------- 头像联系方式 ---------- */
-  // 微信号、企业QQ号等川发来再填：把下面两个 '' 换成号码即可显示（空着的不显示、不推占位号上线）
   var CONTACTS=[
-    {label:'微信',value:''},
+    {label:'微信',value:'lhc0417OvO'},
     {label:'QQ',value:'2261363523'},
-    {label:'企业QQ',value:''},
     {label:'GitHub',value:'https://github.com/cliu20941-debug',link:true}
   ];
   var cPanel=document.getElementById('contactPanel'),cHint=document.getElementById('contactHint'),cRows=document.getElementById('contactRows');
