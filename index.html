@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://cliu20941-debug.github.io/chuan-homepage/">
 <meta property="og:site_name" content="川的个人网站">
 <meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=clash-display@500,600&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"川","url":"https://cliu20941-debug.github.io/chuan-homepage/"}</script>
 <style>
 @font-face{font-family:'ZCOOLKuaiLe';src:url('assets/fonts/ZCOOLKuaiLe.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -332,11 +333,11 @@ h1{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.16)
 </style>
 <style id="pro-upgrade">
 :root{--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.02);--ink:#fff;--muted:rgba(255,255,255,.88);--gold:#a16207;--radius:24px}
-body{font-family:Montserrat,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);letter-spacing:.01em}
+body{font-family:Satoshi,Montserrat,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);letter-spacing:.01em}
 .card,.cat,.banner{border-radius:var(--radius)!important;background:linear-gradient(135deg,var(--glass),var(--glass2))!important;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.25)!important;box-shadow:0 8px 32px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 18px 44px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.25)}
 .card h3{font-weight:700;letter-spacing:-.02em}.card p{color:var(--muted);line-height:1.6}
-h1,h2{font-family:Cormorant,"Songti SC",serif;letter-spacing:-.02em}
+h1,h2{font-family:'Clash Display',Cormorant,"Songti SC",serif;letter-spacing:-.02em}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:640px){.card{border-radius:18px!important}}
@@ -357,11 +358,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 <div id="bgImg"></div>
 <div id="loader"><div id="loadStage"><div id="loadPlanet"></div><span class="lp-ring"></span><span class="lp-moon"></span><div id="loadAvatarWrap"><img id="loaderAvatar" alt=""></div></div><div id="loadbar"><div id="loadfill"></div></div><div id="loadpct">0%</div><div id="loadtxt">正在加载...</div><div id="loadWenan"></div></div>
-<div id="popup"><div class="box"><h3>📣 公告</h3><p id="popupText">欢迎来到我的小窝 ✨ 这次大更新：底部多了主页、交流、关于、我的 4 个导航，左右滑也能切换；交流里有漂流瓶和好友，捞到瓶子能加好友；关于里写了川的介绍；我的里能换头像、改名字；主页多了足迹地图，登录就能加自己的足迹。慢慢逛，热爱生活 ✨</p><button id="popupOk">我知道了</button></div></div>
+<div id="popup"><div class="box"><h3><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> 公告</h3><p id="popupText">欢迎来到我的小窝 ✨ 这次大更新：底部多了主页、交流、关于、我的 4 个导航，左右滑也能切换；交流里有漂流瓶和好友，捞到瓶子能加好友；关于里写了川的介绍；我的里能换头像、改名字；主页多了足迹地图，登录就能加自己的足迹。慢慢逛，热爱生活 ✨</p><button id="popupOk">我知道了</button></div></div>
 
 <button id="backendBtn" aria-label="菜单" title="菜单" style="font-size:20px;line-height:1;padding:8px 14px">☰</button>
 <canvas id="snow"></canvas><canvas id="rain"></canvas><canvas id="sakura"></canvas><button id="snowBtn">❄ 雪花开</button><button id="rainBtn">🌧 下雨关</button><button id="sakuraBtn">🌸 樱花关</button>
-<div id="music"><div id="mPanel"><h4>🌧️ 忧郁歌单 · 伤感情歌+纯音乐<span id="jjDot" class="jj-dot" title="江江音源状态：探测中"></span><span class="jj-label">江江音源</span></h4><div class="msub" id="musicInfo">忧郁歌单加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mPrev">上一首</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mShuffle">🔀 换一批</button></div><div class="mrow" style="margin-top:8px"><input id="mSearchInput" type="text" placeholder="输入歌名搜歌，比如：跳楼机" style="flex:1;min-width:0;border-radius:999px;padding:10px 14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;outline:none"><button id="mSearchBtn">🔍 搜歌</button></div><div class="mprog"><span class="mtime" id="mCur">0:00</span><input id="mSeek" type="range" min="0" max="1000" step="1" value="0" disabled aria-label="播放进度，拖动调节"><span class="mtime" id="mDur">0:00</span></div><div class="msub" id="musicStatus" style="margin-top:8px">免费音乐接口站内播原曲，播不了自动换备用接口，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
+<div id="music"><div id="mPanel"><h4><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> 忧郁歌单 · 伤感情歌+纯音乐<span id="jjDot" class="jj-dot" title="江江音源状态：探测中"></span><span class="jj-label">江江音源</span></h4><div class="msub" id="musicInfo">忧郁歌单加载中…</div><div class="mrow"><button id="mPlay"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="none" style="vertical-align:-1px"><path d="M6 4l14 8-14 8V4z"/></svg> 播放</button><button class="ghost" id="mPrev">上一首</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mShuffle"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg> 换一批</button></div><div class="mrow" style="margin-top:8px"><input id="mSearchInput" type="text" placeholder="输入歌名搜歌，比如：跳楼机" style="flex:1;min-width:0;border-radius:999px;padding:10px 14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;outline:none"><button id="mSearchBtn"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> 搜歌</button></div><div class="mprog"><span class="mtime" id="mCur">0:00</span><input id="mSeek" type="range" min="0" max="1000" step="1" value="0" disabled aria-label="播放进度，拖动调节"><span class="mtime" id="mDur">0:00</span></div><div class="msub" id="musicStatus" style="margin-top:8px">免费音乐接口站内播原曲，播不了自动换备用接口，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span></button><audio id="mAudio" preload="auto"></audio></div>
 <div id="loginBox"><div class="box"><h3 id="loginTitle">🔐 后端登录</h3><p style="color:#c4d2f2;font-size:13px;line-height:1.6" id="loginHint">只有站长川能进。用站长账号和密码登录真后端。</p><div class="pwdwrap"><input type="text" id="loginUser" value="chuan" placeholder="账号" autocomplete="username"></div><div class="pwdwrap"><input type="password" id="loginPwd" placeholder="站长密码" autocomplete="current-password"><button type="button" id="togglePwd">显示</button></div><div class="pwdwrap" id="confirmWrap" style="display:none"><input type="password" id="loginPwd2" placeholder="再输入一次确认密码" autocomplete="new-password"></div><div id="loginMsg"></div><button class="go" id="loginGo">登录</button><button class="cancel" id="loginCancel">取消</button></div></div>
 <div id="adminOverlay" style="display:none"><div class="inner" id="adminSlot"></div></div>
 <div class="wrap">
@@ -423,12 +424,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .tab-page{flex:0 0 100%;min-width:0;align-self:flex-start}
 .tab-page h2{font-size:20px;margin:0 0 4px}
 .tab-nav{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:4px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.24));border-top:1px solid rgba(255,255,255,.55);box-shadow:0 -8px 28px rgba(0,0,0,.18);transition:opacity .25s ease,transform .25s ease}
-.tab-pill{position:absolute;left:0;top:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:80px;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.7);box-shadow:0 6px 18px rgba(15,23,42,.16),inset 0 1px 0 rgba(255,255,255,.75);pointer-events:none;z-index:0;transition:transform .38s cubic-bezier(.32,.72,.28,1),width .38s cubic-bezier(.32,.72,.28,1)}
+.tab-pill{position:absolute;left:0;top:0;width:130px;height:130px;pointer-events:none;z-index:0;transition:transform .38s cubic-bezier(.32,.72,.28,1)}
+.tab-pill .lens{display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 3px 10px rgba(255,255,255,.35),inset 0 -6px 14px rgba(15,23,42,.12),0 10px 28px rgba(15,23,42,.22);backdrop-filter:blur(10px) brightness(.82) saturate(1.25);-webkit-backdrop-filter:blur(10px) brightness(.82) saturate(1.25);transition:transform .38s cubic-bezier(.32,.72,.28,1)}
+.tab-pill.lens-moving .lens{transform:scaleX(1.35) scaleY(.78)}
 html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) #snowBtn,html:not(.ui-ready) #rainBtn,html:not(.ui-ready) #sakuraBtn,html:not(.ui-ready) #music{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #tabNav,#backendBtn,#snowBtn,#rainBtn,#sakuraBtn,#music{transition:opacity .45s ease,visibility .45s ease}
 .tab-nav button{flex:1;border:1px solid transparent;background:transparent;color:rgba(15,23,42,.66);border-radius:16px;padding:8px 2px 7px;cursor:pointer;font-size:12px;line-height:1.35;position:relative;z-index:1;transition:opacity .25s ease}
 .tab-nav.swiping button{opacity:0;pointer-events:none}
-.tab-nav button .ti{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 auto 3px;border-radius:10px;color:#fff;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.tab-nav button .ti{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 auto 3px;border-radius:10px;color:#fff;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 14px rgba(0,0,0,.28);transition:transform .38s cubic-bezier(.32,.72,.28,1),opacity .38s ease}
+.tab-nav button:not(.on) .ti{opacity:.72}
+.tab-nav button.on .ti{transform:translateY(-2px) scale(1.5);opacity:1}
 .tab-nav button .ti::before{content:"";position:absolute;inset:2px 2px 52% 2px;border-radius:8px 8px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06))}
 .tab-nav button .ti svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tab-nav button.on{background:transparent;border-color:transparent;color:#0f172a;font-weight:700}
@@ -504,9 +509,9 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
 .h2-chip{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;vertical-align:-8px;margin-right:8px;color:#fff;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 14px rgba(0,0,0,.28)}
 .h2-chip svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .h2-chip::before{content:"";position:absolute;inset:2px 2px 52% 2px;border-radius:8px 8px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06))}
-.av-picks{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.av-pick{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);font-size:24px;cursor:pointer;color:#fff}
-.av-pick.on{border-color:#7dd3fc;box-shadow:0 0 0 3px rgba(125,211,252,.35)}
+.av-crop-stage{position:relative;width:220px;height:220px;margin:12px auto;border-radius:16px;overflow:hidden;background:rgba(15,23,42,.6);touch-action:none}
+.av-crop-stage img{position:absolute;left:0;top:0;max-width:none;cursor:grab;user-select:none;-webkit-user-drag:none;touch-action:none}
+.av-crop-ring{position:absolute;left:50%;top:50%;width:180px;height:180px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 9999px rgba(3,6,12,.55);pointer-events:none}
 .me-ver{font-size:12px;opacity:.7;margin-top:16px;text-align:left}
 .me-ver a{color:#7dd3fc}
 /* 好友 */
@@ -545,7 +550,7 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
 .gb-mq-item{background:none;border:0;color:inherit;font:inherit;font-size:13px;cursor:pointer;padding:2px 4px}
 .gb-mq-dot{opacity:.5;padding:0 6px}
 </style>
-  <div class="site-status" id="siteStatus"><span class="ss-up"><i>已运行</i><span id="ssUptime">—</span></span><span class="ss-sep">·</span><span>👁 总访问 <b id="ssTotal">—</b></span><span class="ss-sep">·</span><span>📅 今日 <b id="ssToday">—</b></span><button class="ss-save" id="ssSaveBg" type="button">💾 保存壁纸</button></div>
+  <div class="site-status" id="siteStatus"><span class="ss-up"><i>已运行</i><span id="ssUptime">—</span></span><span class="ss-sep">·</span><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> 总访问 <b id="ssTotal">—</b></span><span class="ss-sep">·</span><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg> 今日 <b id="ssToday">—</b></span><button class="ss-save" id="ssSaveBg" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> 保存壁纸</button></div>
   <div class="love">热爱 <span id="loveWord">生活</span></div>
   <div class="love-line"></div>
 <script>
@@ -617,6 +622,8 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
 .fm-modal.on{display:flex}
 .fm-modalbox{width:min(420px,100%);background:rgba(10,18,36,.92);border:1px solid rgba(255,255,255,.3);border-radius:26px;padding:24px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .fm-modalbox input{width:100%;box-sizing:border-box;margin:8px 0;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);border-radius:14px;padding:12px 14px;font-size:15px;color:#fff}
+#loginToast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,16px);z-index:10001;background:rgba(10,18,36,.94);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700;box-shadow:0 14px 36px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+#loginToast.on{opacity:1;transform:translate(-50%,0)}
 .fm-msg{font-size:13px;min-height:20px;color:#b45309}
 @media(max-width:600px){.fm-floors{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -664,7 +671,7 @@ function onReady(fn){if(document.readyState==='loading')document.addEventListene
 var cfg=window.CHUAN_BACKEND||{};
 function api(path,opts){opts=opts||{};cfg=window.CHUAN_BACKEND||cfg;var headers={'X-Parse-Application-Id':cfg.appId||'','X-Parse-Javascript-Key':cfg.jsKey||'','Content-Type':'application/json'};var tk=localStorage.getItem('chuan_member_token');if(tk)headers['X-Parse-Session-Token']=tk;return fetch((cfg.serverURL||'https://parseapi.back4app.com')+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'请求失败');return d})})}
 function setAuthUI(){var u=localStorage.getItem('chuan_member_name');$('fmAuthStatus').textContent=u?('已登录：'+u):'未登录';$('fmLogout').style.display=u?'':'none';$('fmOpenRegister').style.display=u?'none':'';$('fmOpenLogin').style.display=u?'none':'';$('fmLock').classList.toggle('fm-locked',!u)}
-if(localStorage.getItem('chuan_member_token')){api('/users/me').then(function(d){localStorage.setItem('chuan_member_name',d.username||d.email||'');try{localStorage.setItem('chuan_member_id',d.objectId||'')}catch(e){}setAuthUI()}).catch(function(){localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');setAuthUI()})}
+if(localStorage.getItem('chuan_member_token')){api('/users/me').then(function(d){localStorage.setItem('chuan_member_name',d.username||d.email||'');try{localStorage.setItem('chuan_member_id',d.objectId||'')}catch(e){}setAuthUI()}).catch(function(e){var m=(e&&e.message)||'';if(/209|invalid session/i.test(m)){localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');}setAuthUI()})}
 setAuthUI();
 (function(){var w=document.getElementById('fmWeather');if(!w)return;var WM={0:'晴',1:'晴转多云',2:'多云',3:'阴',45:'雾',48:'雾凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'冻毛毛雨',57:'冻毛毛雨',61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'冻雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'阵雨',81:'阵雨',82:'暴雨',85:'阵雪',86:'阵雪',95:'雷阵雨',96:'雷阵雨伴冰雹',99:'雷阵雨伴冰雹'};function show(d){if(!d||d.latitude==null)return Promise.reject(new Error('no geo'));return fetch('https://api.open-meteo.com/v1/forecast?latitude='+d.latitude+'&longitude='+d.longitude+'&current=temperature_2m,weather_code&timezone=auto').then(function(r){return r.json()}).then(function(m){var c=m.current||{};w.textContent='📍 '+(d.city?d.city+' · ':'')+(WM[c.weather_code]||'天气')+' '+c.temperature_2m+'°C'})}fetch('https://ipapi.co/json/').then(function(r){return r.json()}).then(show).catch(function(){return fetch('https://api.ip.sb/geoip').then(function(r){return r.json()}).then(show)}).catch(function(){w.textContent='天气暂不可用'})})();
 var mode='register';
@@ -688,12 +695,24 @@ onReady(function(){var _sc=$('fmSendCode');if(!_sc)return;_sc.onclick=function()
 onReady(function(){var _sa=$('fmAuthSubmit');if(!_sa)return;_sa.onclick=function(){
   var email=$('fmEmail').value.trim(),pwd=$('fmPassword').value;
   if(!email||pwd.length<6){$('fmAuthMsg').textContent='邮箱要填，密码至少6位哦';return}
-  var done=function(d){localStorage.setItem('chuan_member_token',d.sessionToken);localStorage.setItem('chuan_member_name',d.username||email);$('fmAuthModal').classList.remove('on');setAuthUI()};
-  if(mode==='login'){api('/login',{method:'POST',body:{username:email,password:pwd}}).then(done).catch(function(e){$('fmAuthMsg').textContent='登录失败：'+e.message});return}
-  var code=$('fmCode').value.trim();if(!/^\d{6}$/.test(code)){$('fmAuthMsg').textContent='填一下邮箱里的6位验证码';return}
+  var btn=_sa,origText=btn.textContent;
+  function authErrMsg(e){
+    var m=(e&&e.message)||'';
+    if(/101|invalid username\/password/i.test(m))return '密码错误';
+    return '登录失败：'+m;
+  }
+  function showLoginToast(msg){
+    var t=$('loginToast');if(!t)return;
+    t.textContent=msg;t.classList.add('on');
+    setTimeout(function(){t.classList.remove('on')},1500);
+  }
+  var done=function(d){localStorage.setItem('chuan_member_token',d.sessionToken);localStorage.setItem('chuan_member_name',d.username||email);$('fmAuthModal').classList.remove('on');setAuthUI();showLoginToast(mode==='login'?'登录成功':'注册成功');};
+  btn.disabled=true;btn.textContent=mode==='login'?'登录中…':'注册中…';
+  if(mode==='login'){api('/login',{method:'POST',body:{username:email,password:pwd}}).then(done).catch(function(e){btn.disabled=false;btn.textContent=origText;$('fmAuthMsg').textContent=authErrMsg(e)});return}
+  var code=$('fmCode').value.trim();if(!/^\d{6}$/.test(code)){btn.disabled=false;btn.textContent=origText;$('fmAuthMsg').textContent='填一下邮箱里的6位验证码';return}
   api('/functions/verifyRegisterCode',{method:'POST',body:{email:email,code:code}}).then(function(){
     return api('/users',{method:'POST',body:{username:email,email:email,password:pwd}});
-  }).then(done).catch(function(e){$('fmAuthMsg').textContent='注册失败：'+e.message});
+  }).then(done).catch(function(e){btn.disabled=false;btn.textContent=origText;$('fmAuthMsg').textContent='注册失败：'+e.message});
 };});
 /* tabs */
 document.querySelectorAll('[data-fmtab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-fmtab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.fm-pane').forEach(function(p){p.classList.remove('on')});$('fm-'+b.dataset.fmtab).classList.add('on')}});
@@ -851,28 +870,28 @@ $('ymSearch').oninput=renderYM;renderYM();
   </footer>
     </section>
     <section class="tab-page" id="page-talk">
-      <h2 style="margin-top:6px">💬 交流</h2>
+      <h2 style="margin-top:6px"><span class="h2-chip" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>交流</h2>
       <div class="gb-sub" style="margin-bottom:4px">漂流瓶、好友和留言板都在这儿，不用登录也能玩；加好友才要登录哦</div>
-      <div style="margin:6px 0 2px"><button class="gb-btn ghost" id="talkChatBtn" type="button">💬 我的聊天</button></div>
+      <div style="margin:6px 0 2px"><button class="gb-btn ghost" id="talkChatBtn" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> 我的聊天</button></div>
   <section class="wenan-card reveal gb-sec" id="bottleSection">
-    <h2>🍾 漂流瓶</h2>
+    <h2><span class="h2-chip" style="background:linear-gradient(145deg,#22d3ee,#0e7490)"><svg viewBox="0 0 24 24"><path d="M12 2.5c.8 0 1.5.7 1.5 1.5v2l2 1.5V18a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V7.5l2-1.5V4c0-.8.7-1.5 1.5-1.5z"/><path d="M8.5 12h7"/></svg></span>漂流瓶</h2>
     <div class="gb-sub">把心里话装进瓶子扔进海里，也能捞一个别人的瓶子 · 不用登录</div>
     <input class="gb-input" id="btNick" type="text" maxlength="20" placeholder="你的昵称（可不填，默认匿名）">
     <textarea class="gb-text" id="btText" maxlength="300" placeholder="写下想扔进海里的话…（最多 300 字）"></textarea>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="gb-btn" id="btThrow" type="button">🌊 扔进海里</button>
-      <button class="gb-btn ghost" id="btPick" type="button">🎣 捞一个瓶子</button>
+      <button class="gb-btn" id="btThrow" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg> 扔进海里</button>
+      <button class="gb-btn ghost" id="btPick" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 2.5c.8 0 1.5.7 1.5 1.5v2l2 1.5V18a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V7.5l2-1.5V4c0-.8.7-1.5 1.5-1.5z"/><path d="M8.5 12h7"/></svg> 捞一个瓶子</button>
     </div>
-    <div class="gb-sub" id="btCount" style="margin-top:10px">🌊 海里已有 … 只瓶子</div>
+    <div class="gb-sub" id="btCount" style="margin-top:10px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg> 海里已有 … 只瓶子</div>
     <div class="gb-msg" id="btMsg"></div>
     <div class="gb-bottle-show" id="btShow"></div>
     <div id="btRepliesWrap" style="display:none;margin-top:14px">
-      <h3 style="font-size:16px;margin:14px 0 8px;text-align:left">📬 收到的瓶子回复</h3>
+      <h3 style="font-size:16px;margin:14px 0 8px;text-align:left"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> 收到的瓶子回复</h3>
       <div id="btReplies"><div class="gb-sub">加载中…</div></div>
     </div>
   </section>
     <section class="wenan-card reveal" id="friendSection">
-      <h2>👥 好友</h2>
+      <h2><span class="h2-chip" style="background:linear-gradient(145deg,#4ade80,#16a34a)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>好友</h2>
       <div id="frLogin" style="display:none">
         <div class="gb-sub">登录后才能看好友和收到的申请哦</div>
         <button class="gb-btn" id="frLoginBtn" type="button">去登录</button>
@@ -892,28 +911,28 @@ $('ymSearch').oninput=renderYM;renderYM();
       </div>
     </section>
   <section class="wenan-card reveal gb-sec" id="guestbookSection">
-    <h2>💬 留言板</h2>
+    <h2><span class="h2-chip" style="background:linear-gradient(145deg,#fbbf24,#d97706)"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg></span>留言板</h2>
     <div class="gb-sub">来都来了，留句话再走吧 · 不用登录</div>
     <input class="gb-input" id="gbName" type="text" maxlength="20" placeholder="你的名字（可不填，默认匿名）">
     <textarea class="gb-text" id="gbText" maxlength="300" placeholder="写点什么吧…（最多 300 字）"></textarea>
-    <button class="gb-btn" id="gbSubmit" type="button">📮 留言</button>
+    <button class="gb-btn" id="gbSubmit" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg> 留言</button>
     <div class="gb-msg" id="gbMsg"></div>
     <div class="gb-marquee" id="gbMarquee" style="display:none"><div class="gb-marquee-track" id="gbMarqueeTrack"></div></div>
     <div class="gb-msg" id="gbMarqueeDetail"></div>
     <div class="gb-list" id="gbList"><div class="gb-sub">留言加载中…</div></div>
   </section>
   <section class="wenan-card reveal gb-sec" id="treeholeSection">
-    <h2>🌳 树洞</h2>
+    <h2><span class="h2-chip" style="background:linear-gradient(145deg,#34d399,#047857)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/></svg></span>树洞</h2>
     <div class="gb-sub">悄悄话永远匿名，没人知道是谁说的；点一条悄悄话可以申请和对方聊聊</div>
     <textarea class="gb-text" id="thText" maxlength="300" placeholder="说一句悄悄话吧…（匿名，只显示内容）"></textarea>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="gb-btn" id="thPost" type="button">🕊️ 悄悄说</button>
+      <button class="gb-btn" id="thPost" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8L2 22"/><path d="M17.5 15H9"/></svg> 悄悄说</button>
       <button class="gb-btn ghost" id="thRefresh" type="button">刷新</button>
     </div>
     <div class="gb-msg" id="thMsg"></div>
     <div class="gb-list" id="thList"><div class="gb-sub">悄悄话加载中…</div></div>
     <div id="thChatsWrap" style="display:none;margin-top:14px">
-      <h3 style="font-size:16px;margin:14px 0 8px;text-align:left">💬 我的树洞聊天</h3>
+      <h3 style="font-size:16px;margin:14px 0 8px;text-align:left"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> 我的树洞聊天</h3>
       <div class="gb-sub">收到申请可以同意或拒绝；同意后才能互发消息</div>
       <div id="thChats"><div class="gb-sub">加载中…</div></div>
     </div>
@@ -931,13 +950,13 @@ $('ymSearch').oninput=renderYM;renderYM();
     </section>
     <section class="tab-page" id="page-about">
       <section class="wenan-card reveal" id="aboutSection">
-        <h2>💌 关于川</h2>
+        <h2><span class="h2-chip" style="background:linear-gradient(145deg,#f472b6,#db2777)"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></span>关于川</h2>
         <div class="about-text" id="aboutText">加载中…</div>
       </section>
     </section>
     <section class="tab-page" id="page-me">
       <section class="wenan-card reveal" id="meProfile">
-        <h2>🙋 我的</h2>
+        <h2><span class="h2-chip" style="background:linear-gradient(145deg,#8b5cf6,#6d28d9)"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>我的</h2>
         <div id="meLoginBox">
           <div class="gb-sub">登录后可以换头像、改名字、写简介，还能收好友申请哦</div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -946,15 +965,22 @@ $('ymSearch').oninput=renderYM;renderYM();
           </div>
         </div>
         <div id="meCard" style="display:none">
-          <div class="me-head"><span class="me-avatar" id="meAvatar" title="点一下换头像" role="button" tabindex="0">🌸</span><div><div class="me-name" id="meName"></div><div class="me-bio" id="meBio"></div><div class="me-user" id="meUser"></div></div></div>
-          <div class="me-tip">点一下头像就能换头像 👆</div>
-          <div class="gb-sub" style="text-align:left">换头像</div>
-          <div class="av-picks" id="meAvatars"></div>
+          <div class="me-head"><span class="me-avatar" id="meAvatar" title="点一下换头像" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div><div class="me-name" id="meName"></div><div class="me-bio" id="meBio"></div><div class="me-user" id="meUser"></div></div></div>
+          <div class="me-tip">点一下头像就能换头像 <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
           <input class="gb-input" id="meAvatarUrl" type="text" placeholder="或填图片链接（https://…）">
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-            <button class="gb-btn" id="meAvatarUploadBtn" type="button">📷 从相册选一张</button>
+            <button class="gb-btn" id="meAvatarUploadBtn" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> 从相册选一张</button>
           </div>
           <input type="file" id="meAvatarFile" accept="image/*" style="display:none">
+          <div id="avCrop" style="display:none;margin-top:12px">
+            <div class="av-crop-stage"><img id="avCropImg" alt="头像预览"><div class="av-crop-ring"></div></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px"><span style="font-size:12px;opacity:.7">缩放</span><input type="range" id="avCropZoom" min="1" max="3" step="0.01" value="1" style="flex:1"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+              <button class="gb-btn" id="avCropOk" type="button">确认上传</button>
+              <button class="gb-btn ghost" id="avCropCancel" type="button">取消</button>
+            </div>
+            <div class="gb-sub">拖动图片调整位置，滑块缩放，圆圈里的就是头像的样子</div>
+          </div>
           <div class="gb-msg" id="meAvatarMsg"></div>
           <div class="gb-sub" style="text-align:left">改名字（显示名）</div>
           <input class="gb-input" id="meDisplayName" type="text" maxlength="20" placeholder="显示名（1-20字）">
@@ -971,12 +997,12 @@ $('ymSearch').oninput=renderYM;renderYM();
         <div class="hm-stats" id="hmStats"></div>
         <div class="fm-glass hm-mapwrap"><div id="hmMap"></div><div id="hmMapMsg"></div></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
-          <button class="gb-btn ghost" id="hmReplay" type="button">▶ 重播路线动画</button>
+          <button class="gb-btn ghost" id="hmReplay" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="none" style="vertical-align:-1px"><path d="M6 4l14 8-14 8V4z"/></svg> 重播路线动画</button>
           <button class="gb-btn" id="hmAdd" type="button" style="display:none">＋ 添加足迹</button>
           <a class="gb-btn ghost" href="zuji/" style="text-decoration:none;display:inline-block">足迹大地图 →</a>
         </div>
         <div id="hmCityCard" class="gb-item" style="display:none"></div>
-        <div id="hmEmpty" class="gb-item" style="display:none;text-align:center">✈️<br><b>还没有足迹</b><br><span style="font-size:13px;opacity:.75">登录后点「＋ 添加足迹」，记下你的第一站吧 ✨</span></div>
+        <div id="hmEmpty" class="gb-item" style="display:none;text-align:center"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><br><b>还没有足迹</b><br><span style="font-size:13px;opacity:.75">登录后点「＋ 添加足迹」，记下你的第一站吧 ✨</span></div>
         <div id="hmTimeline"></div>
         <div class="gb-sub" style="margin-top:12px">地图是 OpenStreetMap 的真实地图，城市坐标是公开常识数据；足迹只记自己去过的地方，不编造。照片用图片链接展示。</div>
       </section>
@@ -1038,7 +1064,7 @@ $('ymSearch').oninput=renderYM;renderYM();
     popup.style.display='flex';
     var closed=false;
     function closePopup(){if(closed)return;closed=true;popup.style.display='none'}
-    popupTimer=setTimeout(closePopup,3000);
+    popupTimer=setTimeout(closePopup,5000);
     document.getElementById('popupOk').onclick=closePopup;
   }
   window.__maybeShowPopup=maybeShowPopup;
@@ -1137,10 +1163,10 @@ $('ymSearch').oninput=renderYM;renderYM();
     +'<div class="sub">改完点保存，关于页会显示新内容（存在真后端，全站生效）。</div>'
     +'<textarea id="aboutEdit" maxlength="2000" placeholder="写川的介绍…"></textarea>'
     +'<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button id="aboutSave">保存介绍</button></div><div id="aboutMsg"></div></div>'
-    +'<div class="bgctl" style="margin-top:22px;position:relative;z-index:1"><h3 style="margin:0 0 8px">🖼️ 背景设置（你自己选图）</h3>'
-    +'<div class="sub">壁纸API已接：动漫忧郁女角色（Wallhaven热门收藏筛选，雨夜/夜窗/孤独氛围）随机/每日一张，也可切换动漫随机接口、风景、Picsum；固定/自定义/关闭保留。设置只存这台设备浏览器。</div>'
-    +'<select id="bgMode"><option value="anime">🌧️ 动漫忧郁女角色 · 热门随机（推荐）</option><option value="animeDaily">🌙 动漫忧郁女角色 · 每日一张</option><option value="animeApi">🎲 动漫随机接口（每次刷新换）</option><option value="picsum">📷 Picsum摄影随机</option><option value="fixed">固定一张预设图</option><option value="custom">自定义（URL或上传本地图）</option><option value="off">关闭背景图</option></select>'
-    +'<select id="bgPreset"></select>'
+    +'<div class="bgctl" style="margin-top:22px;position:relative;z-index:1"><h3 style="margin:0 0 8px">背景设置（你自己选图）</h3>'
+    +'<div class="sub">壁纸API已接：动漫忧郁女角色（Wallhaven热门收藏筛选，雨夜/夜窗/孤独氛围）随机/每日一张，也可切换动漫随机接口、Picsum；自定义/关闭保留。设置只存这台设备浏览器。</div>'
+    +'<select id="bgMode"><option value="anime">动漫忧郁女角色 · 热门随机（推荐）</option><option value="animeDaily">动漫忧郁女角色 · 每日一张</option><option value="animeApi">动漫随机接口（每次刷新换）</option><option value="picsum">Picsum 摄影随机</option><option value="custom">自定义（URL或上传本地图）</option><option value="off">关闭背景图</option></select>'
+    +'<select id="bgPreset" style="display:none"></select>'
     +'<input type="text" id="bgUrl" placeholder="自定义图片URL（https://...）">'
     +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label style="border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 16px;cursor:pointer;background:rgba(255,255,255,.14)">上传本地图片<input type="file" id="bgFile" accept="image/*" style="display:none"></label>'
     +'<button id="bgSave">保存背景设置</button><button id="bgRandomNow">🎲 刷新换一张壁纸</button></div>'
@@ -1163,7 +1189,11 @@ $('ymSearch').oninput=renderYM;renderYM();
       var ta=document.getElementById('noticeEdit'),msg=document.getElementById('noticeMsg');
       var t=ta.value.trim(); if(!t){msg.textContent='⚠️ 公告不能为空';return;}
       try{localStorage.setItem('chuan_notice',t)}catch(e){}
-      applyNotice();if(window.ChuanBackend&&ChuanBackend.isLoggedIn()){ChuanBackend.saveConfig('notice',t).then(function(){msg.textContent='✅ 公告已保存到真后端，全站生效'}).catch(function(e){msg.textContent='⚠️ 本地已保存，后端保存失败：'+e.message});}else msg.textContent='✅ 公告已保存（本地）';
+      applyNotice();
+      if(window.ChuanBackend&&ChuanBackend.isLoggedIn()&&ChuanBackend.callFn){
+        msg.textContent='保存中…';
+        ChuanBackend.callFn('/functions/saveNotice',{text:t}).then(function(){msg.textContent='✅ 公告已保存到真后端，全站生效'}).catch(function(e){msg.textContent='⚠️ 本地已保存，后端保存失败：'+(e&&e.message||'未知错误')});
+      }else msg.textContent='✅ 公告已保存（本地）';
     };
     document.getElementById('noticeReset').onclick=function(){
       try{localStorage.removeItem('chuan_notice')}catch(e){}
@@ -1891,18 +1921,13 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
 
 <script>
 (function(){
-  window.BG_PRESETS=[
-    {name:'山川河流',url:'https://picsum.photos/id/1015/900/1600'},
-    {name:'峡谷',url:'https://picsum.photos/id/1016/900/1600'},
-    {name:'雪山湖泊',url:'https://picsum.photos/id/1018/900/1600'},
-    {name:'山间云雾',url:'https://picsum.photos/id/1036/900/1600'},
-    {name:'花朵',url:'https://picsum.photos/id/1043/900/1600'},
-    {name:'城市夜景',url:'https://picsum.photos/id/1067/900/1600'}
-  ];
+  window.BG_PRESETS=[];
   window.ANIME_WALLPAPERS=["https://w.wallhaven.cc/full/r2/wallhaven-r29w2m.jpg", "https://w.wallhaven.cc/full/gj/wallhaven-gjyoq7.png", "https://w.wallhaven.cc/full/72/wallhaven-72r8ry.jpg", "https://w.wallhaven.cc/full/we/wallhaven-we56z6.png", "https://w.wallhaven.cc/full/j3/wallhaven-j3mk8y.jpg", "https://w.wallhaven.cc/full/kw/wallhaven-kwqqkq.jpg", "https://w.wallhaven.cc/full/6k/wallhaven-6k1z3x.jpg", "https://w.wallhaven.cc/full/4y/wallhaven-4yjzd4.jpg", "https://w.wallhaven.cc/full/1p/wallhaven-1p6d79.jpg", "https://w.wallhaven.cc/full/j3/wallhaven-j323py.jpg", "https://w.wallhaven.cc/full/9o/wallhaven-9o5jq8.jpg", "https://w.wallhaven.cc/full/eo/wallhaven-eov7yl.png", "https://w.wallhaven.cc/full/o3/wallhaven-o3okm7.jpg", "https://w.wallhaven.cc/full/x6/wallhaven-x61vml.jpg", "https://w.wallhaven.cc/full/6d/wallhaven-6dxmj7.jpg", "https://w.wallhaven.cc/full/x6/wallhaven-x677lz.jpg", "https://w.wallhaven.cc/full/72/wallhaven-72o6ze.jpg", "https://w.wallhaven.cc/full/6d/wallhaven-6d5rgq.jpg", "https://w.wallhaven.cc/full/1k/wallhaven-1klodv.jpg", "https://w.wallhaven.cc/full/8o/wallhaven-8orqmj.png", "https://w.wallhaven.cc/full/95/wallhaven-95wryk.jpg", "https://w.wallhaven.cc/full/p9/wallhaven-p9pr93.jpg", "https://w.wallhaven.cc/full/1k/wallhaven-1kk2dg.jpg", "https://w.wallhaven.cc/full/vg/wallhaven-vggyrm.jpg", "https://w.wallhaven.cc/full/w5/wallhaven-w55vwr.png", "https://w.wallhaven.cc/full/nk/wallhaven-nkd2g1.jpg", "https://w.wallhaven.cc/full/8o/wallhaven-8om931.jpg", "https://w.wallhaven.cc/full/5g/wallhaven-5gwgo5.jpg", "https://w.wallhaven.cc/full/6l/wallhaven-6l2rk7.jpg", "https://w.wallhaven.cc/full/85/wallhaven-8562ko.jpg"];
   window.getBgCfg=function(){
     try{
       var c=JSON.parse(localStorage.getItem('chuan_bg')||'{"mode":"animeApi"}');
+      // 自愈：风景预设已删掉，旧存的 fixed 模式没有图可指，回默认接口模式。
+      if(c&&c.mode==='fixed'){c={mode:'animeApi'};try{localStorage.setItem('chuan_bg',JSON.stringify(c))}catch(e){}}
       // 自愈：旧版 getConfig()/uploadBackground 会把后端文件地址以 custom 模式写进来，
       // 之后每次加载、保存壁纸都还是后端那张；只留前端接口一个背景来源，检测到就重置回默认。
       if(c&&c.mode==='custom'&&typeof c.url==='string'&&/back4app|parsefiles|railway\.app/i.test(c.url)){
@@ -1922,7 +1947,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     else if(mode==='animeApi')url=(innerWidth<innerHeight?'https://t.alcy.cc/ycy?_='+t:'https://www.dmoe.cc/random.php?_='+t);
     else if(mode==='scenery')url='https://www.dmoe.cc/random.php?_='+t;
     else if(mode==='picsum')url=innerWidth<innerHeight?'https://picsum.photos/seed/chuan'+t+'/900/1600':'https://picsum.photos/seed/chuan'+t+'/1600/900';
-    else if(mode==='fixed')url=cfg.preset||BG_PRESETS[0].url;
+    else if(mode==='fixed')url=cfg.preset||(BG_PRESETS[0]&&BG_PRESETS[0].url)||'';
     else if(mode==='custom')url=cfg.url||'';
     else{el.classList.remove('on');el.style.backgroundImage='';window._currentBgUrl='';return;}
     if(!url){el.classList.remove('on');return;}
@@ -2419,8 +2444,8 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     var el=document.getElementById('btCount');if(!el)return;
     callFn('/functions/countBottles',{}).then(function(d){
       var n=resultOf(d).count;
-      el.textContent='🌊 海里已有 '+(typeof n==='number'?n:'…')+' 只瓶子';
-    }).catch(function(){el.textContent='🌊 海里已有 … 只瓶子'});
+      el.textContent='海里已有 '+(typeof n==='number'?n:'…')+' 只瓶子';
+    }).catch(function(){el.textContent='海里已有 … 只瓶子'});
   }
   function loadBottleReplies(){
     var wrap=document.getElementById('btRepliesWrap'),box=document.getElementById('btReplies');
@@ -2624,10 +2649,10 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
       var items=resultOf(d).items||[];
       if(!items.length){thList.innerHTML='<div class="gb-sub">还没有悄悄话，你来做第一条吧 ✨</div>';return}
       thList.innerHTML=items.map(function(it){
-        return '<div class="gb-item th-item"><div class="th-text">'+esc(it.text)+'</div><div class="gb-head">🕐 '+esc(fmtTime(it.createdAt))+'</div><div class="gb-acts"><button class="gb-mini" type="button" data-th-chat="'+esc(it.objectId)+'">💬 申请聊天</button></div><div class="th-reqform" style="display:none;margin-top:8px"><input class="gb-input" type="text" maxlength="300" placeholder="附一句话打个招呼吧（对方同意前只能发这一句）" style="margin-bottom:6px"><div style="display:flex;gap:8px"><button class="gb-mini" type="button" data-th-send="'+esc(it.objectId)+'">发送申请</button><button class="gb-mini" type="button" data-th-cancel>取消</button></div></div></div>';
+        return '<div class="gb-item th-item"><div class="th-text">'+esc(it.text)+'</div><div class="gb-head">🕐 '+esc(fmtTime(it.createdAt))+'</div><div class="gb-acts"><button class="gb-mini" type="button" data-th-chat="'+esc(it.objectId)+'"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> 申请聊天</button></div><div class="th-reqform" style="display:none;margin-top:8px"><input class="gb-input" type="text" maxlength="300" placeholder="附一句话打个招呼吧（对方同意前只能发这一句）" style="margin-bottom:6px"><div style="display:flex;gap:8px"><button class="gb-mini" type="button" data-th-send="'+esc(it.objectId)+'">发送申请</button><button class="gb-mini" type="button" data-th-cancel>取消</button></div></div></div>';
       }).join('');
     }).catch(function(err){
-      thList.innerHTML='<div class="gb-sub">'+(isNotDeployed(err)?'🌳 树洞正在上线，稍后再来看看':'悄悄话加载失败，稍后再试')+'</div>';
+      thList.innerHTML='<div class="gb-sub">'+(isNotDeployed(err)?'树洞正在上线，稍后再来看看':'悄悄话加载失败，稍后再试')+'</div>';
     });
   }
   if(thList)thList.addEventListener('click',function(e){
@@ -2685,7 +2710,7 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
       if(ta)ta.value='';
       loadWhispers();
     }).catch(function(err){
-      if(msg)msg.textContent=isNotDeployed(err)?'🌳 树洞正在上线，稍后再来试试':'发送失败：'+(err&&err.message||'请稍后再试');
+      if(msg)msg.textContent=isNotDeployed(err)?'树洞正在上线，稍后再来试试':'发送失败：'+(err&&err.message||'请稍后再试');
     });
     setTimeout(function(){thPostBtn.disabled=false},1500);
   });
@@ -2714,7 +2739,7 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
       if(chats.length){
         h+='<div class="gb-sub" style="margin:8px 0 4px">我的树洞聊天</div>';
         h+=chats.map(function(c){
-          return '<div class="gb-item"><div class="gb-head">🌳 树洞聊天</div><div class="gb-text2">悄悄话：“'+esc(c.whisperText||'')+'”</div><div class="gb-text2">'+esc(c.lastText||'还没有消息')+'</div><div class="gb-acts"><button class="gb-mini" type="button" data-th-open="'+esc(c.chatId)+'" data-th-w="'+esc((c.whisperText||'').slice(0,60))+'">进入聊天</button></div></div>';
+          return '<div class="gb-item"><div class="gb-head"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/></svg> 树洞聊天</div><div class="gb-text2">悄悄话：“'+esc(c.whisperText||'')+'”</div><div class="gb-text2">'+esc(c.lastText||'还没有消息')+'</div><div class="gb-acts"><button class="gb-mini" type="button" data-th-open="'+esc(c.chatId)+'" data-th-w="'+esc((c.whisperText||'').slice(0,60))+'">进入聊天</button></div></div>';
         }).join('');
       }
       if(!h)h='<div class="gb-sub">还没有聊天申请，也没有进行中的树洞聊天</div>';
@@ -2769,12 +2794,12 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
     var box=$('chatConvList');if(!box)return;
     var rows=[];
     (friends||[]).forEach(function(c){rows.push({kind:'friend',peerId:c.peerId,name:c.displayName||c.username||'好友',avatar:c.avatar||'',last:c.lastText||'',at:c.lastAt||'',sub:''})});
-    (thChats||[]).forEach(function(c){rows.push({kind:'treehole',chatId:c.chatId,name:'树洞聊天',avatar:'🌳',last:c.lastText||'',at:c.lastAt||'',sub:c.whisperText||''})});
+    (thChats||[]).forEach(function(c){rows.push({kind:'treehole',chatId:c.chatId,name:'树洞聊天',avatar:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/></svg>',last:c.lastText||'',at:c.lastAt||'',sub:c.whisperText||''})});
     rows.sort(function(a,b){return (b.at||'').localeCompare(a.at||'')});
     convRows=rows;
     if(!rows.length){box.innerHTML='<div class="gb-sub">还没有聊天，去好友里点“聊天”或在树洞申请聊天吧 ✨</div>';return}
     box.innerHTML=rows.map(function(r,i){
-      var av=r.kind==='friend'?avatarHtml(r.avatar):'🌳';
+      var av=r.kind==='friend'?avatarHtml(r.avatar):'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/></svg>';
       var sub=r.kind==='friend'?esc(r.last||'还没有消息'):('“'+esc((r.sub||'').slice(0,20))+'” · '+esc(r.last||'还没有消息'));
       return '<button class="chat-conv" type="button" data-conv="'+i+'"><span class="fr-av">'+av+'</span><span class="fr-name">'+esc(r.name)+'<small>'+sub+'</small></span></button>';
     }).join('');
@@ -2795,7 +2820,7 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
     var list=$('chatConvList');if(list)list.style.display='';
     var msgs=$('chatMsgs');if(msgs)msgs.style.display='none';
     var row=$('chatInputRow');if(row)row.style.display='none';
-    var t=$('chatTitle');if(t)t.textContent='💬 聊天';
+    var t=$('chatTitle');if(t)t.textContent='聊天';
     var s=$('chatSub');if(s)s.textContent='点一个会话继续聊';
     var m=$('chatMsg');if(m)m.textContent='';
     loadConvList();
@@ -2821,7 +2846,7 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
       var t=$('chatTitle');if(t)t.textContent='💬 '+(p.displayName||p.username||'好友');
       renderChatMsgs(r.items||[],!quiet);
     }).catch(function(err){
-      if(!quiet&&box)box.innerHTML='<div class="gb-sub">'+(isNotDeployed(err)?'💬 聊天正在上线，稍后再来看看':'加载失败：'+esc(err&&err.message||'请稍后再试'))+'</div>';
+      if(!quiet&&box)box.innerHTML='<div class="gb-sub">'+(isNotDeployed(err)?'聊天正在上线，稍后再来看看':'加载失败：'+esc(err&&err.message||'请稍后再试'))+'</div>';
     });
   }
   function loadTreeHoleMsgs(quiet){
@@ -2831,7 +2856,7 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
       if(chatState.kind!=='treehole')return;
       renderChatMsgs(resultOf(d).items||[],!quiet);
     }).catch(function(err){
-      if(!quiet&&box)box.innerHTML='<div class="gb-sub">'+(isNotDeployed(err)?'💬 聊天正在上线，稍后再来看看':'加载失败：'+esc(err&&err.message||'请稍后再试'))+'</div>';
+      if(!quiet&&box)box.innerHTML='<div class="gb-sub">'+(isNotDeployed(err)?'聊天正在上线，稍后再来看看':'加载失败：'+esc(err&&err.message||'请稍后再试'))+'</div>';
     });
   }
   function startChatPoll(){
@@ -2875,14 +2900,14 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
   window.openFriendChatPage=function(userId){
     if(!loggedIn()){if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}
     chatState={kind:'friend',peerId:userId,chatId:null};
-    openConvView('💬 聊天','正在加载…');
+    openConvView('聊天','正在加载…');
     loadFriendMsgs();
     startChatPoll();
   };
   window.openTreeHoleChatPage=function(chatId,whisperText){
     if(!loggedIn()){if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}
     chatState={kind:'treehole',peerId:null,chatId:chatId};
-    openConvView('🌳 树洞聊天',whisperText?('悄悄话：“'+whisperText.slice(0,30)+'”'):'匿名聊天，对方不知道你是谁');
+    openConvView('树洞聊天',whisperText?('悄悄话：“'+whisperText.slice(0,30)+'”'):'匿名聊天，对方不知道你是谁');
     loadTreeHoleMsgs();
     startChatPoll();
   };
@@ -3007,7 +3032,7 @@ function tick(){
  document.querySelectorAll('.st-date').forEach(function(e){e.textContent=dt});
  document.querySelectorAll('.st-festival').forEach(function(e){var fv=getFestival(d);e.textContent=fv?('今天是'+fv):'';e.style.display=fv?'':'none';e.style.color='#38bdf8';e.style.fontSize='15px';e.style.fontWeight='700';});
  document.querySelectorAll('.st-title').forEach(function(e){e.textContent=who?('✨ '+who+'的状态'):'✨ 你的状态'});
- document.querySelectorAll('.st-login').forEach(function(e){e.textContent=who?('已登录：'+who+' · 在线'):''});
+ document.querySelectorAll('.st-login').forEach(function(e){e.textContent=who?('已登录：'+who):''});
  document.querySelectorAll('.st-fx').forEach(function(e){e.style.display='none'});
  document.querySelectorAll('.st-net').forEach(function(e){e.textContent=net});
 }
@@ -3309,7 +3334,7 @@ setInterval(function(){var ov=$('adminOverlay');if(ov&&ov.classList.contains('op
 </script>
 
 <nav class="tab-nav" id="tabNav" aria-label="底部导航">
-  <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
+  <span class="tab-pill" id="tabPill" aria-hidden="true"><span class="lens"></span></span>
   <button type="button" data-tab="0" class="on"><span class="ti" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>主页</button>
   <button type="button" data-tab="1"><span class="ti" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V6.5z"/></svg></span>交流</button>
   <button type="button" data-tab="2"><span class="ti" style="background:linear-gradient(145deg,#fbbf24,#f97316)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg></span>关于</button>
@@ -3340,7 +3365,7 @@ setInterval(function(){var ov=$('adminOverlay');if(ov&&ov.classList.contains('op
 <div class="chat-page" id="chatPage">
   <div class="chat-head">
     <button class="gb-mini" id="chatBack" type="button" style="display:none">‹ 返回</button>
-    <div class="chat-title-wrap"><div class="chat-title" id="chatTitle">💬 聊天</div><div class="chat-sub" id="chatSub">点一个会话继续聊</div></div>
+    <div class="chat-title-wrap"><div class="chat-title" id="chatTitle"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> 聊天</div><div class="chat-sub" id="chatSub">点一个会话继续聊</div></div>
     <button class="gb-mini" id="chatClose" type="button">关闭</button>
   </div>
   <div class="chat-list" id="chatConvList"><div class="gb-sub">会话加载中…</div></div>
@@ -3390,6 +3415,7 @@ setInterval(function(){var ov=$('adminOverlay');if(ov&&ov.classList.contains('op
   <button class="fm-btn on" id="fmAuthSubmit" style="width:100%">注册并登录</button>
   <button class="fm-btn" id="fmAuthClose" style="width:100%;margin-top:8px">关闭</button>
 </div></div>
+<div id="loginToast" role="status" aria-live="polite"></div>
 <script>
 // 底部导航 4 个 Tab（主页/交流/关于/我的）：点按钮和左右滑动都能切，玻璃效果
 (function(){
@@ -3425,8 +3451,30 @@ function movePill(){
   if(!nav||!pill)return;
   var b=nav.querySelectorAll('button')[cur];
   if(!b)return;
-  pill.style.width=b.offsetWidth+'px';
-  pill.style.transform='translateX('+b.offsetLeft+'px)';
+  // 磨砂透镜：正圆，直径约导航条高度 1.6 倍，圆心对准当前图标中心
+  var navH=nav.offsetHeight||84;
+  var d=Math.round(navH*1.6);
+  pill.style.width=d+'px';pill.style.height=d+'px';
+  var ti=b.querySelector('.ti');
+  var navR=nav.getBoundingClientRect();
+  var cx,cy;
+  if(ti){
+    var r=ti.getBoundingClientRect();
+    cx=r.left+r.width/2-navR.left;
+    cy=r.top+r.height/2-navR.top;
+  }else{
+    cx=b.offsetLeft+b.offsetWidth/2;
+    cy=navH/2;
+  }
+  var x=cx-d/2,y=cy-d/2;
+  // 别让透镜底部超出导航条太多（导航贴着屏幕底，超出去会被裁掉）
+  var maxY=navH+6-d;
+  if(y>maxY)y=maxY;
+  pill.style.transform='translate('+x+'px,'+y+'px)';
+  // 液态拉伸：滑动时透镜横向拉长成椭圆，落稳后恢复正圆
+  pill.classList.add('lens-moving');
+  clearTimeout(pill._lensT);
+  pill._lensT=setTimeout(function(){pill.classList.remove('lens-moving')},380);
 }
 function switchTab(i,scrollTop){
   if(!track)return;
@@ -3486,25 +3534,24 @@ if('MutationObserver' in window&&track){
 }
 
 /* ---------- 关于 ---------- */
-var DEFAULT_ABOUT='嗨，我是川 ✨\n一个高中生，住在江西宜春万载。\n喜欢听歌、薅羊毛、折腾自己的小网站。\n「時間稀釋的真的是痛苦嗎」是我的抖音名字，也是一句心情。\n这个小站是我的一角小天地：有我喜欢的歌、攒下的文案、薅到的羊毛，还有来过这里的你们。\n慢慢来，热爱生活 ✨';
 function loadAbout(){
   var el=$('aboutText');if(!el)return;
-  el.textContent=DEFAULT_ABOUT;
   callFn('/functions/getAbout',{}).then(function(d){
     var t=(resultOf(d).text||'').trim();
-    if(t)el.textContent=t;
-  }).catch(function(){});
+    el.textContent=t||'还没写介绍';
+  }).catch(function(){el.textContent='还没写介绍';});
 }
 loadAbout();
 
 /* ---------- 我的：用户中心 ---------- */
-var AVATARS=['🌸','🐰','🐱','⭐','🎀','🍓','🌙','🐶'];
+var DEFAULT_AVATAR_SVG='<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
 var meAvatarSel='',meAvatarUrl='';
 function avatarHtml(av){
-  if(!av)return '🌸';
-  if(/^https?:\/\//i.test(av))return '<img src="'+esc(av)+'" alt="头像" onerror="this.parentNode.textContent=\'🌸\'">';
-  return esc(av);
+  if(!av)return DEFAULT_AVATAR_SVG;
+  if(/^https?:\/\//i.test(av))return '<img src="'+esc(av)+'" alt="头像" onerror="this.parentNode.innerHTML=window.__defaultAvatarSvg||\'\'">';
+  return DEFAULT_AVATAR_SVG;
 }
+window.__defaultAvatarSvg=DEFAULT_AVATAR_SVG;
 function renderMe(){
   var loginBox=$('meLoginBox'),card=$('meCard');
   if(!loginBox||!card)return;
@@ -3527,22 +3574,7 @@ function renderMe(){
     var bi=$('meBioInput');if(bi)bi.value=d.bio||'';
     var bioEl=$('meBio');if(bioEl){var bv=(d.bio||'').trim();bioEl.textContent=bv||'写一句简介吧 ✨';bioEl.classList.toggle('empty',!bv);}
     var au=$('meAvatarUrl');if(au)au.value=meAvatarUrl;
-    renderAvPicks();
   }).catch(function(){});
-}
-function renderAvPicks(){
-  var box=$('meAvatars');if(!box)return;
-  box.innerHTML=AVATARS.map(function(a){
-    return '<button type="button" class="av-pick'+(meAvatarSel===a?' on':'')+'" data-av="'+a+'">'+a+'</button>';
-  }).join('');
-  box.querySelectorAll('[data-av]').forEach(function(b){
-    b.onclick=function(){
-      meAvatarSel=b.getAttribute('data-av');meAvatarUrl='';
-      var au=$('meAvatarUrl');if(au)au.value='';
-      var avEl=$('meAvatar');if(avEl)avEl.innerHTML=esc(meAvatarSel);
-      renderAvPicks();
-    };
-  });
 }
 var meLoginBtn=$('meLoginBtn');
 if(meLoginBtn)meLoginBtn.onclick=function(){if(window.chuanOpenAuth)window.chuanOpenAuth('login')};
@@ -3550,8 +3582,8 @@ var meRegisterBtn=$('meRegisterBtn');
 if(meRegisterBtn)meRegisterBtn.onclick=function(){if(window.chuanOpenAuth)window.chuanOpenAuth('register')};
 // 点头像换头像：滚到换头像区并闪一下提示
 function focusAvatarEdit(){
-  var picks=$('meAvatars');
-  if(picks){picks.scrollIntoView({behavior:'smooth',block:'center'});}
+  var btn=$('meAvatarUploadBtn');
+  if(btn){btn.scrollIntoView({behavior:'smooth',block:'center'});}
   var avEl=$('meAvatar');if(avEl){avEl.classList.add('flash');setTimeout(function(){avEl.classList.remove('flash')},1200);}
   var au=$('meAvatarUrl');if(au)setTimeout(function(){au.focus()},450);
 }
@@ -3565,7 +3597,6 @@ if(meUrlInput)meUrlInput.addEventListener('input',function(){
   if(/^https?:\/\//i.test(v)){
     meAvatarUrl=v;meAvatarSel='';
     var avEl=$('meAvatar');if(avEl)avEl.innerHTML=avatarHtml(v);
-    renderAvPicks();
   }
 });
 var meSaveBtn=$('meSaveBtn');
@@ -3595,48 +3626,83 @@ function uploadMemberFile(blob,name){
   var tk='';try{tk=localStorage.getItem('chuan_member_token')||''}catch(e){}
   return fetch((cfg.serverURL||'https://parseapi.back4app.com')+'/files/'+encodeURIComponent(name),{method:'POST',headers:{'X-Parse-Application-Id':cfg.appId||'','X-Parse-Javascript-Key':cfg.jsKey||'','X-Parse-Session-Token':tk,'Content-Type':blob.type||'image/jpeg'},body:blob}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'上传失败');return d})});
 }
-function compressAvatar(file){
-  return new Promise(function(res,rej){
-    var img=new Image();
-    img.onload=function(){
-      var w=img.width,h=img.height,sc=Math.min(1,512/Math.max(w,h));
-      var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*sc));cv.height=Math.max(1,Math.round(h*sc));
-      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-      cv.toBlob(function(b){if(b)res(b);else rej(new Error('图片处理失败'))},'image/jpeg',0.85);
-    };
-    img.onerror=function(){rej(new Error('这张图打不开，换一张试试'))};
-    img.src=URL.createObjectURL(file);
-  });
-}
 if(meAvBtn&&meAvFile)meAvBtn.onclick=function(){meAvFile.click()};
+// 头像裁剪预览：选图后先在圆圈里拖动/缩放，确认后再上传
+var avCrop={img:null,url:'',cover:1,zoom:1,ox:0,oy:0};
+var avCropEl=$('avCrop'),avCropImg=$('avCropImg'),avCropZoom=$('avCropZoom');
+function avCropLayout(){
+  if(!avCrop.img||!avCropImg)return;
+  var nw=avCrop.img.naturalWidth,nh=avCrop.img.naturalHeight;
+  var dispW=nw*avCrop.cover*avCrop.zoom,dispH=nh*avCrop.cover*avCrop.zoom;
+  avCropImg.style.width=dispW+'px';avCropImg.style.height=dispH+'px';
+  avCrop.ox=Math.min(20,Math.max(200-dispW,avCrop.ox));
+  avCrop.oy=Math.min(20,Math.max(200-dispH,avCrop.oy));
+  avCropImg.style.left=avCrop.ox+'px';avCropImg.style.top=avCrop.oy+'px';
+}
+function avCropOpen(file){
+  var url=URL.createObjectURL(file);
+  var img=new Image();
+  img.onload=function(){
+    avCrop.img=img;avCrop.url=url;
+    avCrop.cover=Math.max(180/img.naturalWidth,180/img.naturalHeight);
+    avCrop.zoom=1;
+    avCrop.ox=(220-img.naturalWidth*avCrop.cover)/2;
+    avCrop.oy=(220-img.naturalHeight*avCrop.cover)/2;
+    avCropImg.src=url;
+    if(avCropZoom)avCropZoom.value='1';
+    if(avCropEl)avCropEl.style.display='';
+    avCropLayout();
+    if(meAvMsg)meAvMsg.textContent='拖动调整位置，确认后上传';
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);if(meAvMsg)meAvMsg.textContent='这张图打不开，换一张试试'};
+  img.src=url;
+}
+function avCropClose(){if(avCropEl)avCropEl.style.display='none';if(avCrop.url){URL.revokeObjectURL(avCrop.url);avCrop.url='';}avCrop.img=null;}
+if(avCropImg){
+  var avDragging=false,avSx=0,avSy=0,avSox=0,avSoy=0;
+  avCropImg.addEventListener('pointerdown',function(e){avDragging=true;avSx=e.clientX;avSy=e.clientY;avSox=avCrop.ox;avSoy=avCrop.oy;try{avCropImg.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault();});
+  avCropImg.addEventListener('pointermove',function(e){if(!avDragging)return;avCrop.ox=avSox+(e.clientX-avSx);avCrop.oy=avSoy+(e.clientY-avSy);avCropLayout();});
+  var avEndDrag=function(){avDragging=false;};
+  avCropImg.addEventListener('pointerup',avEndDrag);
+  avCropImg.addEventListener('pointercancel',avEndDrag);
+}
+if(avCropZoom)avCropZoom.addEventListener('input',function(){avCrop.zoom=parseFloat(avCropZoom.value)||1;avCropLayout();});
+var avCropOk=$('avCropOk');
+if(avCropOk)avCropOk.onclick=function(){
+  if(!avCrop.img)return;
+  var img=avCrop.img,nw=img.naturalWidth,nh=img.naturalHeight;
+  var dispW=nw*avCrop.cover*avCrop.zoom,dispH=nh*avCrop.cover*avCrop.zoom;
+  var sx=(20-avCrop.ox)*(nw/dispW),sy=(20-avCrop.oy)*(nh/dispH),sw=180*(nw/dispW),sh=180*(nh/dispH);
+  var cv=document.createElement('canvas');cv.width=512;cv.height=512;
+  cv.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,512,512);
+  if(meAvMsg)meAvMsg.textContent='正在上传头像…';
+  cv.toBlob(function(blob){
+    if(!blob){if(meAvMsg)meAvMsg.textContent='图片处理失败';return;}
+    uploadMemberFile(blob,'avatar-'+Date.now()+'.jpg').then(function(up){
+      var url=up.url||'';if(!url)throw new Error('上传失败');
+      var dn=$('meDisplayName'),bi=$('meBioInput');
+      var name=dn?dn.value.trim():'',bio=bi?bi.value.trim():'';
+      if(!name){if(meAvMsg)meAvMsg.textContent='先填一下名字再换头像哦';return}
+      return callFn('/functions/updateProfile',{displayName:name,avatar:url,bio:bio}).then(function(){
+        meAvatarUrl=url;meAvatarSel='';
+        var avEl=$('meAvatar');if(avEl)avEl.innerHTML=avatarHtml(url);
+        var au=$('meAvatarUrl');if(au)au.value=url;
+        if(meAvMsg)meAvMsg.textContent='✅ 头像换好啦';
+        avCropClose();renderMe();
+        if(window.__fixTabHeight)window.__fixTabHeight();
+      });
+    }).catch(function(err){if(meAvMsg)meAvMsg.textContent='换头像失败：'+(err&&err.message||'请稍后再试');});
+  },'image/jpeg',0.85);
+};
+var avCropCancel=$('avCropCancel');
+if(avCropCancel)avCropCancel.onclick=function(){avCropClose();if(meAvMsg)meAvMsg.textContent='';};
 if(meAvFile)meAvFile.addEventListener('change',function(){
   var f=meAvFile.files&&meAvFile.files[0];
   if(!f)return;
   meAvFile.value='';
   if(!f.type||f.type.indexOf('image/')!==0){if(meAvMsg)meAvMsg.textContent='选一张图片哦';return}
   if(!loggedIn()){if(meAvMsg)meAvMsg.textContent='换头像要先登录哦';if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}
-  if(meAvMsg)meAvMsg.textContent='正在处理图片…';
-  compressAvatar(f).then(function(blob){
-    if(meAvMsg)meAvMsg.textContent='正在上传头像…';
-    return uploadMemberFile(blob,'avatar-'+Date.now()+'.jpg');
-  }).then(function(up){
-    var url=up.url||'';
-    if(!url)throw new Error('上传失败');
-    var dn=$('meDisplayName'),bi=$('meBioInput');
-    var name=dn?dn.value.trim():'',bio=bi?bi.value.trim():'';
-    if(!name){if(meAvMsg)meAvMsg.textContent='先填一下名字再换头像哦';return}
-    return callFn('/functions/updateProfile',{displayName:name,avatar:url,bio:bio}).then(function(){
-      meAvatarUrl=url;meAvatarSel='';
-      var avEl=$('meAvatar');if(avEl)avEl.innerHTML=avatarHtml(url);
-      var au=$('meAvatarUrl');if(au)au.value=url;
-      renderAvPicks();
-      if(meAvMsg)meAvMsg.textContent='✅ 头像换好啦';
-      renderMe();
-      if(window.__fixTabHeight)window.__fixTabHeight();
-    });
-  }).catch(function(err){
-    if(meAvMsg)meAvMsg.textContent='换头像失败：'+(err&&err.message||'请稍后再试');
-  });
+  avCropOpen(f);
 });
 // 网站版本：GitHub 最新提交；拿不到就显示当天日期版
 (function(){
@@ -3678,7 +3744,7 @@ function loadFriends(){
     if(!list.length){ls.innerHTML='<div class="gb-sub">还没有好友，去漂流瓶里捞一个认识一下吧 ✨</div>';return}
     ls.innerHTML=list.map(function(f){
       var nm=f.displayName||f.username||'匿名';
-      return '<div class="fr-item"><span class="fr-av">'+avatarHtml(f.avatar)+'</span><span class="fr-name">'+esc(nm)+'<small>'+esc(f.username||'')+'</small></span><button class="gb-mini" type="button" data-fr-chat="'+esc(f.userId)+'">💬 聊天</button></div>';
+      return '<div class="fr-item"><span class="fr-av">'+avatarHtml(f.avatar)+'</span><span class="fr-name">'+esc(nm)+'<small>'+esc(f.username||'')+'</small></span><button class="gb-mini" type="button" data-fr-chat="'+esc(f.userId)+'"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> 聊天</button></div>';
     }).join('');
   }).catch(function(){if(ls)ls.innerHTML='<div class="gb-sub">好友列表加载失败，稍后再试</div>'});
 }
