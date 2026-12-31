@@ -351,8 +351,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 #adminOverlay input,#adminOverlay textarea,#adminOverlay select{color:#fff!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.4)!important}
 #adminOverlay .bar button,#adminOverlay .admin button,#adminOverlay button{background:rgba(56,189,248,.22)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
 #adminOverlay .row{border-bottom:1px solid rgba(255,255,255,.1)!important}
-#currentBgPreview{margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.03)}
-#currentBgImg{display:block;width:100%;max-height:340px;object-fit:cover}
 #bgPreview{height:220px!important}
 </style>
 </head>
@@ -422,7 +420,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .tab-track{display:flex;transition:transform .35s cubic-bezier(.22,.9,.3,1),height .35s ease;overflow:hidden;will-change:transform}
 .tab-page{flex:0 0 100%;min-width:0;align-self:flex-start}
 .tab-page h2{font-size:20px;margin:0 0 4px}
-.tab-nav{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:4px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(10,18,36,.55),rgba(4,8,20,.72));border-top:1px solid rgba(255,255,255,.25);box-shadow:0 -8px 28px rgba(0,0,0,.35)}
+.tab-nav{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:4px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(10,18,36,.55),rgba(4,8,20,.72));border-top:1px solid rgba(255,255,255,.25);box-shadow:0 -8px 28px rgba(0,0,0,.35);transition:opacity .25s ease,transform .25s ease}
+.tab-nav.tab-sliding{opacity:0!important;pointer-events:none!important}
+html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) #snowBtn,html:not(.ui-ready) #rainBtn,html:not(.ui-ready) #sakuraBtn,html:not(.ui-ready) #music{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#tabNav,#backendBtn,#snowBtn,#rainBtn,#sakuraBtn,#music{transition:opacity .45s ease,visibility .45s ease}
 .tab-nav button{flex:1;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.75);border-radius:16px;padding:8px 2px 7px;cursor:pointer;font-size:12px;line-height:1.35}
 .tab-nav button .ti{display:block;font-size:20px;line-height:1.2}
 .tab-nav button.on{background:linear-gradient(145deg,rgba(125,211,252,.28),rgba(37,99,235,.28));border-color:rgba(255,255,255,.35);color:#fff;font-weight:700}
@@ -459,6 +460,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .me-avatar img{width:100%;height:100%;object-fit:cover}
 .me-name{font-size:18px;font-weight:800}
 .me-user{font-size:13px;opacity:.75;margin-top:2px}
+.me-bio{font-size:13px;opacity:.85;margin-top:2px;line-height:1.5}
+.me-bio.empty{opacity:.55}
+.me-tip{font-size:12px;opacity:.6;text-align:left;margin:-6px 0 10px}
+.me-avatar{cursor:pointer}
+.me-avatar.flash{box-shadow:0 0 0 3px rgba(125,211,252,.6)}
+.h2-ico{width:22px;height:22px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .av-picks{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .av-pick{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);font-size:24px;cursor:pointer;color:#fff}
 .av-pick.on{border-color:#7dd3fc;box-shadow:0 0 0 3px rgba(125,211,252,.35)}
@@ -529,11 +536,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   
 
   
-  <section class="wenan-card reveal" id="wenanSection"><h2>🌧️ 今日文案</h2><div class="wenan-text" id="wenanText"></div><div class="wenan-meta" id="wenanMeta"></div><div class="wenan-btns"><button class="ghost" id="wenanCopy">复制</button><button class="ghost" id="wenanFav">收藏</button><a class="ghost" href="wenan/">文案空间 →</a></div><div class="wenan-meta" id="wenanMsg" style="margin-top:10px"></div></section>
+  <section class="wenan-card reveal" id="wenanSection"><h2><svg class="h2-ico" viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 .8-9.93A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 18v2M12 18v2M16 18v2"/></svg>今日文案</h2><div class="wenan-text" id="wenanText"></div><div class="wenan-meta" id="wenanMeta"></div><div class="wenan-btns"><button class="ghost" id="wenanCopy">复制</button><button class="ghost" id="wenanFav">收藏</button><a class="ghost" href="wenan/">文案空间 →</a></div><div class="wenan-meta" id="wenanMsg" style="margin-top:10px"></div></section>
 <!-- 川的完整功能区：AI聚合比价 / 超级薅羊毛（需注册） -->
 <style>
 #fullModules{margin:22px 0}
-.fm-glass{background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.25);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 18px 45px rgba(0,0,0,.28);backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.fm-glass{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.2);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:none;-webkit-backdrop-filter:none;padding:28px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
 .fm-head{display:flex;align-items:center;gap:10px}.fm-head h2{flex:1}
 #fullModules.fm-collapsed .fm-sub,#fullModules.fm-collapsed .fm-auth,#fullModules.fm-collapsed .fm-tabs,#fullModules.fm-collapsed .fm-lock{display:none}
 .fm-glass h2{margin:0 0 6px;font-size:24px}
@@ -576,7 +583,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 @media(max-width:600px){.fm-floors{grid-template-columns:repeat(2,1fr)}}
 </style>
 <section id="fullModules" class="fm-glass reveal fm-collapsed">
-  <div class="fm-head"><h2>✨ 完整功能区</h2><button class="fm-btn" id="fmToggle">展开 ▾</button></div>
+  <div class="fm-head"><h2><svg class="h2-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>完整功能区</h2><button class="fm-btn" id="fmToggle">展开 ▾</button></div>
   <div class="fm-sub">AI聚合比价 · 超级薅羊毛空间 —— 这两个完整功能注册后使用，其他功能直接用。</div>
   <div class="fm-auth">
     <span id="fmAuthStatus">未登录</span>
@@ -722,22 +729,6 @@ $('ymSearch').oninput=renderYM;renderYM();
   <div class="sec-label">友链墙</div>
   <div class="grid4" id="friendLinks"></div>
 
-  <section class="wenan-card reveal" id="hmFootprint">
-    <h2>🗺️ 我的足迹</h2>
-    <div class="gb-sub">去过的地方，一个一个亮起来 ✨ 登录后可以添加自己的足迹</div>
-    <div class="hm-stats" id="hmStats"></div>
-    <div class="fm-glass hm-mapwrap"><div id="hmMap"></div><div id="hmMapMsg"></div></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
-      <button class="gb-btn ghost" id="hmReplay" type="button">▶ 重播路线动画</button>
-      <button class="gb-btn" id="hmAdd" type="button" style="display:none">＋ 添加足迹</button>
-      <a class="gb-btn ghost" href="zuji/" style="text-decoration:none;display:inline-block">足迹大地图 →</a>
-    </div>
-    <div id="hmCityCard" class="gb-item" style="display:none"></div>
-    <div id="hmEmpty" class="gb-item" style="display:none;text-align:center">✈️<br><b>还没有足迹</b><br><span style="font-size:13px;opacity:.75">登录后点「＋ 添加足迹」，记下你的第一站吧 ✨</span></div>
-    <div id="hmTimeline"></div>
-    <div class="gb-sub" style="margin-top:12px">地图来自公开的中国地图数据（阿里云 DataV），城市坐标是公开常识数据；足迹只记自己去过的地方，不编造。照片用图片链接展示。</div>
-  </section>
-
   <div class="panel">
     <h2>站点索引</h2>
     <div class="sub">按场景快速直达 · 来源于江江</div>
@@ -777,7 +768,7 @@ $('ymSearch').oninput=renderYM;renderYM();
       box.appendChild(a);
     });
     var ph=document.createElement('div');ph.className='card';
-    ph.innerHTML='<div class="ico" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)">🤝</div><h3>友链收集中</h3><p>想交换友链请 QQ 联系川：2261363523</p>';
+    ph.innerHTML='<div class="ico" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>友链收集中</h3><p>想交换友链请 QQ 联系川：2261363523</p>';
     box.appendChild(ph);
   }
   // 站点索引搜索：输入即过滤，按名字和简介匹配
@@ -843,6 +834,13 @@ $('ymSearch').oninput=renderYM;renderYM();
         <button class="gb-btn" id="frLoginBtn" type="button">去登录</button>
       </div>
       <div id="frBody" style="display:none">
+        <h3 style="font-size:16px;margin:14px 0 8px;text-align:left">添加好友</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input class="gb-input" id="frSearchEmail" type="email" placeholder="输入对方的邮箱账号" style="flex:1;min-width:0">
+          <button class="gb-btn" id="frSearchBtn" type="button">搜索</button>
+        </div>
+        <div class="gb-msg" id="frSearchMsg"></div>
+        <div id="frSearchResult"></div>
         <h3 style="font-size:16px;margin:14px 0 8px;text-align:left">收到的好友申请</h3>
         <div id="frRequests"><div class="gb-sub">加载中…</div></div>
         <h3 style="font-size:16px;margin:14px 0 8px;text-align:left">我的好友</h3>
@@ -872,20 +870,41 @@ $('ymSearch').oninput=renderYM;renderYM();
       <section class="wenan-card reveal" id="meProfile">
         <h2>🙋 我的</h2>
         <div id="meLoginBox">
-          <div class="gb-sub">登录后可以换头像、改名字，还能收好友申请哦</div>
-          <button class="gb-btn" id="meLoginBtn" type="button">登录 / 注册</button>
+          <div class="gb-sub">登录后可以换头像、改名字、写简介，还能收好友申请哦</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="gb-btn" id="meLoginBtn" type="button">登录</button>
+            <button class="gb-btn ghost" id="meRegisterBtn" type="button">注册</button>
+          </div>
         </div>
         <div id="meCard" style="display:none">
-          <div class="me-head"><span class="me-avatar" id="meAvatar">🌸</span><div><div class="me-name" id="meName"></div><div class="me-user" id="meUser"></div></div></div>
+          <div class="me-head"><span class="me-avatar" id="meAvatar" title="点一下换头像" role="button" tabindex="0">🌸</span><div><div class="me-name" id="meName"></div><div class="me-bio" id="meBio"></div><div class="me-user" id="meUser"></div></div></div>
+          <div class="me-tip">点一下头像就能换头像 👆</div>
           <div class="gb-sub" style="text-align:left">换头像</div>
           <div class="av-picks" id="meAvatars"></div>
           <input class="gb-input" id="meAvatarUrl" type="text" placeholder="或填图片链接（https://…）">
           <div class="gb-sub" style="text-align:left">改名字（显示名）</div>
           <input class="gb-input" id="meDisplayName" type="text" maxlength="20" placeholder="显示名（1-20字）">
+          <div class="gb-sub" style="text-align:left">简介（一句话介绍自己）</div>
+          <input class="gb-input" id="meBioInput" type="text" maxlength="60" placeholder="写一句简介，比如：热爱生活，慢慢来">
           <button class="gb-btn" id="meSaveBtn" type="button">保存资料</button>
           <div class="gb-msg" id="meMsg"></div>
         </div>
         <div class="me-ver">网站版本：<span id="meVersion">2026-12-31 版</span> · 源码：<a href="https://github.com/cliu20941-debug/chuan-homepage" target="_blank" rel="noopener">github.com/cliu20941-debug/chuan-homepage</a></div>
+      </section>
+      <section class="wenan-card reveal" id="hmFootprint">
+        <h2><svg class="h2-ico" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>我的足迹</h2>
+        <div class="gb-sub">去过的地方，一个一个亮起来 ✨ 登录后可以添加自己的足迹</div>
+        <div class="hm-stats" id="hmStats"></div>
+        <div class="fm-glass hm-mapwrap"><div id="hmMap"></div><div id="hmMapMsg"></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+          <button class="gb-btn ghost" id="hmReplay" type="button">▶ 重播路线动画</button>
+          <button class="gb-btn" id="hmAdd" type="button" style="display:none">＋ 添加足迹</button>
+          <a class="gb-btn ghost" href="zuji/" style="text-decoration:none;display:inline-block">足迹大地图 →</a>
+        </div>
+        <div id="hmCityCard" class="gb-item" style="display:none"></div>
+        <div id="hmEmpty" class="gb-item" style="display:none;text-align:center">✈️<br><b>还没有足迹</b><br><span style="font-size:13px;opacity:.75">登录后点「＋ 添加足迹」，记下你的第一站吧 ✨</span></div>
+        <div id="hmTimeline"></div>
+        <div class="gb-sub" style="margin-top:12px">地图来自公开的中国地图数据（阿里云 DataV），城市坐标是公开常识数据；足迹只记自己去过的地方，不编造。照片用图片链接展示。</div>
       </section>
     </section>
   </div>
@@ -924,22 +943,33 @@ $('ymSearch').oninput=renderYM;renderYM();
   }
   trackResourceProgress();
   function todayKey(){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}
+  var popupTimer=null;
   function maybeShowPopup(){
     if(!popup)return;
     var shownToday=false,shownText='';
     try{shownToday=localStorage.getItem('chuan_popup_day')===todayKey();shownText=localStorage.getItem('chuan_popup_text')||''}catch(e){}
     var curText='';try{curText=(document.getElementById('popupText')||{}).textContent||''}catch(e){}
+    if(!curText){try{curText=localStorage.getItem('chuan_notice')||''}catch(e){}}
+    if(!curText){
+      // 公告文案还没准备好（后端没回来、前端默认还没填进去）：1.2 秒后再试一次，不要直接不弹
+      if(!maybeShowPopup._retried){maybeShowPopup._retried=true;setTimeout(function(){maybeShowPopup._retried=false;maybeShowPopup()},1200);}
+      return;
+    }
+    var pp=document.getElementById('popupText');if(pp&&pp.textContent!==curText)pp.textContent=curText;
     if(shownToday&&shownText===curText)return; // 当天看过同一条公告就不再弹；公告换了会重新弹
     try{localStorage.setItem('chuan_popup_day',todayKey());localStorage.setItem('chuan_popup_text',curText)}catch(e){}
+    if(popupTimer){clearTimeout(popupTimer);popupTimer=null;}
     popup.style.display='flex';
     var closed=false;
     function closePopup(){if(closed)return;closed=true;popup.style.display='none'}
-    setTimeout(closePopup,3000);
+    popupTimer=setTimeout(closePopup,3000);
     document.getElementById('popupOk').onclick=closePopup;
   }
+  window.__maybeShowPopup=maybeShowPopup;
   function revealContent(){
     if(hasRevealed)return;hasRevealed=true;
     clearInterval(progressTimer);setProgress(100);
+    document.documentElement.classList.add('ui-ready');
     // 入场动画：星球转 → 变成头像 → 头像升上去 → 公告弹出
     if(loader)loader.classList.add('morphed');
     setTimeout(function(){
@@ -1020,7 +1050,6 @@ $('ymSearch').oninput=renderYM;renderYM();
   function buildAdmin(){
     var slot=document.getElementById('adminSlot');
     slot.innerHTML='<div class="bar"><h2>🛠️ 川的后端</h2><button id="adminClose">关闭</button><button id="adminLogout">退出登录</button></div>'
-    +'<div class="panel"><h2>🖼️ 当前壁纸</h2><div class="sub">后台也能看到壁纸，下面就是现在主页用的那张。</div><div id="currentBgPreview"><img id="currentBgImg" alt="当前壁纸"></div><div id="currentBgMsg" class="sub" style="margin-top:8px"></div></div>'
     +'<div class="panel visitor" style="margin-top:16px"><h2>👀 外来访客</h2><div class="sub">只显示外来访客，不显示川自己的登录和访问信息。</div>'
     +'<div class="sub" style="margin-top:14px"><div id="visitorStats" style="font-weight:700;margin:8px 0">外来访客加载中…</div><div id="remoteVisitors">加载中…</div></div></div>'
     +'<div class="panel admin open" style="margin-top:16px"><h2>🛠️ 后端管理</h2><div class="sub">已登录。访客信息只在这里显示；工具设置存在这台设备浏览器。</div>'
@@ -1052,16 +1081,6 @@ $('ymSearch').oninput=renderYM;renderYM();
     +'<div id="adminList" style="margin-top:12px"></div>'
     +'<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1"><button id="adminReset">恢复工具默认</button><button id="adminChangePwd">修改密码</button><button id="adminClear">清除本地数据</button></div></div>';
     try{localStorage.setItem('chuan_is_owner','1')}catch(e){}
-    window.refreshAdminBgPreview=function(){
-      var url=window._currentBgUrl||'';
-      if(!url){var bg=document.getElementById('bgImg');var m=bg&&getComputedStyle(bg).backgroundImage.match(/url\(["']?([^"')]+)["']?\)(?!.*url\()/);if(m)url=m[1];}
-      var img=document.getElementById('currentBgImg'),msg=document.getElementById('currentBgMsg'),prev=document.getElementById('bgPreview');
-      if(img){if(url){img.src=url;img.style.display='block'}else img.style.display='none';}
-      if(msg)msg.textContent=url?'当前壁纸就是这张，换壁纸在下面「背景设置」里。':'当前没开壁纸，或者壁纸还在加载。';
-      if(prev&&url){prev.style.display='block';prev.style.backgroundImage='url("'+url+'")';}
-      return url;
-    };
-    window.refreshAdminBgPreview();
     document.getElementById('adminClose').onclick=closeAdmin;
     document.getElementById('adminLogout').onclick=async function(){try{if(window.ChuanBackend)await ChuanBackend.logout();}catch(e){}try{sessionStorage.removeItem('chuan_admin')}catch(e){}closeAdmin();};
     document.getElementById('noticeSave').onclick=function(){
@@ -1083,7 +1102,7 @@ $('ymSearch').oninput=renderYM;renderYM();
         var t=ta.value.trim();if(!t){msg.textContent='⚠️ 介绍不能为空';return;}
         msg.textContent='保存中…';
         if(!(window.ChuanBackend&&ChuanBackend.callFn)){msg.textContent='⚠️ 后端未就绪';return;}
-        ChuanBackend.callFn('/functions/saveAbout',{text:t}).then(function(){msg.textContent='✅ 介绍已保存，关于页会显示新内容'}).catch(function(e){msg.textContent='⚠️ 保存失败：'+(e&&e.message||'未知错误')});
+        ChuanBackend.callFn('/functions/saveAbout',{text:t}).then(function(){msg.textContent='✅ 介绍已保存，关于页会显示新内容';var ab=document.getElementById('aboutText');if(ab)ab.textContent=t;}).catch(function(e){msg.textContent='⚠️ 保存失败：'+(e&&e.message||'未知错误')});
       };
     })();
     document.getElementById('adminReset').onclick=function(){store('chuan_tools',null);apply();renderAdmin();alert('工具已恢复默认');};
@@ -1127,10 +1146,10 @@ $('ymSearch').oninput=renderYM;renderYM();
         var c={mode:mode.value,preset:preset.value,url:''};
         if(c.mode==='custom'){c.url=url.value.trim()||pendingData;if(!c.url){msg.textContent='⚠️ 先填图片URL或上传本地图片';return;}}
         try{localStorage.setItem('chuan_bg',JSON.stringify(c))}catch(e){msg.textContent='⚠️ 存不下：图片太大，换小图或用URL';return;}
-        if(window.applyBg)applyBg();showPrev(c.mode==='custom'?c.url:(c.mode==='fixed'?c.preset:''));setTimeout(function(){if(window.refreshAdminBgPreview)refreshAdminBgPreview()},1200);
+        if(window.applyBg)applyBg();showPrev(c.mode==='custom'?c.url:(c.mode==='fixed'?c.preset:''));
         msg.textContent='✅ 背景已保存，这台设备打开主页就是这个背景';
       };
-      document.getElementById('bgRandomNow').onclick=function(){if(window.applyBg)applyBg(true,mode.value);setTimeout(function(){if(window.refreshAdminBgPreview)refreshAdminBgPreview()},1200);msg.textContent='🎲 已刷新换一张壁纸（当前壁纸源：'+mode.options[mode.selectedIndex].text+'）'};
+      document.getElementById('bgRandomNow').onclick=function(){if(window.applyBg)applyBg(true,mode.value);msg.textContent='🎲 已刷新换一张壁纸（当前壁纸源：'+mode.options[mode.selectedIndex].text+'）'};
     })();
     // 音乐API预留绑定
     (function(){var inp=document.getElementById('musicApiUrl'),m=document.getElementById('musicApiMsg');try{inp.value=localStorage.getItem('chuan_music_api')||''}catch(e){}
@@ -1798,8 +1817,8 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     else{el.classList.remove('on');el.style.backgroundImage='';window._currentBgUrl='';return;}
     if(!url){el.classList.remove('on');return;}
     var img=new Image();
-    img.onload=function(){window._currentBgUrl=url;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+url+'")';el.classList.add('on');if(window.refreshAdminBgPreview&&document.getElementById('adminOverlay').classList.contains('open'))refreshAdminBgPreview();};
-    img.onerror=function(){var fbs=['https://t.alcy.cc/ycy?_='+Date.now(),'https://www.dmoe.cc/random.php?_='+Date.now(),'https://api.atusu.cn/dmimg.php?_='+Date.now(),'https://api.paugram.com/wallpaper/?_='+Date.now()];var i=0;var tryNext=function(){if(i>=fbs.length){el.classList.remove('on');return;}var fb=fbs[i++];var i2=new Image();i2.onload=function(){window._currentBgUrl=fb;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fb+'")';el.classList.add('on');if(window.refreshAdminBgPreview&&document.getElementById('adminOverlay').classList.contains('open'))refreshAdminBgPreview();};i2.onerror=tryNext;i2.src=fb;};tryNext();};
+    img.onload=function(){window._currentBgUrl=url;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+url+'")';el.classList.add('on');};
+    img.onerror=function(){var fbs=['https://t.alcy.cc/ycy?_='+Date.now(),'https://www.dmoe.cc/random.php?_='+Date.now(),'https://api.atusu.cn/dmimg.php?_='+Date.now(),'https://api.paugram.com/wallpaper/?_='+Date.now()];var i=0;var tryNext=function(){if(i>=fbs.length){el.classList.remove('on');return;}var fb=fbs[i++];var i2=new Image();i2.onload=function(){window._currentBgUrl=fb;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fb+'")';el.classList.add('on');};i2.onerror=tryNext;i2.src=fb;};tryNext();};
     img.src=url;
   };
   applyBg();
@@ -2099,7 +2118,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
           else localStorage.removeItem('chuan_music_api');
         } catch (e) {}
       }
-    }).catch(function () {});
+    }).catch(function () {}).then(function(){if(window.__maybeShowPopup&&!document.getElementById('loader'))window.__maybeShowPopup();});
     logVisit().catch(function () {});
   }
 })();
@@ -2136,7 +2155,10 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
   setTimeout(fillStats,1500);
   var btn=document.getElementById('ssSaveBg');
   if(btn)btn.addEventListener('click',function(){
-    var url=window._currentBgUrl||'';
+    var url='';
+    var bgEl=document.getElementById('bgImg');
+    if(bgEl){var m=getComputedStyle(bgEl).backgroundImage.match(/url\(["']?([^"')]+)["']?\)(?!.*url\()/);if(m)url=m[1];}
+    if(!url)url=window._currentBgUrl||'';
     if(!url){btn.textContent='还没加载好壁纸';setTimeout(function(){btn.textContent='💾 保存壁纸'},2000);return}
     btn.textContent='正在保存…';
     var done=function(ok){
@@ -2864,8 +2886,10 @@ function fixTabHeight(){
 }
 window.__fixTabHeight=fixTabHeight;
 
+var navSlideTimer=null;
 function switchTab(i,scrollTop){
   if(!track)return;
+  if(nav){nav.classList.add('tab-sliding');if(navSlideTimer)clearTimeout(navSlideTimer);navSlideTimer=setTimeout(function(){nav.classList.remove('tab-sliding')},380);}
   cur=Math.max(0,Math.min(TABS.length-1,i));
   track.style.transform='translateX('+(-cur*100)+'%)';
   track.querySelectorAll('.tab-page').forEach(function(p,idx){p.classList.toggle('on',idx===cur)});
@@ -2873,8 +2897,9 @@ function switchTab(i,scrollTop){
   try{localStorage.setItem('chuan_tab',TABS[cur])}catch(e){}
   fixTabHeight();
   if(scrollTop!==false)window.scrollTo(0,0);
-  if(TABS[cur]==='home'&&window.__hmResize)window.__hmResize();
+  if((TABS[cur]==='home'||TABS[cur]==='me')&&window.__hmResize)window.__hmResize();
   if(TABS[cur]==='talk')loadFriends();
+  if(TABS[cur]==='about'&&typeof loadAbout==='function')loadAbout();
   if(TABS[cur]==='me')renderMe();
 }
 window.switchTab=function(i){switchTab(i)};
@@ -2946,6 +2971,8 @@ function renderMe(){
     var nm=$('meName');if(nm)nm.textContent=name;
     var us=$('meUser');if(us)us.textContent=d.username||d.email||'';
     var dn=$('meDisplayName');if(dn)dn.value=d.displayName||'';
+    var bi=$('meBioInput');if(bi)bi.value=d.bio||'';
+    var bioEl=$('meBio');if(bioEl){var bv=(d.bio||'').trim();bioEl.textContent=bv||'写一句简介吧 ✨';bioEl.classList.toggle('empty',!bv);}
     var au=$('meAvatarUrl');if(au)au.value=meAvatarUrl;
     renderAvPicks();
   }).catch(function(){});
@@ -2966,6 +2993,19 @@ function renderAvPicks(){
 }
 var meLoginBtn=$('meLoginBtn');
 if(meLoginBtn)meLoginBtn.onclick=function(){if(window.chuanOpenAuth)window.chuanOpenAuth('login')};
+var meRegisterBtn=$('meRegisterBtn');
+if(meRegisterBtn)meRegisterBtn.onclick=function(){if(window.chuanOpenAuth)window.chuanOpenAuth('register')};
+// 点头像换头像：滚到换头像区并闪一下提示
+function focusAvatarEdit(){
+  var picks=$('meAvatars');
+  if(picks){picks.scrollIntoView({behavior:'smooth',block:'center'});}
+  var avEl=$('meAvatar');if(avEl){avEl.classList.add('flash');setTimeout(function(){avEl.classList.remove('flash')},1200);}
+  var au=$('meAvatarUrl');if(au)setTimeout(function(){au.focus()},450);
+}
+var meAvatarEl=$('meAvatar');
+if(meAvatarEl){meAvatarEl.addEventListener('click',focusAvatarEdit);meAvatarEl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();focusAvatarEdit();}});}
+var meBioEl=$('meBio');
+if(meBioEl)meBioEl.addEventListener('click',function(){var bi=$('meBioInput');if(bi){bi.focus();bi.scrollIntoView({behavior:'smooth',block:'center'});}});
 var meUrlInput=$('meAvatarUrl');
 if(meUrlInput)meUrlInput.addEventListener('input',function(){
   var v=meUrlInput.value.trim();
@@ -2979,10 +3019,12 @@ var meSaveBtn=$('meSaveBtn');
 if(meSaveBtn)meSaveBtn.onclick=function(){
   var dn=$('meDisplayName'),msg=$('meMsg');
   var name=dn?dn.value.trim():'';
+  var bi=$('meBioInput');
+  var bio=bi?bi.value.trim():'';
   var av=meAvatarUrl||meAvatarSel;
   if(!name){if(msg)msg.textContent='名字要填一下哦';return}
   if(msg)msg.textContent='保存中…';meSaveBtn.disabled=true;
-  callFn('/functions/updateProfile',{displayName:name,avatar:av||undefined}).then(function(d){
+  callFn('/functions/updateProfile',{displayName:name,avatar:av||undefined,bio:bio}).then(function(d){
     var r=resultOf(d);
     try{localStorage.setItem('chuan_member_name',r.displayName||name)}catch(e){}
     if(msg)msg.textContent='✅ 资料保存好啦';
@@ -3054,11 +3096,44 @@ if(frReqBox)frReqBox.addEventListener('click',function(e){
   });
 });
 
+/* ---------- 添加好友：按邮箱搜索 ---------- */
+var frSearchBtn=$('frSearchBtn');
+if(frSearchBtn)frSearchBtn.onclick=function(){
+  var em=$('frSearchEmail'),msg=$('frSearchMsg'),box=$('frSearchResult');
+  var email=em?em.value.trim():'';
+  if(!email||email.indexOf('@')<0){if(msg)msg.textContent='先填对方的邮箱账号哦';return}
+  if(msg)msg.textContent='搜索中…';if(box)box.innerHTML='';
+  callFn('/functions/findUserByEmail',{email:email}).then(function(d){
+    var r=resultOf(d);
+    if(!r.found){if(msg)msg.textContent='没找到这个邮箱的用户，检查一下邮箱对不对';return}
+    var u=r.user||{};
+    var nm=u.displayName||u.username||'匿名';
+    if(r.self){if(msg)msg.textContent='这是你自己哦';if(box)box.innerHTML='';return}
+    if(msg)msg.textContent='';
+    if(box)box.innerHTML='<div class="fr-item"><span class="fr-av">'+avatarHtml(u.avatar)+'</span><span class="fr-name">'+esc(nm)+'<small>'+esc(u.username||'')+'</small></span><button class="gb-mini" type="button" data-fr-add="'+esc(u.objectId||'')+'">＋ 加好友</button></div>';
+  }).catch(function(err){if(msg)msg.textContent='搜索失败：'+(err&&err.message||'请稍后再试')});
+};
+var frSearchEm=$('frSearchEmail');
+if(frSearchEm)frSearchEm.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(frSearchBtn)frSearchBtn.click();}});
+var frSearchBox=$('frSearchResult');
+if(frSearchBox)frSearchBox.addEventListener('click',function(e){
+  var t=e.target;
+  var id=t.getAttribute?t.getAttribute('data-fr-add'):null;
+  if(!id)return;
+  t.disabled=true;
+  var msg=$('frSearchMsg');
+  callFn('/functions/sendFriendRequest',{toUserId:id}).then(function(d){
+    var r=resultOf(d);
+    if(msg)msg.textContent=r.friends?'你们已经是好友啦 ✨':(r.already?'已经发过申请啦，等对方通过':'✅ 好友申请发出啦，等对方通过');
+    loadFriends();
+  }).catch(function(err){if(msg)msg.textContent='发送失败：'+(err&&err.message||'请稍后再试');t.disabled=false;});
+});
+
 switchTab(cur,false);
 })();
 </script>
 <script>
-// 足迹地图（主页 Tab 里嵌一份，做法复用 zuji/ 那页；区别：登录的每个人都能加自己的足迹，
+// 足迹地图（我的 Tab 里嵌一份，做法复用 zuji/ 那页；区别：登录的每个人都能加自己的足迹，
 // 删只能删自己加的，站长能删所有；访客没登录只能看）
 (function(){
 'use strict';
