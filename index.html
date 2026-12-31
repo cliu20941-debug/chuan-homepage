@@ -1927,8 +1927,8 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     else{el.classList.remove('on');el.style.backgroundImage='';window._currentBgUrl='';return;}
     if(!url){el.classList.remove('on');return;}
     var img=new Image();
-    img.onload=function(){window._currentBgUrl=img.currentSrc||url;/* currentSrc 是跟完重定向后的最终直链，即屏幕上那张；记接口地址的话保存时重新请求会拿到另一张随机图 */el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+url+'")';el.classList.add('on');};
-    img.onerror=function(){var fbs=['https://t.alcy.cc/ycy?_='+Date.now(),'https://www.dmoe.cc/random.php?_='+Date.now(),'https://api.atusu.cn/dmimg.php?_='+Date.now(),'https://api.paugram.com/wallpaper/?_='+Date.now()];var i=0;var tryNext=function(){if(i>=fbs.length){el.classList.remove('on');return;}var fb=fbs[i++];var i2=new Image();i2.onload=function(){window._currentBgUrl=i2.currentSrc||fb;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fb+'")';el.classList.add('on');};i2.onerror=tryNext;i2.src=fb;};tryNext();};
+    img.onload=function(){var fu=img.currentSrc||url;window._currentBgUrl=fu;/* 接口每次请求都返回不同随机图：预加载和 CSS 背景若各请求一次接口会拿到不同两张，所以背景和保存都用跟完重定向后的最终直链 */el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fu+'")';el.classList.add('on');};
+    img.onerror=function(){var fbs=['https://t.alcy.cc/ycy?_='+Date.now(),'https://www.dmoe.cc/random.php?_='+Date.now(),'https://api.atusu.cn/dmimg.php?_='+Date.now(),'https://api.paugram.com/wallpaper/?_='+Date.now()];var i=0;var tryNext=function(){if(i>=fbs.length){el.classList.remove('on');return;}var fb=fbs[i++];var i2=new Image();i2.onload=function(){var fu=i2.currentSrc||fb;window._currentBgUrl=fu;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fu+'")';el.classList.add('on');};i2.onerror=tryNext;i2.src=fb;};tryNext();};
     img.src=url;
   };
   applyBg();
