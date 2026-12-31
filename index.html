@@ -465,7 +465,9 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
 .me-tip{font-size:12px;opacity:.6;text-align:left;margin:-6px 0 10px}
 .me-avatar{cursor:pointer}
 .me-avatar.flash{box-shadow:0 0 0 3px rgba(125,211,252,.6)}
-.h2-ico{width:22px;height:22px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.h2-chip{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;vertical-align:-8px;margin-right:8px;color:#fff;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.h2-chip svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.h2-chip::before{content:"";position:absolute;inset:2px 2px 52% 2px;border-radius:8px 8px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06))}
 .av-picks{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .av-pick{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);font-size:24px;cursor:pointer;color:#fff}
 .av-pick.on{border-color:#7dd3fc;box-shadow:0 0 0 3px rgba(125,211,252,.35)}
@@ -536,7 +538,7 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
   
 
   
-  <section class="wenan-card reveal" id="wenanSection"><h2><svg class="h2-ico" viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 .8-9.93A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 18v2M12 18v2M16 18v2"/></svg>今日文案</h2><div class="wenan-text" id="wenanText"></div><div class="wenan-meta" id="wenanMeta"></div><div class="wenan-btns"><button class="ghost" id="wenanCopy">复制</button><button class="ghost" id="wenanFav">收藏</button><a class="ghost" href="wenan/">文案空间 →</a></div><div class="wenan-meta" id="wenanMsg" style="margin-top:10px"></div></section>
+  <section class="wenan-card reveal" id="wenanSection"><h2><span class="h2-chip" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 .8-9.93A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 18v2M12 18v2M16 18v2"/></svg></span>今日文案</h2><div class="wenan-text" id="wenanText"></div><div class="wenan-meta" id="wenanMeta"></div><div class="wenan-btns"><button class="ghost" id="wenanCopy">复制</button><button class="ghost" id="wenanFav">收藏</button><a class="ghost" href="wenan/">文案空间 →</a></div><div class="wenan-meta" id="wenanMsg" style="margin-top:10px"></div></section>
 <!-- 川的完整功能区：AI聚合比价 / 超级薅羊毛（需注册） -->
 <style>
 #fullModules{margin:22px 0}
@@ -583,7 +585,7 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
 @media(max-width:600px){.fm-floors{grid-template-columns:repeat(2,1fr)}}
 </style>
 <section id="fullModules" class="fm-glass reveal fm-collapsed">
-  <div class="fm-head"><h2><svg class="h2-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>完整功能区</h2><button class="fm-btn" id="fmToggle">展开 ▾</button></div>
+  <div class="fm-head"><h2><span class="h2-chip" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>完整功能区</h2><button class="fm-btn" id="fmToggle">展开 ▾</button></div>
   <div class="fm-sub">AI聚合比价 · 超级薅羊毛空间 —— 这两个完整功能注册后使用，其他功能直接用。</div>
   <div class="fm-auth">
     <span id="fmAuthStatus">未登录</span>
@@ -757,8 +759,8 @@ $('ymSearch').oninput=renderYM;renderYM();
 (function(){
   // 友链墙：封面卡样式参考 JiangMak-Yiu/jiang-home (MIT, Copyright (c) 2026 江秋寒) 的“推荐网站”，用本站现有 .card 样式实现
   var FRIEND_LINKS=[
-    {name:'江江的个人主页项目',url:'https://github.com/JiangMak-Yiu/jiang-home',desc:'来源于江江 · 个人主页开源项目（MIT）',ico:'💻',bg:'linear-gradient(145deg,#38bdf8,#2563eb)'},
-    {name:'江江音源',url:'https://yy.xn--9swa.com/',desc:'来源于江江 · 洛雪音乐自定义音源',ico:'🎵',bg:'linear-gradient(145deg,#f472b6,#e11d48)'}
+    {name:'江江的个人主页项目',url:'https://github.com/JiangMak-Yiu/jiang-home',desc:'来源于江江 · 个人主页开源项目（MIT）',ico:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',bg:'linear-gradient(145deg,#38bdf8,#2563eb)'},
+    {name:'江江音源',url:'https://yy.xn--9swa.com/',desc:'来源于江江 · 洛雪音乐自定义音源',ico:'<svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>',bg:'linear-gradient(145deg,#f472b6,#e11d48)'}
   ];
   var box=document.getElementById('friendLinks');
   if(box){
@@ -892,7 +894,7 @@ $('ymSearch').oninput=renderYM;renderYM();
         <div class="me-ver">网站版本：<span id="meVersion">2026-12-31 版</span> · 源码：<a href="https://github.com/cliu20941-debug/chuan-homepage" target="_blank" rel="noopener">github.com/cliu20941-debug/chuan-homepage</a></div>
       </section>
       <section class="wenan-card reveal" id="hmFootprint">
-        <h2><svg class="h2-ico" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>我的足迹</h2>
+        <h2><span class="h2-chip" style="background:linear-gradient(145deg,#34d399,#059669)"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>我的足迹</h2>
         <div class="gb-sub">去过的地方，一个一个亮起来 ✨ 登录后可以添加自己的足迹</div>
         <div class="hm-stats" id="hmStats"></div>
         <div class="fm-glass hm-mapwrap"><div id="hmMap"></div><div id="hmMapMsg"></div></div>
@@ -1351,7 +1353,7 @@ $('ymSearch').oninput=renderYM;renderYM();
   var seed=0;for(var i=0;i<ds.length;i++)seed=(seed*31+ds.charCodeAt(i))>>>0;
   function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
   var order=hot.map(function(n){return{n:n,k:rnd()}}).sort(function(a,b){return a.k-b.k});
-  var cur=0,localTracks=[],localCur=0,localUrl='';
+  var cur=0,localTracks=[],localCur=0,localUrl='',playSeq=0;
   var info=document.getElementById('musicInfo'),audio=document.getElementById('mAudio'),statusEl=document.getElementById('musicStatus'),playBtn=document.getElementById('mPlay'),ball=document.getElementById('mBall'),cover=document.getElementById('mCover'),musicBox=document.getElementById('music'),seek=document.getElementById('mSeek'),curEl=document.getElementById('mCur'),durEl=document.getElementById('mDur');
   function isLocal(){return localTracks.length>0}
   function cleanName(n){return n.replace(/\.[^.]+$/,'')}
@@ -1513,6 +1515,9 @@ $('ymSearch').oninput=renderYM;renderYM();
       var r2=await fetchT(XZ_API+'?name='+encodeURIComponent(title)+'&n='+(idx+1),8000);
       var d2=await r2.json();var one=d2&&d2.data;
       if(!one||!one.src)return null;
+      // n=序号是第二次请求才取直链,接口两次排序可能不一致:必须验明取回的就是列表里挑中的那首,
+      // 歌名/歌手对不上就丢弃,走网易云ID直链(江江/Meting/GD),绝不播错歌
+      if(norm(one.songname)!==norm(arr[idx].songname)||(artist&&(one.name||'').indexOf(artist)<0)||bad.test(one.songname)||bad.test(one.name||''))return null;
       return {url:one.src,name:one.songname,artist:one.name,via:'星之阁·网易云',cover:one.cover};
     }catch(e){return null}
   }
@@ -1581,11 +1586,11 @@ $('ymSearch').oninput=renderYM;renderYM();
   }
   async function qqCandidates(name){
     try{
-      var kw=name.split(' - ')[0];
+      var parts=name.split(' - '),kw=parts[0],artist=parts[1]||'';
       var r=await fetchT(QQ_API+'/api/search?kw='+encodeURIComponent(kw)+'&limit=5',4000);
       var d=await r.json();if(!d||!d.ok||!d.songs||!d.songs.length)return [];
       var bad=/伴奏|翻唱|cover|live|dj|slowed|纯音乐|karaoke/i;
-      var hit=d.songs.find(function(a){return norm(a.name)===norm(kw)&&!bad.test(a.name)})||d.songs.find(function(a){return !bad.test(a.name)});
+      var hit=d.songs.find(function(a){return norm(a.name)===norm(kw)&&(!artist||(a.singers||'').indexOf(artist)>=0)&&!bad.test(a.name)})||(!artist?d.songs.find(function(a){return !bad.test(a.name)}):null);
       if(!hit)return [];
       return [{url:QQ_API+'/api/stream?mid='+hit.mid+'&quality=320',name:hit.name,artist:hit.singers,via:'QQ音乐API',cover:hit.cover}];
     }catch(e){return []}
@@ -1600,7 +1605,7 @@ $('ymSearch').oninput=renderYM;renderYM();
         out.push({url:b+'?server=netease&type=url&id='+known[0],name:name.split(' - ')[0],artist:known[1],via:'Meting备用接口'});
       });
       out.push({gdId:known[0],name:name.split(' - ')[0],artist:known[1],via:'GD音乐台'});
-      var qqKnown=await qqCandidates(name);return out.concat(qqKnown);
+      var qqKnown=await qqCandidates(name+' - '+known[1]);return out.concat(qqKnown);
     }
     var x=await xzSearch(name);if(x)out.push(x);
     var m=await metingSearch(name);if(m)out.push(m);
@@ -1655,7 +1660,7 @@ $('ymSearch').oninput=renderYM;renderYM();
     try{getCandidates(order[(cur+1)%order.length].n)}catch(e){}
   }
   async function playCurrent(){
-    show();
+    var myRun=++playSeq;show();
     if(isLocal()){
       var t=localTracks[localCur];
       if(audio.dataset.song!=='local:'+t.id){
@@ -1669,18 +1674,22 @@ $('ymSearch').oninput=renderYM;renderYM();
     }
     if(audio.src&&audio.dataset.song===order[cur].n&&!audio.paused){setPlaying(true);prefetchNext();return}
     if(audio.src&&audio.dataset.song===order[cur].n){try{await audio.play();setPlaying(true);prefetchNext();return}catch(e){if(e&&e.name==='NotAllowedError'){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。';return}}}
+    if(myRun!==playSeq)return;
     statusEl.textContent='正在找《'+order[cur].n+'》原曲…';playBtn.textContent='⏳ 查找中';
     var cands=await getCandidates(order[cur].n);
+    if(myRun!==playSeq)return;
     for(var i=0;i<cands.length;i++){
       var song=cands[i];
-      if(song.jjId&&!song.url){statusEl.textContent='正在用江江音源找《'+song.name+'》…';song.url=await jjUrl(song.jjId);if(!song.url)continue}
-      if(song.gdId&&!song.url){statusEl.textContent='备用接口也慢，正在用GD音乐台找《'+song.name+'》…';song.url=await gdUrl(song.gdId);if(!song.url)continue}
+      if(song.jjId&&!song.url){statusEl.textContent='正在用江江音源找《'+song.name+'》…';song.url=await jjUrl(song.jjId);if(myRun!==playSeq)return;if(!song.url)continue}
+      if(song.gdId&&!song.url){statusEl.textContent='备用接口也慢，正在用GD音乐台找《'+song.name+'》…';song.url=await gdUrl(song.gdId);if(myRun!==playSeq)return;if(!song.url)continue}
       audio.src=song.url;audio.dataset.song=order[cur].n;
       var _dur=await waitDuration(audio,10000);
+      if(myRun!==playSeq)return;
       if(isFinite(_dur)&&_dur>0&&_dur<60){audio.pause();audio.removeAttribute('src');delete audio.dataset.song;continue}
       try{
         await Promise.race([audio.play(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},song.timeoutMs||20000)})]);
-        setPlaying(true);statusEl.textContent='正在播放原曲《'+song.name+'》- '+song.artist+'（'+song.via+'）';prefetchNext();return;
+        if(myRun!==playSeq){audio.pause();return}
+        setPlaying(true);statusEl.textContent='正在播放原曲《'+order[cur].n+'》- '+song.artist+'（'+song.via+'）';prefetchNext();return;
       }catch(e){
         if(e&&e.name==='NotAllowedError'){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。';return}
         audio.pause();audio.removeAttribute('src');delete audio.dataset.song;
@@ -1709,21 +1718,25 @@ $('ymSearch').oninput=renderYM;renderYM();
   document.getElementById('mPrev').onclick=function(e){e.stopPropagation();prev()};
   document.getElementById('mNext').onclick=function(e){e.stopPropagation();next(false)};
   async function searchAndPlay(){
+    var myRun=++playSeq;
     var inp=document.getElementById('mSearchInput');if(!inp)return;
     var q=inp.value.trim();if(!q){statusEl.textContent='先输入歌名再搜哦';return}
     var qi=order.findIndex(function(x){return x.n===q||x.n.indexOf(q)===0||q.indexOf(x.n)===0});
     if(qi>=0){cur=qi;show();playCurrent();return}
     playBtn.textContent='⏳ 查找中';statusEl.textContent='正在找《'+q+'》原曲…';
     var cands=await getCandidates(q);
+    if(myRun!==playSeq)return;
     for(var i=0;i<cands.length;i++){
       var song=cands[i];
-      if(song.jjId&&!song.url){song.url=await jjUrl(song.jjId);if(!song.url)continue}
-      if(song.gdId&&!song.url){song.url=await gdUrl(song.gdId);if(!song.url)continue}
+      if(song.jjId&&!song.url){song.url=await jjUrl(song.jjId);if(myRun!==playSeq)return;if(!song.url)continue}
+      if(song.gdId&&!song.url){song.url=await gdUrl(song.gdId);if(myRun!==playSeq)return;if(!song.url)continue}
       audio.src=song.url;audio.dataset.song='search:'+q;
       var _dur=await waitDuration(audio,10000);
+      if(myRun!==playSeq)return;
       if(isFinite(_dur)&&_dur>0&&_dur<60){audio.pause();audio.removeAttribute('src');delete audio.dataset.song;continue}
       try{
         await Promise.race([audio.play(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},song.timeoutMs||20000)})]);
+        if(myRun!==playSeq){audio.pause();return}
         setPlaying(true);info.textContent='搜到的歌：《'+song.name+'》'+(song.artist?' - '+song.artist:'');statusEl.textContent='正在播放原曲《'+song.name+'》- '+song.artist+'（'+song.via+'）';return;
       }catch(e){
         if(e&&e.name==='NotAllowedError'){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。';return}
@@ -2071,7 +2084,9 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
 
   async function uploadBackground(file) {
     var uploaded = await uploadFile(file);
-    await saveConfig('background', JSON.stringify({ mode: 'custom', url: uploaded.url }));
+    // 背景配置只写本地,不再往后端 SiteConfig 写 background(后端值会覆盖前端壁纸)
+    try { localStorage.setItem('chuan_bg', JSON.stringify({ mode: 'custom', url: uploaded.url })); } catch (e) {}
+    if (window.applyBg) window.applyBg();
     return uploaded.url;
   }
 
@@ -2105,10 +2120,8 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
         var rn=remote.notice;if(rn.indexOf('只有完整功能区')<0)rn=rn+'只有完整功能区（AI聚合比价、超级薅羊毛空间）需要注册才能使用，其他功能不用注册、直接使用。';
         if (p) p.textContent = rn;
       }
-      if (remote.background) {
-        try { localStorage.setItem('chuan_bg', remote.background); } catch (e) {}
-        if (window.applyBg) window.applyBg();
-      }
+      // 背景只留前端一个来源(壁纸接口+本地模式):后端 SiteConfig.background 不再覆盖本地,
+      // 否则加载后显示和保存的都是后端配的那张,不是前端当前显示的那张。
       if (remote.tools) {
         try { localStorage.setItem('chuan_tools', remote.tools); } catch (e) {}
       }
@@ -2424,6 +2437,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
 .cat .card .ico{border-radius:16px!important}
 /* Bento + 状态卡 */
 #bento{margin:28px auto 0;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;text-align:left}
+#bentoHome{margin:28px auto 0;display:grid;grid-template-columns:1fr;gap:14px;text-align:left}
 .bento-card{border-radius:26px;padding:20px;position:relative;overflow:hidden;color:#fff;
  background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.25);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 32px rgba(0,0,0,.20);text-shadow:0 1px 8px rgba(0,0,0,.55)}
@@ -2485,26 +2499,38 @@ document.querySelectorAll('.card .ico').forEach(function(el){
 });
 /* Bento / 状态卡 / 壁纸取色 */
 var wrap=document.querySelector('.wrap'),wenan=$('wenanSection');
+// 状态卡做成可复用的片段：主页文案区上面一张，我的 Tab 顶上一张，两张内容同步更新
+var statusCardHtml='<div class="bento-card"><h3 class="st-title">✨ 你的状态</h3><div class="bento-big st-clock">--:--</div><div class="bento-sub st-date"></div><div class="bento-sub st-login"></div><div class="bento-sub st-fx"></div><div class="bento-sub"><span class="status-dot"></span><span class="st-net">在线</span> · <span class="st-battery">电量读取中</span></div></div>';
 if(wrap&&wenan&&!$('bento')){
  var b=document.createElement('section');b.id='bento';b.setAttribute('aria-label','状态与快捷入口');
- b.innerHTML='<div class="bento-card"><h3 id="statusTitle">✨ 你的状态</h3><div class="bento-big" id="bentoClock">--:--</div><div class="bento-sub" id="bentoDate"></div><div class="bento-sub" id="loginStatus"></div><div class="bento-sub" id="fxStatus"></div><div class="bento-sub"><span class="status-dot"></span><span id="bentoNet">在线</span> · <span id="bentoBattery">电量读取中</span></div></div>'
+ b.innerHTML=statusCardHtml
  +'<div class="bento-card"><h3>🎨 壁纸取色</h3><div class="bento-sub" id="paletteMsg">自动跟随当前壁纸，也可以点色块换氛围。</div><div class="swatch-row">'
  +[['#7dd3fc','#a78bfa'],['#f9a8d4','#fda4af'],['#86efac','#5eead4'],['#fde68a','#fca5a5'],['#c4b5fd','#93c5fd']].map(function(c){return '<button class="swatch" aria-label="换氛围色" data-a="'+c[0]+'" data-b="'+c[1]+'" style="background:linear-gradient(145deg,'+c[0]+','+c[1]+')"></button>'}).join('')
  +'</div><div class="bento-actions"><button id="bentoWall">换一张壁纸</button></div></div>'
  +'<div class="bento-card"><h3>⌘ 快捷入口</h3><div class="bento-sub">Ctrl / ⌘ + K 搜全部工具，也可以点下面打开。</div><div class="bento-actions"><button id="bentoCmd">打开命令面板</button><button id="bentoMusic">音乐小球</button><button id="bentoTop">回到顶部</button></div></div>';
- var slot=document.getElementById('meStatusSlot');if(slot)slot.appendChild(b);else wenan.parentNode.insertBefore(b,wenan);
+ var slot=document.getElementById('meStatusSlot');
+ if(slot){slot.appendChild(b);
+  // 主页文案区上面再放一张状态卡（我的 Tab 那张留着不动）
+  if(!$('bentoHome')){var hb=document.createElement('section');hb.id='bentoHome';hb.setAttribute('aria-label','你的状态');hb.innerHTML=statusCardHtml;wenan.parentNode.insertBefore(hb,wenan);}
+ }else wenan.parentNode.insertBefore(b,wenan);
 }
 function tick(){
- var d=new Date(),c=$('bentoClock'),dt=$('bentoDate');if(!c)return;
- c.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ var d=new Date();
+ var clocks=document.querySelectorAll('.st-clock');if(!clocks.length)return;
+ var tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
  var h=d.getHours(),g=h<6?'夜深了，慢慢来':h<12?'早上好，今天也热爱生活':h<18?'下午好，愿你顺顺利利':'晚上好，辛苦啦';
-  dt.textContent=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];
-  var fx=$('fxStatus');if(fx&&window.ChuanFxLabel)fx.textContent='特效：'+window.ChuanFxLabel+' · 每次进来换一种';
-  var who=localStorage.getItem('chuan_member_name')||'';var st=$('statusTitle');if(st)st.textContent=who?('✨ '+who+'的状态'):'✨ 你的状态';var lg=$('loginStatus');if(lg)lg.textContent=who?('已登录：'+who+' · 在线'):'';
- var net=$('bentoNet');if(net)net.textContent=navigator.onLine?('在线'+(navigator.connection&&navigator.connection.effectiveType?' · '+navigator.connection.effectiveType.toUpperCase():'')):'离线';
+ var dt=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];
+ var who=localStorage.getItem('chuan_member_name')||'';
+ var net=navigator.onLine?('在线'+(navigator.connection&&navigator.connection.effectiveType?' · '+navigator.connection.effectiveType.toUpperCase():'')):'离线';
+ clocks.forEach(function(c){c.textContent=tm});
+ document.querySelectorAll('.st-date').forEach(function(e){e.textContent=dt});
+ document.querySelectorAll('.st-title').forEach(function(e){e.textContent=who?('✨ '+who+'的状态'):'✨ 你的状态'});
+ document.querySelectorAll('.st-login').forEach(function(e){e.textContent=who?('已登录：'+who+' · 在线'):''});
+ if(window.ChuanFxLabel)document.querySelectorAll('.st-fx').forEach(function(e){e.textContent='特效：'+window.ChuanFxLabel+' · 每次进来换一种'});
+ document.querySelectorAll('.st-net').forEach(function(e){e.textContent=net});
 }
 tick();setInterval(tick,10000);addEventListener('online',tick);addEventListener('offline',tick);
-if(navigator.getBattery)navigator.getBattery().then(function(bt){function show(){var el=$('bentoBattery');if(el)el.textContent='电量 '+Math.round(bt.level*100)+'%'+(bt.charging?' · 充电中':'')}show();bt.addEventListener('levelchange',show);bt.addEventListener('chargingchange',show)}).catch(function(){var el=$('bentoBattery');if(el)el.textContent='本站运行中'});
+if(navigator.getBattery)navigator.getBattery().then(function(bt){function show(){document.querySelectorAll('.st-battery').forEach(function(el){el.textContent='电量 '+Math.round(bt.level*100)+'%'+(bt.charging?' · 充电中':'')})}show();bt.addEventListener('levelchange',show);bt.addEventListener('chargingchange',show)}).catch(function(){document.querySelectorAll('.st-battery').forEach(function(el){el.textContent='本站运行中'})});
 function setAccent(a,b,msg){document.documentElement.style.setProperty('--accent',a);document.documentElement.style.setProperty('--accent2',b);var m=$('paletteMsg');if(m&&msg)m.textContent=msg;try{localStorage.setItem('chuan_accent',JSON.stringify([a,b]))}catch(e){}}
 try{var savedAccent=JSON.parse(localStorage.getItem('chuan_accent')||'null');if(savedAccent)setAccent(savedAccent[0],savedAccent[1])}catch(e){}
 document.querySelectorAll('.swatch').forEach(function(s){s.onclick=function(){setAccent(s.dataset.a,s.dataset.b,'氛围色换好啦，液态玻璃还在哦。')}});
