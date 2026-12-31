@@ -424,16 +424,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .tab-page{flex:0 0 100%;min-width:0;align-self:flex-start}
 .tab-page h2{font-size:20px;margin:0 0 4px}
 .tab-nav{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:4px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.24));border-top:1px solid rgba(255,255,255,.55);box-shadow:0 -8px 28px rgba(0,0,0,.18);transition:opacity .25s ease,transform .25s ease}
-.tab-pill{position:absolute;left:0;top:0;width:130px;height:130px;pointer-events:none;z-index:0;transition:transform .38s cubic-bezier(.32,.72,.28,1)}
-.tab-pill .lens{display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 3px 10px rgba(255,255,255,.35),inset 0 -6px 14px rgba(15,23,42,.12),0 10px 28px rgba(15,23,42,.22);backdrop-filter:blur(10px) brightness(.82) saturate(1.25);-webkit-backdrop-filter:blur(10px) brightness(.82) saturate(1.25);transition:transform .38s cubic-bezier(.32,.72,.28,1)}
-.tab-pill.lens-moving .lens{transform:scaleX(1.35) scaleY(.78)}
+.tab-pill{position:absolute;left:0;top:0;pointer-events:none;z-index:0;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.30));border:1px solid rgba(255,255,255,.65);box-shadow:0 6px 18px rgba(15,23,42,.14),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .38s cubic-bezier(.32,.72,.28,1),width .38s cubic-bezier(.32,.72,.28,1),height .38s cubic-bezier(.32,.72,.28,1)}
 html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) #snowBtn,html:not(.ui-ready) #rainBtn,html:not(.ui-ready) #sakuraBtn,html:not(.ui-ready) #music{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #tabNav,#backendBtn,#snowBtn,#rainBtn,#sakuraBtn,#music{transition:opacity .45s ease,visibility .45s ease}
 .tab-nav button{flex:1;border:1px solid transparent;background:transparent;color:rgba(15,23,42,.66);border-radius:16px;padding:8px 2px 7px;cursor:pointer;font-size:12px;line-height:1.35;position:relative;z-index:1;transition:opacity .25s ease}
 .tab-nav.swiping button{opacity:0;pointer-events:none}
 .tab-nav button .ti{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 auto 3px;border-radius:10px;color:#fff;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 14px rgba(0,0,0,.28);transition:transform .38s cubic-bezier(.32,.72,.28,1),opacity .38s ease}
 .tab-nav button:not(.on) .ti{opacity:.72}
-.tab-nav button.on .ti{transform:translateY(-2px) scale(1.5);opacity:1}
+.tab-nav button.on .ti{transform:translateY(-2px);opacity:1}
 .tab-nav button .ti::before{content:"";position:absolute;inset:2px 2px 52% 2px;border-radius:8px 8px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06))}
 .tab-nav button .ti svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tab-nav button.on{background:transparent;border-color:transparent;color:#0f172a;font-weight:700}
@@ -580,12 +578,11 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
 
   
   <section class="wenan-card reveal" id="wenanSection"><h2><span class="h2-chip" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 .8-9.93A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 18v2M12 18v2M16 18v2"/></svg></span>今日文案</h2><div class="wenan-text" id="wenanText"></div><div class="wenan-meta" id="wenanMeta"></div><div class="wenan-btns"><button class="ghost" id="wenanCopy">复制</button><button class="ghost" id="wenanFav">收藏</button><a class="ghost" href="wenan/">文案空间 →</a></div><div class="wenan-meta" id="wenanMsg" style="margin-top:10px"></div></section>
+<section class="wenan-card reveal" id="wenanFavSection"><h2><span class="h2-chip" style="background:linear-gradient(145deg,#f472b6,#db2777)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>文案收藏 <span id="wenanFavCount" style="font-size:13px;opacity:.75"></span></h2><div class="wenan-meta">喜欢的句子都收在这里</div><div id="wenanFavList"></div><div class="wenan-meta" id="wenanFavEmpty" style="display:none">还没有收藏的文案，看到喜欢的点收藏</div></section>
 <!-- 川的完整功能区：AI聚合比价 / 超级薅羊毛（需注册） -->
 <style>
-#fullModules{margin:22px 0}
 .fm-glass{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.2);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:none;-webkit-backdrop-filter:none;padding:28px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
 .fm-head{display:flex;align-items:center;gap:10px}.fm-head h2{flex:1}
-#fullModules.fm-collapsed .fm-sub,#fullModules.fm-collapsed .fm-auth,#fullModules.fm-collapsed .fm-tabs,#fullModules.fm-collapsed .fm-lock{display:none}
 .fm-glass h2{margin:0 0 6px;font-size:24px}
 .fm-sub{opacity:.75;font-size:13px;margin-bottom:14px}
 .fm-auth{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -627,62 +624,38 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
 .fm-msg{font-size:13px;min-height:20px;color:#b45309}
 @media(max-width:600px){.fm-floors{grid-template-columns:repeat(2,1fr)}}
 </style>
-<section id="fullModules" class="fm-glass reveal fm-collapsed">
-  <div class="fm-head"><h2><span class="h2-chip" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>完整功能区</h2><button class="fm-btn" id="fmToggle">展开 ▾</button></div>
-  <div class="fm-sub">AI聚合比价 · 超级薅羊毛空间 —— 这两个完整功能注册后使用，其他功能直接用。</div>
-  <div class="fm-auth">
-    <span id="fmAuthStatus">未登录</span>
-    <span id="fmWeather" class="fm-tag">正在定位天气…</span>
-    <button class="fm-btn" id="fmOpenRegister">注册</button>
-    <button class="fm-btn" id="fmOpenLogin">登录</button>
-    <button class="fm-btn" id="fmLogout" style="display:none">退出登录</button>
+<!-- AI聚合比价弹窗：完整功能区已删，比价做成自建站里的一张卡，点卡打开这个弹窗 -->
+<div id="bjModal" style="display:none;position:fixed;inset:0;z-index:1006;background:rgba(3,6,12,.62);overflow:auto;padding:18px">
+  <div class="fm-glass" style="max-width:680px;margin:30px auto;padding:22px">
+    <div class="fm-head"><h2><span class="h2-chip" style="background:linear-gradient(145deg,#f59e0b,#d97706)"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></span>AI聚合比价</h2><button class="fm-btn" id="bjClose" type="button">关闭</button></div>
+    <div class="fm-stats" id="bjStats"></div>
+    <div class="fm-row"><input class="fm-input" id="bjSearch" placeholder="搜索商品名，如 GPT Plus、Claude…"><select class="fm-select" id="bjSort" style="flex:0 1 180px"><option value="price">价格低到高</option><option value="priceDesc">价格高到低</option><option value="stock">库存多优先</option><option value="diff">比官方省最多</option></select></div>
+    <div class="fm-row" id="bjChips"></div>
+    <div class="fm-sub" id="bjCount"></div>
+    <div class="fm-grid" id="bjGrid"></div>
+    <div id="bjCompare" style="margin-top:16px"></div>
+    <div class="fm-sub" style="margin-top:12px">只做信息聚合，价格为快照示例，购买请前往原站确认；本站不下单。</div>
   </div>
-  <div class="fm-tabs">
-    <button class="fm-btn on" data-fmtab="bijia">AI聚合比价</button>
-    <button class="fm-btn" data-fmtab="yangmao">超级薅羊毛</button>
-  </div>
-  <div class="fm-lock fm-locked" id="fmLock">
-    <div class="fm-body">
-      <!-- AI聚合比价 -->
-      <div class="fm-pane on" id="fm-bijia">
-        <div class="fm-stats" id="bjStats"></div>
-        <div class="fm-row"><input class="fm-input" id="bjSearch" placeholder="搜索商品名，如 GPT Plus、Claude…"><select class="fm-select" id="bjSort" style="flex:0 1 180px"><option value="price">价格低到高</option><option value="priceDesc">价格高到低</option><option value="stock">库存多优先</option><option value="diff">比官方省最多</option></select></div>
-        <div class="fm-row" id="bjChips"></div>
-        <div class="fm-sub" id="bjCount"></div>
-        <div class="fm-grid" id="bjGrid"></div>
-        <div id="bjCompare" style="margin-top:16px"></div>
-        <div class="fm-sub" style="margin-top:12px">只做信息聚合，价格为快照示例，购买请前往原站确认；本站不下单。</div>
-      </div>
-
-      <div class="fm-pane" id="fm-yangmao">
-        <div class="fm-floors" id="ymFloors"></div>
-        <div class="fm-row"><input class="fm-input" id="ymSearch" placeholder="搜索红包、外卖券、免费活动…"></div>
-        <div class="fm-row" id="ymChips"></div>
-        <div class="fm-grid" id="ymGrid"></div>
-        <div class="fm-sub" style="margin-top:12px">每天 09:20 搜集、09:30 推送；口令类以卡包到账为准，领前看清截止时间。</div>
-      </div>
-
-  </div>
-</section>
+</div>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
 function onReady(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
 var cfg=window.CHUAN_BACKEND||{};
-function api(path,opts){opts=opts||{};cfg=window.CHUAN_BACKEND||cfg;var headers={'X-Parse-Application-Id':cfg.appId||'','X-Parse-Javascript-Key':cfg.jsKey||'','Content-Type':'application/json'};var tk=localStorage.getItem('chuan_member_token');if(tk)headers['X-Parse-Session-Token']=tk;return fetch((cfg.serverURL||'https://parseapi.back4app.com')+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'请求失败');return d})})}
-function setAuthUI(){var u=localStorage.getItem('chuan_member_name');$('fmAuthStatus').textContent=u?('已登录：'+u):'未登录';$('fmLogout').style.display=u?'':'none';$('fmOpenRegister').style.display=u?'none':'';$('fmOpenLogin').style.display=u?'none':'';$('fmLock').classList.toggle('fm-locked',!u)}
-if(localStorage.getItem('chuan_member_token')){api('/users/me').then(function(d){localStorage.setItem('chuan_member_name',d.username||d.email||'');try{localStorage.setItem('chuan_member_id',d.objectId||'')}catch(e){}setAuthUI()}).catch(function(e){var m=(e&&e.message)||'';if(/209|invalid session/i.test(m)){localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');}setAuthUI()})}
+var sessionExpiredMsg='';
+function clearSession(){try{localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');localStorage.removeItem('chuan_member_id')}catch(e){}setAuthUI();if(window.tick)window.tick()}
+function api(path,opts){opts=opts||{};cfg=window.CHUAN_BACKEND||cfg;var headers={'X-Parse-Application-Id':cfg.appId||'','X-Parse-Javascript-Key':cfg.jsKey||'','Content-Type':'application/json'};var tk=localStorage.getItem('chuan_member_token');if(tk)headers['X-Parse-Session-Token']=tk;return fetch((cfg.serverURL||'https://parseapi.back4app.com')+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){return r.json().then(function(d){if(!r.ok){var em=(d&&d.error)||'请求失败';var er=new Error(em);er.code=d&&d.code;if(er.code===209||/invalid session/i.test(em)){clearSession();sessionExpiredMsg='登录已过期，请重新登录'}throw er}return d})})}
+function setAuthUI(){var u=localStorage.getItem('chuan_member_name');var s=$('fmAuthStatus');if(s)s.textContent=u?('已登录：'+u):'未登录';var lo=$('fmLogout');if(lo)lo.style.display=u?'':'none';var rg=$('fmOpenRegister');if(rg)rg.style.display=u?'none':'';var lg=$('fmOpenLogin');if(lg)lg.style.display=u?'none':'';var lk=$('fmLock');if(lk)lk.classList.toggle('fm-locked',!u)}
+if(localStorage.getItem('chuan_member_token')){api('/users/me').then(function(d){localStorage.setItem('chuan_member_name',d.displayName||d.username||d.email||'');try{localStorage.setItem('chuan_member_id',d.objectId||'')}catch(e){}setAuthUI()}).catch(function(e){var m=(e&&e.message)||'';if(/209|invalid session/i.test(m)){localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');localStorage.removeItem('chuan_member_id');}setAuthUI()})}
 setAuthUI();
 (function(){var w=document.getElementById('fmWeather');if(!w)return;var WM={0:'晴',1:'晴转多云',2:'多云',3:'阴',45:'雾',48:'雾凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'冻毛毛雨',57:'冻毛毛雨',61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'冻雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'阵雨',81:'阵雨',82:'暴雨',85:'阵雪',86:'阵雪',95:'雷阵雨',96:'雷阵雨伴冰雹',99:'雷阵雨伴冰雹'};function show(d){if(!d||d.latitude==null)return Promise.reject(new Error('no geo'));return fetch('https://api.open-meteo.com/v1/forecast?latitude='+d.latitude+'&longitude='+d.longitude+'&current=temperature_2m,weather_code&timezone=auto').then(function(r){return r.json()}).then(function(m){var c=m.current||{};w.textContent='📍 '+(d.city?d.city+' · ':'')+(WM[c.weather_code]||'天气')+' '+c.temperature_2m+'°C'})}fetch('https://ipapi.co/json/').then(function(r){return r.json()}).then(show).catch(function(){return fetch('https://api.ip.sb/geoip').then(function(r){return r.json()}).then(show)}).catch(function(){w.textContent='天气暂不可用'})})();
 var mode='register';
-function openAuth(m){mode=m;$('fmAuthTitle').textContent=m==='register'?'注册':'登录';$('fmCodeRow').style.display=m==='register'?'':'none';$('fmAuthSubmit').textContent=m==='register'?'注册并登录':'登录';$('fmPasswordLabel').textContent=m==='register'?'设置你的密码':'你的密码';$('fmPassword').placeholder=m==='register'?'自己设置密码（至少6位）':'填写你的密码';$('fmPassword').autocomplete=m==='register'?'new-password':'current-password';$('fmAuthMsg').textContent='';$('fmAuthModal').classList.add('on')}
+function openAuth(m){mode=m;$('fmAuthTitle').textContent=m==='register'?'注册':'登录';$('fmCodeRow').style.display=m==='register'?'':'none';$('fmAuthSubmit').textContent=m==='register'?'注册并登录':'登录';$('fmPasswordLabel').textContent=m==='register'?'设置你的密码':'你的密码';$('fmPassword').placeholder=m==='register'?'自己设置密码（至少6位）':'填写你的密码';$('fmPassword').autocomplete=m==='register'?'new-password':'current-password';$('fmAuthMsg').textContent=(m==='login'&&sessionExpiredMsg)?sessionExpiredMsg:'';sessionExpiredMsg='';$('fmAuthModal').classList.add('on')}
 window.chuanMemberApi=api;window.chuanOpenAuth=openAuth;
-$('fmOpenRegister').onclick=function(){openAuth('register')};
-(function(){var sec=$('fullModules'),btn=$('fmToggle');if(!sec||!btn)return;function apply(open){sec.classList.toggle('fm-collapsed',!open);btn.textContent=open?'收起 ▴':'展开 ▾';try{localStorage.setItem('chuan_fm_open',open?'1':'0')}catch(e){}}var saved=null;try{saved=localStorage.getItem('chuan_fm_open')}catch(e){}apply(saved==='1');btn.onclick=function(){apply(sec.classList.contains('fm-collapsed'))}})();
-$('fmOpenLogin').onclick=function(){openAuth('login')};
+var _fr=$('fmOpenRegister');if(_fr)_fr.onclick=function(){openAuth('register')};
+var _fl=$('fmOpenLogin');if(_fl)_fl.onclick=function(){openAuth('login')};
 onReady(function(){var c=$('fmAuthClose');if(c)c.onclick=function(){$('fmAuthModal').classList.remove('on')}});
-$('fmLock').addEventListener('click',function(e){if(localStorage.getItem('chuan_member_name'))return;var b=e.target.closest?e.target.closest('.fm-body'):null;if(!b)return;e.preventDefault();e.stopPropagation();openAuth('login');$('fmAuthMsg').textContent='登录后才能用完整功能哦';},true);
-$('fmLogout').onclick=function(){localStorage.removeItem('chuan_member_token');localStorage.removeItem('chuan_member_name');localStorage.removeItem('chuan_member_id');setAuthUI()};
+var _fo=$('fmLogout');if(_fo)_fo.onclick=function(){clearSession()};
 var codeTimer=null;
 onReady(function(){var _sc=$('fmSendCode');if(!_sc)return;_sc.onclick=function(){
   var email=$('fmEmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('fmAuthMsg').textContent='先填正确的邮箱哦';return}
@@ -706,7 +679,7 @@ onReady(function(){var _sa=$('fmAuthSubmit');if(!_sa)return;_sa.onclick=function
     t.textContent=msg;t.classList.add('on');
     setTimeout(function(){t.classList.remove('on')},1500);
   }
-  var done=function(d){localStorage.setItem('chuan_member_token',d.sessionToken);localStorage.setItem('chuan_member_name',d.username||email);$('fmAuthModal').classList.remove('on');setAuthUI();showLoginToast(mode==='login'?'登录成功':'注册成功');};
+  var done=function(d){localStorage.setItem('chuan_member_token',d.sessionToken);localStorage.setItem('chuan_member_name',d.displayName||d.username||email);$('fmAuthModal').classList.remove('on');setAuthUI();showLoginToast(mode==='login'?'登录成功':'注册成功');if(!d.displayName){api('/users/me').then(function(m){var n=m.displayName||m.username||m.email||'';if(n){localStorage.setItem('chuan_member_name',n);setAuthUI()}}).catch(function(){})}};
   btn.disabled=true;btn.textContent=mode==='login'?'登录中…':'注册中…';
   if(mode==='login'){api('/login',{method:'POST',body:{username:email,password:pwd}}).then(done).catch(function(e){btn.disabled=false;btn.textContent=origText;$('fmAuthMsg').textContent=authErrMsg(e)});return}
   var code=$('fmCode').value.trim();if(!/^\d{6}$/.test(code)){btn.disabled=false;btn.textContent=origText;$('fmAuthMsg').textContent='填一下邮箱里的6位验证码';return}
@@ -715,7 +688,6 @@ onReady(function(){var _sa=$('fmAuthSubmit');if(!_sa)return;_sa.onclick=function
   }).then(done).catch(function(e){btn.disabled=false;btn.textContent=origText;$('fmAuthMsg').textContent='注册失败：'+e.message});
 };});
 /* tabs */
-document.querySelectorAll('[data-fmtab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-fmtab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.fm-pane').forEach(function(p){p.classList.remove('on')});$('fm-'+b.dataset.fmtab).classList.add('on')}});
 /* ===== AI聚合比价 ===== */
 var BJ=[
  {t:'ChatGPT Plus 代充',c:'GPT Plus',p:98,o:145,s:1204,shop:'云福寄售',src:'直抓'},
@@ -748,35 +720,23 @@ function renderBJ(){
 }
 function renderCmp(){$('bjCompare').innerHTML=bjCmp.length?'<div class="fm-card"><h3>对比（最多3个）</h3>'+bjCmp.map(function(i){var x=BJ[i];return '<p>'+x.t+'：¥'+x.p+' · 有货'+x.s+' · '+x.shop+'</p>'}).join('')+'<button class="fm-btn" onclick="this.parentNode.remove()">清空对比</button></div>':''}
 $('bjSearch').oninput=renderBJ;$('bjSort').onchange=renderBJ;renderBJ();
-/* ===== 超级薅羊毛 ===== */
-var YM=[
- {t:'支付宝消费券',c:'红包',d:'官方活动，定位符合才能领',code:'支付宝搜消费券'},
- {t:'云闪付满减券',c:'红包',d:'满额立减，以卡包到账为准',code:'云闪付领券中心'},
- {t:'美团外卖红包',c:'外卖券',d:'每日可领，金额随机',code:'美团外卖红包'},
- {t:'饿了么吃货卡',c:'外卖券',d:'看清有效期再用',code:'饿了么吃货卡'},
- {t:'免费AI额度',c:'免费活动',d:'新用户免费额度，不绑卡',code:'官方活动页领取'},
- {t:'视频会员免费领',c:'免费活动',d:'运营商/银行活动，防自动续费',code:'活动页领取后关续费'}
-];
-var ymCat='全部',ymDone=JSON.parse(localStorage.getItem('ym_done')||'[]');
-$('ymFloors').innerHTML=Array.from({length:10},function(_,i){return '<div class="fm-floor">🏢 '+(10-i)+'层<br>'+['指挥层','红包','外卖','AI额度','会员','出行','购物','游戏','本地','巡视'][i]+'</div>'}).join('');
-var ymCats=['全部','红包','外卖券','免费活动'];
-$('ymChips').innerHTML=ymCats.map(function(c){return '<button class="fm-chip'+(c===ymCat?' on':'')+'" data-ymcat="'+c+'">'+c+'</button>'}).join('');
-document.querySelectorAll('[data-ymcat]').forEach(function(b){b.onclick=function(){ymCat=b.dataset.ymcat;document.querySelectorAll('[data-ymcat]').forEach(function(x){x.classList.toggle('on',x===b)});renderYM()}});
-function renderYM(){var q=$('ymSearch').value.trim();var list=YM.filter(function(x){return (ymCat==='全部'||x.c===ymCat)&&(!q||x.t.includes(q))});
- $('ymGrid').innerHTML=list.map(function(x){var i=YM.indexOf(x);return '<div class="fm-card"><span class="fm-tag">'+x.c+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p><p>口令：<b>'+x.code+'</b></p><button class="fm-btn" data-copy="'+x.code+'">复制口令</button> <button class="fm-btn" data-done="'+i+'">'+(ymDone.includes(i)?'✅ 已领':'标记已领')+'</button></div>'}).join('')||'<p>没找到。</p>';
- document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制'}});
- document.querySelectorAll('[data-done]').forEach(function(b){b.onclick=function(){var i=+b.dataset.done;ymDone=ymDone.includes(i)?ymDone.filter(function(x){return x!==i}):ymDone.concat(i);localStorage.setItem('ym_done',JSON.stringify(ymDone));renderYM()}});
-}
-$('ymSearch').oninput=renderYM;renderYM();
+/* 比价弹窗：自建站里的卡片点开，关闭按钮/点空白处关掉 */
+function openBjModal(){var m=$('bjModal');if(m){m.style.display='block';renderBJ()}}
+function closeBjModal(){var m=$('bjModal');if(m)m.style.display='none'}
+onReady(function(){
+  var card=$('bjCard');if(card){card.addEventListener('click',openBjModal);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openBjModal()}})}
+  var c=$('bjClose');if(c)c.addEventListener('click',closeBjModal);
+  var m=$('bjModal');if(m)m.addEventListener('click',function(e){if(e.target===m)closeBjModal()});
+});
 })();
 </script>
 
   <div class="sec-label">自建站点</div>
   <div class="grid4">
-    <a class="card" href="./"><div class="ico" style="background:linear-gradient(145deg,#f472b6,#e11d48)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div><h3>川的个人网站</h3><p>我的小站 · 工具、文案、薅羊毛都在这</p></a>
     <a class="card" href="wenan/"><div class="ico" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div><h3>文案空间</h3><p>忧郁文青文案 · 每天更新最新 50 句</p></a>
     <a class="card" href="yangmao/"><div class="ico" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg></div><h3>超级薅羊毛</h3><p>红包、外卖券、免费活动 · 每天 09:30 推送</p></a>
     <a class="card" href="qingbao/"><div class="ico" style="background:linear-gradient(145deg,#34d399,#059669)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>全球情报站</h3><p>3D 地球看全球动态，点选看信息卡 · 公开版</p></a>
+    <div class="card" role="button" tabindex="0" id="bjCard" style="cursor:pointer"><div class="ico" style="background:linear-gradient(145deg,#f59e0b,#d97706)"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div><h3>AI聚合比价</h3><p>ChatGPT、Claude、Gemini 比价 · 哪个便宜一目了然</p></div>
   </div>
 
   <div class="sec-label">实用网站</div>
@@ -967,7 +927,6 @@ $('ymSearch').oninput=renderYM;renderYM();
         <div id="meCard" style="display:none">
           <div class="me-head"><span class="me-avatar" id="meAvatar" title="点一下换头像" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div><div class="me-name" id="meName"></div><div class="me-bio" id="meBio"></div><div class="me-user" id="meUser"></div></div></div>
           <div class="me-tip">点一下头像就能换头像 <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <input class="gb-input" id="meAvatarUrl" type="text" placeholder="或填图片链接（https://…）">
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
             <button class="gb-btn" id="meAvatarUploadBtn" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> 从相册选一张</button>
           </div>
@@ -1026,9 +985,9 @@ $('ymSearch').oninput=renderYM;renderYM();
     pushUnique(Array.prototype.slice.call(document.images));
     pushUnique(Array.prototype.slice.call(document.querySelectorAll('link[rel="stylesheet"]')));
     pushUnique(Array.prototype.slice.call(document.querySelectorAll('script[src]')));
-    if(!resources.length){targetProgress=92;return}
+    if(!resources.length){targetProgress=99;return}
     var loadedCount=0,totalCount=resources.length+(document.fonts?1:0);
-    function updateTarget(){targetProgress=12+(loadedCount/totalCount)*80}
+    function updateTarget(){targetProgress=12+(loadedCount/totalCount)*87}
     function markLoaded(){loadedCount++;updateTarget()}
     resources.forEach(function(resource){
       var tag=resource.tagName;
@@ -1142,7 +1101,7 @@ $('ymSearch').oninput=renderYM;renderYM();
   var DEFAULT_NOTICE='欢迎来到我的小窝 ✨ 这次大更新：底部多了主页、交流、关于、我的 4 个导航，左右滑也能切换；交流里有漂流瓶和好友，捞到瓶子能加好友；关于里写了川的介绍；我的里能换头像、改名字；主页多了足迹地图，登录就能加自己的足迹。慢慢逛，热爱生活 ✨';
   function getNotice(){try{return localStorage.getItem('chuan_notice')||DEFAULT_NOTICE}catch(e){return DEFAULT_NOTICE}}
   function applyNotice(){
-    var t=getNotice();if(t.indexOf('只有完整功能区')<0)t=t+'只有完整功能区（AI聚合比价、超级薅羊毛空间）需要注册才能使用，其他功能不用注册、直接使用。';
+    var t=getNotice();
     var pp=document.getElementById('popupText');if(pp)pp.textContent=t;
     var ta=document.getElementById('noticeEdit');if(ta)ta.value=t;
   }
@@ -1520,7 +1479,7 @@ $('ymSearch').oninput=renderYM;renderYM();
   }
   function show(){updateCover();
     if(isLocal())info.textContent='我的音乐《'+cleanName(localTracks[localCur].name)+'》（你上传的 · 共'+localTracks.length+'首，第'+(localCur+1)+'首）';
-    else info.textContent=ds+' 忧郁歌单《'+order[cur].n+'》（共22首，第'+(cur+1)+'首）';
+    else info.textContent=ds+' 忧郁歌单《'+order[cur].n+'》（共'+order.length+'首，第'+(cur+1)+'首）';
   }
   show();
 
@@ -1717,6 +1676,52 @@ $('ymSearch').oninput=renderYM;renderYM();
     var g=await gdSearch(name);if(g)out.push(g);
     var qq=await qqCandidates(name);return out.concat(qq);
   }
+  // 曲库不写死 22 首：从网易云热歌榜（Meting 歌单接口）拉一个大曲库当池子，
+  // 每次进站和点“换一批”都在池子里随机打乱着播；拉不到就继续用 22 首兜底。
+  var POOL_ID='3778678';
+  var METING_MIRRORS=['https://api.injahow.cn/meting/','https://api.qijieya.cn/meting/','https://meting.liveling.top/api'];
+  var poolLoaded=false;
+  async function loadPool(){
+    if(poolLoaded)return;
+    var bad=/伴奏|翻唱|cover|live|dj|slowed|氛围|钢琴|纯音乐|karaoke/i;
+    var tracks=null;
+    for(var i=0;i<METING_MIRRORS.length;i++){
+      try{
+        var r=await fetchT(METING_MIRRORS[i]+'?server=netease&type=playlist&id='+POOL_ID,8000);
+        var arr=await r.json();
+        if(arr&&arr.length){tracks=arr;break}
+      }catch(e){}
+    }
+    if(!tracks||!tracks.length)return;
+    var seen={},pool=[];
+    tracks.forEach(function(t){
+      var name=(t&&(t.name||t.title)||'').trim();
+      if(!name||bad.test(name))return;
+      if(seen[name])return;seen[name]=1;
+      var artist=(t&&(t.artist||t.author)||'').trim();
+      var id='';
+      if(t&&t.id)id=String(t.id);
+      else{var m=((t&&(t.url||''))||'').match(/[?&]id=(\d+)/);if(m)id=m[1]}
+      pool.push({n:name,id:id,artist:artist});
+      if(id&&!hotIds[name])hotIds[name]=[id,artist];
+    });
+    hot.forEach(function(n){
+      if(seen[n])return;seen[n]=1;
+      var h=hotIds[n]||[];
+      pool.push({n:n,id:h[0]||'',artist:h[1]||''});
+    });
+    if(pool.length<=hot.length)return;
+    var playing=null;
+    if(audio&&audio.dataset&&audio.dataset.song&&audio.dataset.song.indexOf('search:')!==0&&audio.dataset.song.indexOf('local:')!==0)playing=audio.dataset.song;
+    else if(order&&order[cur])playing=order[cur].n;
+    order=pool;
+    shuffleOrder();
+    poolLoaded=true;
+    if(playing){var ni=order.findIndex(function(x){return x.n===playing});cur=ni>=0?ni:0}
+    else cur=0;
+    show();
+  }
+  loadPool();
   // 试听过滤：读一段音频的真实时长。VIP 歌在星之阁/江江可能只给 30 秒试听链接，
   // 实测：星之阁 VIP（我会等、如果爱忘了）返回的 mp3 恰好 30.0 秒、约 480KB；
   // 整首都在 3 分钟以上。时长 <60 秒就当试听跳过；读不到时长时不拦（不断网就播）。
@@ -1914,8 +1919,72 @@ var lw=document.getElementById('loadWenan');if(lw)lw.textContent='“'+cur.text+
 function show(w){cur=w;document.getElementById('wenanText').textContent='“'+w.text+'”';document.getElementById('wenanMeta').textContent=w.cat+' · '+w.source}
 show(pick());
 setInterval(function(){show(pick())},5000);
+/* ---------- 文案收藏模块（主页） ---------- */
+var FAV_KEY='chuan_wenan_fav',FAV_REMOVED_KEY='chuan_wenan_fav_removed';
+function favLocal(){try{return JSON.parse(localStorage.getItem(FAV_KEY)||'[]')}catch(e){return[]}}
+function favRemoved(){try{return JSON.parse(localStorage.getItem(FAV_REMOVED_KEY)||'[]')}catch(e){return[]}}
+function favEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function renderWenanFavs(items){
+  var list=document.getElementById('wenanFavList'),empty=document.getElementById('wenanFavEmpty'),count=document.getElementById('wenanFavCount');
+  if(!list)return;
+  if(count)count.textContent=items.length?('共 '+items.length+' 条'):'';
+  if(!items.length){list.innerHTML='';if(empty)empty.style.display='';return}
+  if(empty)empty.style.display='none';
+  list.innerHTML=items.map(function(it,i){
+    return '<div style="padding:12px 0;border-top:1px solid rgba(255,255,255,.14)"><div style="font-size:15px;line-height:1.7">“'+favEsc(it.text)+'”</div>'+(it.cat?'<div class="wenan-meta">'+favEsc(it.cat)+(it.source?' · '+favEsc(it.source):'')+'</div>':'')+'<div class="wenan-btns" style="margin-top:8px"><button class="ghost fav-view" data-i="'+i+'">看看</button><button class="ghost fav-del" data-i="'+i+'">取消收藏</button></div></div>';
+  }).join('');
+  list.onclick=function(e){
+    var t=e.target;if(!t||!t.dataset||t.dataset.i===undefined)return;
+    var idx=parseInt(t.dataset.i,10);if(isNaN(idx))return;
+    var item=window._favItems&&window._favItems[idx];if(!item)return;
+    if(t.classList.contains('fav-view')){
+      show({text:item.text,cat:item.cat||'我的收藏',source:item.source||''});
+      var s=document.getElementById('wenanSection');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});
+    }else if(t.classList.contains('fav-del')){
+      unfavWenan(item.text);
+    }
+  };
+}
+function unfavWenan(text){
+  var f=favLocal().filter(function(x){return x!==text});
+  try{localStorage.setItem(FAV_KEY,JSON.stringify(f))}catch(e){}
+  var r=favRemoved();if(r.indexOf(text)<0)r.push(text);
+  try{localStorage.setItem(FAV_REMOVED_KEY,JSON.stringify(r))}catch(e){}
+  loadWenanFavs();
+  var m=document.getElementById('wenanMsg');if(m)m.textContent='已取消收藏';
+}
+function loadWenanFavs(){
+  var removed=favRemoved();
+  var local=favLocal().filter(function(t){return removed.indexOf(t)<0});
+  var done=function(cloud){
+    var seen={},items=[];
+    (cloud||[]).forEach(function(f){
+      if(!f||!f.text)return;
+      if(removed.indexOf(f.text)>=0)return;
+      if(seen[f.text])return;seen[f.text]=1;
+      items.push({text:f.text,cat:f.cat||'',source:f.source||''});
+    });
+    local.slice().reverse().forEach(function(t){
+      if(seen[t])return;seen[t]=1;
+      items.push({text:t,cat:'',source:''});
+    });
+    window._favItems=items;
+    renderWenanFavs(items);
+  };
+  var tk=null;try{tk=localStorage.getItem('chuan_member_token')}catch(e){}
+  if(tk&&window.chuanMemberApi){
+    window.chuanMemberApi('/functions/listMyFavs',{method:'POST',body:{}}).then(function(d){
+      var favs=(d&&(d.result&&d.result.favs))||(d&&d.favs)||[];
+      done(favs);
+    }).catch(function(){done([])});
+  }else{
+    done([]);
+  }
+}
+loadWenanFavs();
+window.refreshWenanFavs=loadWenanFavs;
 document.getElementById('wenanCopy').onclick=function(){var m=document.getElementById('wenanMsg');if(navigator.clipboard)navigator.clipboard.writeText(cur.text).then(function(){m.textContent='已复制'});else m.textContent=cur.text};
-document.getElementById('wenanFav').onclick=function(){var m=document.getElementById('wenanMsg');var f=JSON.parse(localStorage.getItem('chuan_wenan_fav')||'[]');if(f.indexOf(cur.text)<0)f.push(cur.text);localStorage.setItem('chuan_wenan_fav',JSON.stringify(f));if(!localStorage.getItem('chuan_member_token')){m.textContent='已收藏到这台设备 · 登录后存到你的账号';if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}if(!window.chuanMemberApi){m.textContent='已收藏，共'+f.length+'条';return}window.chuanMemberApi('/functions/saveWenanFav',{method:'POST',body:{text:cur.text,cat:cur.cat,source:cur.source}}).then(function(){m.textContent='已收藏到你的账号，共'+f.length+'条'}).catch(function(){m.textContent='已收藏到这台设备（账号同步失败），共'+f.length+'条'})};
+document.getElementById('wenanFav').onclick=function(){var m=document.getElementById('wenanMsg');var f=JSON.parse(localStorage.getItem('chuan_wenan_fav')||'[]');if(f.indexOf(cur.text)<0)f.push(cur.text);localStorage.setItem('chuan_wenan_fav',JSON.stringify(f));try{var _r=JSON.parse(localStorage.getItem('chuan_wenan_fav_removed')||'[]').filter(function(x){return x!==cur.text});localStorage.setItem('chuan_wenan_fav_removed',JSON.stringify(_r))}catch(e){}if(window.refreshWenanFavs)window.refreshWenanFavs();if(!localStorage.getItem('chuan_member_token')){m.textContent='已收藏到这台设备 · 登录后存到你的账号';if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}if(!window.chuanMemberApi){m.textContent='已收藏，共'+f.length+'条';return}window.chuanMemberApi('/functions/saveWenanFav',{method:'POST',body:{text:cur.text,cat:cur.cat,source:cur.source}}).then(function(){m.textContent='已收藏到你的账号，共'+f.length+'条';if(window.refreshWenanFavs)window.refreshWenanFavs()}).catch(function(){m.textContent='已收藏到这台设备（账号同步失败），共'+f.length+'条'})};
 })();
 </script>
 
@@ -2238,7 +2307,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
       if (remote.notice) {
         try { localStorage.setItem('chuan_notice', remote.notice); } catch (e) {}
         var p = document.getElementById('popupText');
-        var rn=remote.notice;if(rn.indexOf('只有完整功能区')<0)rn=rn+'只有完整功能区（AI聚合比价、超级薅羊毛空间）需要注册才能使用，其他功能不用注册、直接使用。';
+        var rn=remote.notice;
         if (p) p.textContent = rn;
       }
       // 背景只留前端一个来源(壁纸接口+本地模式):后端 SiteConfig.background 不再覆盖本地,
@@ -2288,30 +2357,42 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
   }
   setTimeout(fillStats,1500);
   var btn=document.getElementById('ssSaveBg');
+  var origHtml=btn?btn.innerHTML:'';
   if(btn)btn.addEventListener('click',function(){
-    // 优先用 _currentBgUrl：applyBg 记的是图片跟完重定向后的最终直链，就是屏幕上那张；
-    // #bgImg 的 backgroundImage 是接口地址（t.alcy.cc/ycy 等），每次请求都返回一张随机图，重新 fetch 会拿到另一张。
+    // 只用最终直链：applyBg 记的 _currentBgUrl 是图片跟完重定向后的最终地址，就是屏幕上那张；
+    // 接口地址（t.alcy.cc/ycy 等）每次请求都返回一张随机图，绝不能传给下载/打开，否则存下来的就是另一张。
     var url=window._currentBgUrl||'';
     var bgEl=document.getElementById('bgImg');
     if(!url&&bgEl){var m=getComputedStyle(bgEl).backgroundImage.match(/url\(["']?([^"')]+)["']?\)(?!.*url\()/);if(m)url=m[1];}
-    if(!url){btn.textContent='还没加载好壁纸';setTimeout(function(){btn.textContent='💾 保存壁纸'},2000);return}
+    var isApiUrl=/\/ycy(\?|$)|random\.php|dmimg\.php|\/wallpaper\/\?/i.test(url||'');
+    if(!url||isApiUrl){btn.textContent='壁纸还没加载好，再试一次';setTimeout(function(){btn.innerHTML=origHtml},2000);return}
     btn.textContent='正在保存…';
     var done=function(ok){
       btn.textContent=ok?'已保存 ✓':'已在新标签页打开，长按可保存';
-      setTimeout(function(){btn.textContent='💾 保存壁纸'},2500);
+      setTimeout(function(){btn.innerHTML=origHtml},2500);
     };
+    // 先同步建好下载锚点（用户手势内创建），blob 成功就换成 blob 地址点它下载，
+    // 失败就直接点最终直链在新标签页打开（那张就是屏幕上同一张，长按可保存）；
+    // 用 a.click() 而不用 window.open，避免异步回调里被浏览器当弹窗拦掉。
+    var a=document.createElement('a');
+    var d=new Date(),pad=function(n){return (n<10?'0':'')+n};
+    a.download='川的壁纸-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.jpg';
+    a.rel='noopener';
+    document.body.appendChild(a);
     fetch(url,{mode:'cors',cache:'force-cache'}).then(function(r){
       if(!r.ok)throw new Error('http '+r.status);
       return r.blob();
     }).then(function(b){
-      var a=document.createElement('a');
-      var d=new Date(),pad=function(n){return (n<10?'0':'')+n};
       a.href=URL.createObjectURL(b);
-      a.download='川的壁纸-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.jpg';
-      document.body.appendChild(a);a.click();a.remove();
+      a.removeAttribute('target');
+      a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(a.href)},5000);
       done(true);
-    }).catch(function(){window.open(url,'_blank');done(false)});
+    }).catch(function(){
+      a.href=url;a.target='_blank';
+      a.click();a.remove();
+      done(false);
+    });
   });
 })();
 </script>
@@ -2613,6 +2694,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
 (function(){
 'use strict';
 function $(id){return document.getElementById(id)}
+function onReady(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function fmtTime(iso){try{var d=new Date(iso);if(isNaN(d.getTime()))return '';var p=function(n){return (n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}catch(e){return ''}}
 function callFn(path,body){
@@ -2911,6 +2993,8 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
     loadTreeHoleMsgs();
     startChatPoll();
   };
+  // 聊天页的 HTML 在这个脚本块之后才解析，绑定要等 DOM 解析完（跟 fmAuthModal 同类问题）
+  onReady(function(){
   var chatCloseBtn=$('chatClose');
   if(chatCloseBtn)chatCloseBtn.addEventListener('click',closeChatPage);
   var talkChatBtn=$('talkChatBtn');
@@ -2929,6 +3013,7 @@ function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BA
     if(!r)return;
     if(r.kind==='friend')window.openFriendChatPage(r.peerId);
     else window.openTreeHoleChatPage(r.chatId,r.sub||'');
+  });
   });
 })();
 </script>
@@ -3334,7 +3419,7 @@ setInterval(function(){var ov=$('adminOverlay');if(ov&&ov.classList.contains('op
 </script>
 
 <nav class="tab-nav" id="tabNav" aria-label="底部导航">
-  <span class="tab-pill" id="tabPill" aria-hidden="true"><span class="lens"></span></span>
+  <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
   <button type="button" data-tab="0" class="on"><span class="ti" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>主页</button>
   <button type="button" data-tab="1"><span class="ti" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V6.5z"/></svg></span>交流</button>
   <button type="button" data-tab="2"><span class="ti" style="background:linear-gradient(145deg,#fbbf24,#f97316)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg></span>关于</button>
@@ -3451,30 +3536,10 @@ function movePill(){
   if(!nav||!pill)return;
   var b=nav.querySelectorAll('button')[cur];
   if(!b)return;
-  // 磨砂透镜：正圆，直径约导航条高度 1.6 倍，圆心对准当前图标中心
-  var navH=nav.offsetHeight||84;
-  var d=Math.round(navH*1.6);
-  pill.style.width=d+'px';pill.style.height=d+'px';
-  var ti=b.querySelector('.ti');
-  var navR=nav.getBoundingClientRect();
-  var cx,cy;
-  if(ti){
-    var r=ti.getBoundingClientRect();
-    cx=r.left+r.width/2-navR.left;
-    cy=r.top+r.height/2-navR.top;
-  }else{
-    cx=b.offsetLeft+b.offsetWidth/2;
-    cy=navH/2;
-  }
-  var x=cx-d/2,y=cy-d/2;
-  // 别让透镜底部超出导航条太多（导航贴着屏幕底，超出去会被裁掉）
-  var maxY=navH+6-d;
-  if(y>maxY)y=maxY;
-  pill.style.transform='translate('+x+'px,'+y+'px)';
-  // 液态拉伸：滑动时透镜横向拉长成椭圆，落稳后恢复正圆
-  pill.classList.add('lens-moving');
-  clearTimeout(pill._lensT);
-  pill._lensT=setTimeout(function(){pill.classList.remove('lens-moving')},380);
+  // iOS 式滑动玻璃块：圆角矩形，贴合当前按钮的大小和位置
+  pill.style.width=b.offsetWidth+'px';
+  pill.style.height=b.offsetHeight+'px';
+  pill.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)';
 }
 function switchTab(i,scrollTop){
   if(!track)return;
@@ -3564,6 +3629,7 @@ function renderMe(){
   if(!window.chuanMemberApi)return;
   window.chuanMemberApi('/users/me').then(function(d){
     var name=d.displayName||d.username||d.email||'';
+    try{localStorage.setItem('chuan_member_name',name)}catch(e){}
     var av=d.avatar||'';
     meAvatarSel=(!av||/^https?:\/\//i.test(av))?'':av;
     meAvatarUrl=(av&&/^https?:\/\//i.test(av))?av:'';
@@ -3573,7 +3639,6 @@ function renderMe(){
     var dn=$('meDisplayName');if(dn)dn.value=d.displayName||'';
     var bi=$('meBioInput');if(bi)bi.value=d.bio||'';
     var bioEl=$('meBio');if(bioEl){var bv=(d.bio||'').trim();bioEl.textContent=bv||'写一句简介吧 ✨';bioEl.classList.toggle('empty',!bv);}
-    var au=$('meAvatarUrl');if(au)au.value=meAvatarUrl;
   }).catch(function(){});
 }
 var meLoginBtn=$('meLoginBtn');
@@ -3585,20 +3650,11 @@ function focusAvatarEdit(){
   var btn=$('meAvatarUploadBtn');
   if(btn){btn.scrollIntoView({behavior:'smooth',block:'center'});}
   var avEl=$('meAvatar');if(avEl){avEl.classList.add('flash');setTimeout(function(){avEl.classList.remove('flash')},1200);}
-  var au=$('meAvatarUrl');if(au)setTimeout(function(){au.focus()},450);
 }
 var meAvatarEl=$('meAvatar');
 if(meAvatarEl){meAvatarEl.addEventListener('click',focusAvatarEdit);meAvatarEl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();focusAvatarEdit();}});}
 var meBioEl=$('meBio');
 if(meBioEl)meBioEl.addEventListener('click',function(){var bi=$('meBioInput');if(bi){bi.focus();bi.scrollIntoView({behavior:'smooth',block:'center'});}});
-var meUrlInput=$('meAvatarUrl');
-if(meUrlInput)meUrlInput.addEventListener('input',function(){
-  var v=meUrlInput.value.trim();
-  if(/^https?:\/\//i.test(v)){
-    meAvatarUrl=v;meAvatarSel='';
-    var avEl=$('meAvatar');if(avEl)avEl.innerHTML=avatarHtml(v);
-  }
-});
 var meSaveBtn=$('meSaveBtn');
 if(meSaveBtn)meSaveBtn.onclick=function(){
   var dn=$('meDisplayName'),msg=$('meMsg');
@@ -3686,7 +3742,6 @@ if(avCropOk)avCropOk.onclick=function(){
       return callFn('/functions/updateProfile',{displayName:name,avatar:url,bio:bio}).then(function(){
         meAvatarUrl=url;meAvatarSel='';
         var avEl=$('meAvatar');if(avEl)avEl.innerHTML=avatarHtml(url);
-        var au=$('meAvatarUrl');if(au)au.value=url;
         if(meAvMsg)meAvMsg.textContent='✅ 头像换好啦';
         avCropClose();renderMe();
         if(window.__fixTabHeight)window.__fixTabHeight();
