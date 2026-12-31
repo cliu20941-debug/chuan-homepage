@@ -420,15 +420,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .tab-track{display:flex;transition:transform .35s cubic-bezier(.22,.9,.3,1),height .35s ease;overflow:hidden;will-change:transform}
 .tab-page{flex:0 0 100%;min-width:0;align-self:flex-start}
 .tab-page h2{font-size:20px;margin:0 0 4px}
-.tab-nav{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:4px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(10,18,36,.55),rgba(4,8,20,.72));border-top:1px solid rgba(255,255,255,.25);box-shadow:0 -8px 28px rgba(0,0,0,.35);transition:opacity .25s ease,transform .25s ease}
-.tab-nav.tab-sliding{opacity:0!important;pointer-events:none!important}
+.tab-nav{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:4px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.24));border-top:1px solid rgba(255,255,255,.55);box-shadow:0 -8px 28px rgba(0,0,0,.18);transition:opacity .25s ease,transform .25s ease}
+.tab-pill{position:absolute;left:0;top:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:80px;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.7);box-shadow:0 6px 18px rgba(15,23,42,.16),inset 0 1px 0 rgba(255,255,255,.75);pointer-events:none;z-index:0;transition:transform .38s cubic-bezier(.32,.72,.28,1),width .38s cubic-bezier(.32,.72,.28,1)}
 html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) #snowBtn,html:not(.ui-ready) #rainBtn,html:not(.ui-ready) #sakuraBtn,html:not(.ui-ready) #music{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #tabNav,#backendBtn,#snowBtn,#rainBtn,#sakuraBtn,#music{transition:opacity .45s ease,visibility .45s ease}
-.tab-nav button{flex:1;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.75);border-radius:16px;padding:8px 2px 7px;cursor:pointer;font-size:12px;line-height:1.35}
+.tab-nav button{flex:1;border:1px solid transparent;background:transparent;color:rgba(15,23,42,.66);border-radius:16px;padding:8px 2px 7px;cursor:pointer;font-size:12px;line-height:1.35;position:relative;z-index:1}
 .tab-nav button .ti{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 auto 3px;border-radius:10px;color:#fff;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 14px rgba(0,0,0,.28)}
 .tab-nav button .ti::before{content:"";position:absolute;inset:2px 2px 52% 2px;border-radius:8px 8px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06))}
 .tab-nav button .ti svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tab-nav button.on{background:linear-gradient(145deg,rgba(125,211,252,.28),rgba(37,99,235,.28));border-color:rgba(255,255,255,.35);color:#fff;font-weight:700}
+.tab-nav button.on{background:transparent;border-color:transparent;color:#0f172a;font-weight:700}
 /* 漂流瓶大弹窗 */
 .bt-modal{position:fixed;inset:0;z-index:1005;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,12,.55)}
 .bt-modal.open{display:flex}
@@ -1815,8 +1815,18 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     {name:'城市夜景',url:'https://picsum.photos/id/1067/900/1600'}
   ];
   window.ANIME_WALLPAPERS=["https://w.wallhaven.cc/full/r2/wallhaven-r29w2m.jpg", "https://w.wallhaven.cc/full/gj/wallhaven-gjyoq7.png", "https://w.wallhaven.cc/full/72/wallhaven-72r8ry.jpg", "https://w.wallhaven.cc/full/we/wallhaven-we56z6.png", "https://w.wallhaven.cc/full/j3/wallhaven-j3mk8y.jpg", "https://w.wallhaven.cc/full/kw/wallhaven-kwqqkq.jpg", "https://w.wallhaven.cc/full/6k/wallhaven-6k1z3x.jpg", "https://w.wallhaven.cc/full/4y/wallhaven-4yjzd4.jpg", "https://w.wallhaven.cc/full/1p/wallhaven-1p6d79.jpg", "https://w.wallhaven.cc/full/j3/wallhaven-j323py.jpg", "https://w.wallhaven.cc/full/9o/wallhaven-9o5jq8.jpg", "https://w.wallhaven.cc/full/eo/wallhaven-eov7yl.png", "https://w.wallhaven.cc/full/o3/wallhaven-o3okm7.jpg", "https://w.wallhaven.cc/full/x6/wallhaven-x61vml.jpg", "https://w.wallhaven.cc/full/6d/wallhaven-6dxmj7.jpg", "https://w.wallhaven.cc/full/x6/wallhaven-x677lz.jpg", "https://w.wallhaven.cc/full/72/wallhaven-72o6ze.jpg", "https://w.wallhaven.cc/full/6d/wallhaven-6d5rgq.jpg", "https://w.wallhaven.cc/full/1k/wallhaven-1klodv.jpg", "https://w.wallhaven.cc/full/8o/wallhaven-8orqmj.png", "https://w.wallhaven.cc/full/95/wallhaven-95wryk.jpg", "https://w.wallhaven.cc/full/p9/wallhaven-p9pr93.jpg", "https://w.wallhaven.cc/full/1k/wallhaven-1kk2dg.jpg", "https://w.wallhaven.cc/full/vg/wallhaven-vggyrm.jpg", "https://w.wallhaven.cc/full/w5/wallhaven-w55vwr.png", "https://w.wallhaven.cc/full/nk/wallhaven-nkd2g1.jpg", "https://w.wallhaven.cc/full/8o/wallhaven-8om931.jpg", "https://w.wallhaven.cc/full/5g/wallhaven-5gwgo5.jpg", "https://w.wallhaven.cc/full/6l/wallhaven-6l2rk7.jpg", "https://w.wallhaven.cc/full/85/wallhaven-8562ko.jpg"];
-  window.getBgCfg=function(){try{return JSON.parse(localStorage.getItem('chuan_bg')||'{"mode":"animeApi"}')}catch(e){return{mode:'animeApi'}}};
-  function animePick(daily){var a=window.ANIME_WALLPAPERS;if(daily){var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();return a[seed%a.length]}return a[Math.floor(Math.random()*a.length)]}
+  window.getBgCfg=function(){
+    try{
+      var c=JSON.parse(localStorage.getItem('chuan_bg')||'{"mode":"animeApi"}');
+      // 自愈：旧版 getConfig()/uploadBackground 会把后端文件地址以 custom 模式写进来，
+      // 之后每次加载、保存壁纸都还是后端那张；只留前端接口一个背景来源，检测到就重置回默认。
+      if(c&&c.mode==='custom'&&typeof c.url==='string'&&/back4app|parsefiles|railway\.app/i.test(c.url)){
+        c={mode:'animeApi'};
+        try{localStorage.setItem('chuan_bg',JSON.stringify(c))}catch(e){}
+      }
+      return c;
+    }catch(e){return{mode:'animeApi'}}
+  };  function animePick(daily){var a=window.ANIME_WALLPAPERS;if(daily){var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();return a[seed%a.length]}return a[Math.floor(Math.random()*a.length)]}
   window.applyBg=function(forceRandom,modeOverride){
     var cfg=getBgCfg(),el=document.getElementById('bgImg');if(!el)return;
     var mode=modeOverride||cfg.mode||'anime'; if(mode==='random')mode='anime';
@@ -2086,9 +2096,8 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
 
   async function uploadBackground(file) {
     var uploaded = await uploadFile(file);
-    // 背景配置只写本地,不再往后端 SiteConfig 写 background(后端值会覆盖前端壁纸)
-    try { localStorage.setItem('chuan_bg', JSON.stringify({ mode: 'custom', url: uploaded.url })); } catch (e) {}
-    if (window.applyBg) window.applyBg();
+    // 只留前端接口一个背景来源：上传只返回文件地址，不再把它设成当前壁纸
+    //（以前这里会写 chuan_bg custom + applyBg，之后加载、保存壁纸就一直是后端那张）。
     return uploaded.url;
   }
 
@@ -2829,6 +2838,7 @@ setInterval(function(){var ov=$('adminOverlay');if(ov&&ov.classList.contains('op
 </script>
 
 <nav class="tab-nav" id="tabNav" aria-label="底部导航">
+  <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
   <button type="button" data-tab="0" class="on"><span class="ti" style="background:linear-gradient(145deg,#38bdf8,#2563eb)"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>主页</button>
   <button type="button" data-tab="1"><span class="ti" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V6.5z"/></svg></span>交流</button>
   <button type="button" data-tab="2"><span class="ti" style="background:linear-gradient(145deg,#fbbf24,#f97316)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg></span>关于</button>
@@ -2914,14 +2924,22 @@ function fixTabHeight(){
 }
 window.__fixTabHeight=fixTabHeight;
 
-var navSlideTimer=null;
+// 选中玻璃块：像 iOS 那样平滑滑到当前 Tab（点按钮和左右滑动都走 switchTab，所以两边都有滑动效果）
+var pill=$('tabPill');
+function movePill(){
+  if(!nav||!pill)return;
+  var b=nav.querySelectorAll('button')[cur];
+  if(!b)return;
+  pill.style.width=b.offsetWidth+'px';
+  pill.style.transform='translateX('+b.offsetLeft+'px)';
+}
 function switchTab(i,scrollTop){
   if(!track)return;
-  if(nav){nav.classList.add('tab-sliding');if(navSlideTimer)clearTimeout(navSlideTimer);navSlideTimer=setTimeout(function(){nav.classList.remove('tab-sliding')},380);}
   cur=Math.max(0,Math.min(TABS.length-1,i));
   track.style.transform='translateX('+(-cur*100)+'%)';
   track.querySelectorAll('.tab-page').forEach(function(p,idx){p.classList.toggle('on',idx===cur)});
   if(nav)nav.querySelectorAll('button').forEach(function(b,idx){b.classList.toggle('on',idx===cur)});
+  movePill();
   try{localStorage.setItem('chuan_tab',TABS[cur])}catch(e){}
   fixTabHeight();
   if(scrollTop!==false)window.scrollTo(0,0);
@@ -2953,7 +2971,7 @@ if(track){
     }
   },{passive:true});
 }
-addEventListener('resize',function(){fixTabHeight()});
+addEventListener('resize',function(){fixTabHeight();movePill()});
 addEventListener('load',function(){setTimeout(fixTabHeight,300)});
 if('MutationObserver' in window&&track){
   var mto=null;
