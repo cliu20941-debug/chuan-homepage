@@ -2985,7 +2985,7 @@ document.querySelectorAll('.card .ico').forEach(function(el){
 /* Bento / 状态卡 / 壁纸取色 */
 var wrap=document.querySelector('.wrap'),wenan=$('wenanSection');
 // 状态卡只放主页文案区上面一张；“我的”里的状态/壁纸取色/快捷入口都删掉了（2026-12-31）
-var statusCardHtml='<div class="bento-card"><h3 class="st-title">✨ 你的状态</h3><div class="bento-big st-clock">--:--</div><div class="bento-sub st-date"></div><div class="bento-sub st-login"></div><div class="bento-sub st-fx"></div><div class="bento-sub"><span class="status-dot"></span><span class="st-net">在线</span> · <span class="st-battery">电量读取中</span></div></div>';
+var statusCardHtml='<div class="bento-card"><h3 class="st-title">✨ 你的状态</h3><div class="bento-big st-clock">--:--</div><div class="bento-sub st-date"></div><div class="bento-sub st-festival"></div><div class="bento-sub st-login"></div><div class="bento-sub st-fx"></div><div class="bento-sub"><span class="status-dot"></span><span class="st-net">在线</span> · <span class="st-battery">电量读取中</span></div></div>';
 if(wrap&&wenan&&!$('bentoHome')){
  var hb=document.createElement('section');hb.id='bentoHome';hb.setAttribute('aria-label','你的状态');hb.innerHTML=statusCardHtml;wenan.parentNode.insertBefore(hb,wenan);
 }
@@ -3000,11 +3000,12 @@ function tick(){
  var clocks=document.querySelectorAll('.st-clock');if(!clocks.length)return;
  var tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
  var h=d.getHours(),g=h<6?'夜深了，慢慢来':h<12?'早上好，今天也热爱生活':h<18?'下午好，愿你顺顺利利':'晚上好，辛苦啦';
- var dt=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];var fv=getFestival(d);if(fv)dt+=' · 今天是'+fv;
+ var dt=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];
  var who=localStorage.getItem('chuan_member_name')||'';
  var net=navigator.onLine?('在线'+(navigator.connection&&navigator.connection.effectiveType?' · '+navigator.connection.effectiveType.toUpperCase():'')):'离线';
  clocks.forEach(function(c){c.textContent=tm});
  document.querySelectorAll('.st-date').forEach(function(e){e.textContent=dt});
+ document.querySelectorAll('.st-festival').forEach(function(e){var fv=getFestival(d);e.textContent=fv?('今天是'+fv):'';e.style.display=fv?'':'none';e.style.color='#38bdf8';e.style.fontSize='15px';e.style.fontWeight='700';});
  document.querySelectorAll('.st-title').forEach(function(e){e.textContent=who?('✨ '+who+'的状态'):'✨ 你的状态'});
  document.querySelectorAll('.st-login').forEach(function(e){e.textContent=who?('已登录：'+who+' · 在线'):''});
  document.querySelectorAll('.st-fx').forEach(function(e){e.style.display='none'});
