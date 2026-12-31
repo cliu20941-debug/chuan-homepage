@@ -361,7 +361,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 
 <button id="backendBtn" aria-label="菜单" title="菜单" style="font-size:20px;line-height:1;padding:8px 14px">☰</button>
 <canvas id="snow"></canvas><canvas id="rain"></canvas><canvas id="sakura"></canvas><button id="snowBtn">❄ 雪花开</button><button id="rainBtn">🌧 下雨关</button><button id="sakuraBtn">🌸 樱花关</button>
-<div id="music"><div id="mPanel"><h4>🌧️ 忧郁歌单 · 伤感情歌+纯音乐<span id="jjDot" class="jj-dot" title="江江音源状态：探测中"></span><span class="jj-label">江江音源</span></h4><div class="msub" id="musicInfo">忧郁歌单加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mPrev">上一首</button><button class="ghost" id="mNext">下一首</button></div><div class="mrow" style="margin-top:8px"><input id="mSearchInput" type="text" placeholder="输入歌名搜歌，比如：跳楼机" style="flex:1;min-width:0;border-radius:999px;padding:10px 14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;outline:none"><button id="mSearchBtn">🔍 搜歌</button></div><div class="mprog"><span class="mtime" id="mCur">0:00</span><input id="mSeek" type="range" min="0" max="1000" step="1" value="0" disabled aria-label="播放进度，拖动调节"><span class="mtime" id="mDur">0:00</span></div><div class="msub" id="musicStatus" style="margin-top:8px">免费音乐接口站内播原曲，播不了自动换备用接口，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
+<div id="music"><div id="mPanel"><h4>🌧️ 忧郁歌单 · 伤感情歌+纯音乐<span id="jjDot" class="jj-dot" title="江江音源状态：探测中"></span><span class="jj-label">江江音源</span></h4><div class="msub" id="musicInfo">忧郁歌单加载中…</div><div class="mrow"><button id="mPlay">▶ 播放</button><button class="ghost" id="mPrev">上一首</button><button class="ghost" id="mNext">下一首</button><button class="ghost" id="mShuffle">🔀 换一批</button></div><div class="mrow" style="margin-top:8px"><input id="mSearchInput" type="text" placeholder="输入歌名搜歌，比如：跳楼机" style="flex:1;min-width:0;border-radius:999px;padding:10px 14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;outline:none"><button id="mSearchBtn">🔍 搜歌</button></div><div class="mprog"><span class="mtime" id="mCur">0:00</span><input id="mSeek" type="range" min="0" max="1000" step="1" value="0" disabled aria-label="播放进度，拖动调节"><span class="mtime" id="mDur">0:00</span></div><div class="msub" id="musicStatus" style="margin-top:8px">免费音乐接口站内播原曲，播不了自动换备用接口，不放别的歌冒充。</div></div><button id="mBall" title="音乐"><img id="mCover" alt=""><span class="note">🎵</span></button><audio id="mAudio" preload="auto"></audio></div>
 <div id="loginBox"><div class="box"><h3 id="loginTitle">🔐 后端登录</h3><p style="color:#c4d2f2;font-size:13px;line-height:1.6" id="loginHint">只有站长川能进。用站长账号和密码登录真后端。</p><div class="pwdwrap"><input type="text" id="loginUser" value="chuan" placeholder="账号" autocomplete="username"></div><div class="pwdwrap"><input type="password" id="loginPwd" placeholder="站长密码" autocomplete="current-password"><button type="button" id="togglePwd">显示</button></div><div class="pwdwrap" id="confirmWrap" style="display:none"><input type="password" id="loginPwd2" placeholder="再输入一次确认密码" autocomplete="new-password"></div><div id="loginMsg"></div><button class="go" id="loginGo">登录</button><button class="cancel" id="loginCancel">取消</button></div></div>
 <div id="adminOverlay" style="display:none"><div class="inner" id="adminSlot"></div></div>
 <div class="wrap">
@@ -440,6 +440,37 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
 .bt-meta{font-size:13px;opacity:.8;margin-bottom:18px}
 .bt-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .bt-links{margin-top:14px;display:flex;gap:8px;justify-content:center}
+.bt-title{font-size:18px;font-weight:800;line-height:1.5;margin:2px 0 8px}
+.bt-time{font-size:12px;opacity:.65}
+/* 关于卡片：切到关于时慢慢展开 */
+#aboutSection.about-open{animation:aboutExpand 1.1s cubic-bezier(.22,.9,.3,1) both}
+@keyframes aboutExpand{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+/* 树洞悄悄话 */
+.th-item{text-align:left}
+.th-item .th-text{font-size:16px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.th-chat-mine{text-align:right}
+.th-chat-mine .th-bubble{display:inline-block;background:linear-gradient(145deg,#38bdf8,#2563eb);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;max-width:85%;text-align:left;word-break:break-word}
+.th-chat-theirs .th-bubble{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px 14px 14px 4px;padding:8px 12px;max-width:85%;text-align:left;word-break:break-word}
+/* 交流分区：默认不展开，只留标题栏，点标题展开/收起 */
+.talk-sec>h2{cursor:pointer}
+.talk-sec.talk-collapsed>:not(h2){display:none}
+.talk-sec.talk-collapsed>h2::after{content:' 展开 ▾';font-size:13px;opacity:.7;font-weight:400}
+.talk-sec:not(.talk-collapsed)>h2::after{content:' 收起 ▴';font-size:13px;opacity:.7;font-weight:400}
+/* 聊天页面：全屏浮层，好友聊天和树洞聊天都在这儿 */
+.chat-page{position:fixed;inset:0;z-index:1006;display:none;flex-direction:column;background:linear-gradient(180deg,rgba(5,10,20,.97),rgba(10,18,36,.97));color:#fff}
+.chat-page.open{display:flex}
+.chat-head{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid rgba(255,255,255,.18)}
+.chat-title-wrap{flex:1;min-width:0}
+.chat-title{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-sub{font-size:12px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.chat-list{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.chat-conv{display:flex;gap:10px;align-items:center;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;color:#fff;font-size:15px}
+.chat-conv .fr-name{flex:1;min-width:0}
+.chat-conv .fr-name small{display:block;font-size:12px;opacity:.7;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.chat-time{font-size:11px;opacity:.55;margin-top:2px}
+.chat-input-row{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.18)}
+.chat-input-row .gb-input{margin-bottom:0}
 /* 足迹地图（主页 Tab 里嵌一份，复用 zuji 的做法） */
 .hm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .hm-stat{padding:12px 8px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.25);border-radius:16px}
@@ -821,7 +852,8 @@ $('ymSearch').oninput=renderYM;renderYM();
     </section>
     <section class="tab-page" id="page-talk">
       <h2 style="margin-top:6px">💬 交流</h2>
-      <div class="gb-sub" style="margin-bottom:4px">漂流瓶和好友都在这儿，不用登录也能玩；加好友才要登录哦</div>
+      <div class="gb-sub" style="margin-bottom:4px">漂流瓶、好友和留言板都在这儿，不用登录也能玩；加好友才要登录哦</div>
+      <div style="margin:6px 0 2px"><button class="gb-btn ghost" id="talkChatBtn" type="button">💬 我的聊天</button></div>
   <section class="wenan-card reveal gb-sec" id="bottleSection">
     <h2>🍾 漂流瓶</h2>
     <div class="gb-sub">把心里话装进瓶子扔进海里，也能捞一个别人的瓶子 · 不用登录</div>
@@ -834,6 +866,10 @@ $('ymSearch').oninput=renderYM;renderYM();
     <div class="gb-sub" id="btCount" style="margin-top:10px">🌊 海里已有 … 只瓶子</div>
     <div class="gb-msg" id="btMsg"></div>
     <div class="gb-bottle-show" id="btShow"></div>
+    <div id="btRepliesWrap" style="display:none;margin-top:14px">
+      <h3 style="font-size:16px;margin:14px 0 8px;text-align:left">📬 收到的瓶子回复</h3>
+      <div id="btReplies"><div class="gb-sub">加载中…</div></div>
+    </div>
   </section>
     <section class="wenan-card reveal" id="friendSection">
       <h2>👥 好友</h2>
@@ -855,15 +891,6 @@ $('ymSearch').oninput=renderYM;renderYM();
         <div id="frList"><div class="gb-sub">加载中…</div></div>
       </div>
     </section>
-    </section>
-    <section class="tab-page" id="page-about">
-      <section class="wenan-card reveal" id="aboutSection">
-        <h2>💌 关于川</h2>
-        <div class="about-text" id="aboutText">加载中…</div>
-      </section>
-    </section>
-    <section class="tab-page" id="page-me">
-      <div id="meStatusSlot"></div>
   <section class="wenan-card reveal gb-sec" id="guestbookSection">
     <h2>💬 留言板</h2>
     <div class="gb-sub">来都来了，留句话再走吧 · 不用登录</div>
@@ -875,6 +902,40 @@ $('ymSearch').oninput=renderYM;renderYM();
     <div class="gb-msg" id="gbMarqueeDetail"></div>
     <div class="gb-list" id="gbList"><div class="gb-sub">留言加载中…</div></div>
   </section>
+  <section class="wenan-card reveal gb-sec" id="treeholeSection">
+    <h2>🌳 树洞</h2>
+    <div class="gb-sub">悄悄话永远匿名，没人知道是谁说的；点一条悄悄话可以申请和对方聊聊</div>
+    <textarea class="gb-text" id="thText" maxlength="300" placeholder="说一句悄悄话吧…（匿名，只显示内容）"></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="gb-btn" id="thPost" type="button">🕊️ 悄悄说</button>
+      <button class="gb-btn ghost" id="thRefresh" type="button">刷新</button>
+    </div>
+    <div class="gb-msg" id="thMsg"></div>
+    <div class="gb-list" id="thList"><div class="gb-sub">悄悄话加载中…</div></div>
+    <div id="thChatsWrap" style="display:none;margin-top:14px">
+      <h3 style="font-size:16px;margin:14px 0 8px;text-align:left">💬 我的树洞聊天</h3>
+      <div class="gb-sub">收到申请可以同意或拒绝；同意后才能互发消息</div>
+      <div id="thChats"><div class="gb-sub">加载中…</div></div>
+    </div>
+    <div id="thChatBox" style="display:none;margin-top:14px">
+      <h3 style="font-size:16px;margin:0 0 8px;text-align:left">树洞聊天</h3>
+      <div class="gb-list" id="thChatMsgs" style="max-height:300px;overflow:auto"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <input class="gb-input" id="thChatInput" type="text" maxlength="500" placeholder="说点什么…" style="flex:1;min-width:0">
+        <button class="gb-btn" id="thChatSend" type="button">发送</button>
+        <button class="gb-btn ghost" id="thChatClose" type="button">关闭</button>
+      </div>
+      <div class="gb-msg" id="thChatMsg"></div>
+    </div>
+  </section>
+    </section>
+    <section class="tab-page" id="page-about">
+      <section class="wenan-card reveal" id="aboutSection">
+        <h2>💌 关于川</h2>
+        <div class="about-text" id="aboutText">加载中…</div>
+      </section>
+    </section>
+    <section class="tab-page" id="page-me">
       <section class="wenan-card reveal" id="meProfile">
         <h2>🙋 我的</h2>
         <div id="meLoginBox">
@@ -890,6 +951,11 @@ $('ymSearch').oninput=renderYM;renderYM();
           <div class="gb-sub" style="text-align:left">换头像</div>
           <div class="av-picks" id="meAvatars"></div>
           <input class="gb-input" id="meAvatarUrl" type="text" placeholder="或填图片链接（https://…）">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+            <button class="gb-btn" id="meAvatarUploadBtn" type="button">📷 从相册选一张</button>
+          </div>
+          <input type="file" id="meAvatarFile" accept="image/*" style="display:none">
+          <div class="gb-msg" id="meAvatarMsg"></div>
           <div class="gb-sub" style="text-align:left">改名字（显示名）</div>
           <input class="gb-input" id="meDisplayName" type="text" maxlength="20" placeholder="显示名（1-20字）">
           <div class="gb-sub" style="text-align:left">简介（一句话介绍自己）</div>
@@ -912,7 +978,7 @@ $('ymSearch').oninput=renderYM;renderYM();
         <div id="hmCityCard" class="gb-item" style="display:none"></div>
         <div id="hmEmpty" class="gb-item" style="display:none;text-align:center">✈️<br><b>还没有足迹</b><br><span style="font-size:13px;opacity:.75">登录后点「＋ 添加足迹」，记下你的第一站吧 ✨</span></div>
         <div id="hmTimeline"></div>
-        <div class="gb-sub" style="margin-top:12px">地图来自公开的中国地图数据（阿里云 DataV），城市坐标是公开常识数据；足迹只记自己去过的地方，不编造。照片用图片链接展示。</div>
+        <div class="gb-sub" style="margin-top:12px">地图是 OpenStreetMap 的真实地图，城市坐标是公开常识数据；足迹只记自己去过的地方，不编造。照片用图片链接展示。</div>
       </section>
     </section>
   </div>
@@ -966,6 +1032,7 @@ $('ymSearch').oninput=renderYM;renderYM();
     }
     var pp=document.getElementById('popupText');if(pp&&pp.textContent!==curText)pp.textContent=curText;
     if(shownToday&&shownText===curText)return; // 当天看过同一条公告就不再弹；公告换了会重新弹
+    try{if(localStorage.getItem('chuan_tab')==='about')return;}catch(e){} // 公告不在关于里显示
     try{localStorage.setItem('chuan_popup_day',todayKey());localStorage.setItem('chuan_popup_text',curText)}catch(e){}
     if(popupTimer){clearTimeout(popupTimer);popupTimer=null;}
     popup.style.display='flex';
@@ -1357,9 +1424,10 @@ $('ymSearch').oninput=renderYM;renderYM();
   })();
   var hot=['甲乙丙丁','如果爱忘了','我会等','不要忘记我爱你','少一点天份','还是错过他','跳楼机','总会有人','断送青春爱错人','座位','回不去的何止时间','人生怎么选都有遗憾','怎敌','承认我不会爱','隔着月亮','海屿你','River Flows in You','Experience','Comptine d\'un autre été','雨的印记','夜的钢琴曲五','梦中的婚礼'];
   var today=new Date(),ds=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
-  var seed=0;for(var i=0;i<ds.length;i++)seed=(seed*31+ds.charCodeAt(i))>>>0;
-  function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-  var order=hot.map(function(n){return{n:n,k:rnd()}}).sort(function(a,b){return a.k-b.k});
+  // 每次进页面都用真随机打乱歌单（以前按日期种子洗牌，同一天每次进来顺序都一样，老是前面那几首）
+  function shuffleOrder(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}}
+  var order=hot.map(function(n){return{n:n}});
+  shuffleOrder();
   var cur=0,localTracks=[],localCur=0,localUrl='',playSeq=0;
   var info=document.getElementById('musicInfo'),audio=document.getElementById('mAudio'),statusEl=document.getElementById('musicStatus'),playBtn=document.getElementById('mPlay'),ball=document.getElementById('mBall'),cover=document.getElementById('mCover'),musicBox=document.getElementById('music'),seek=document.getElementById('mSeek'),curEl=document.getElementById('mCur'),durEl=document.getElementById('mDur');
   function isLocal(){return localTracks.length>0}
@@ -1724,6 +1792,18 @@ $('ymSearch').oninput=renderYM;renderYM();
   playBtn.onclick=function(e){e.stopPropagation();tryPlay()};
   document.getElementById('mPrev').onclick=function(e){e.stopPropagation();prev()};
   document.getElementById('mNext').onclick=function(e){e.stopPropagation();next(false)};
+  // 手动换一批：重新随机打乱歌单顺序并刷新显示；正在播的歌不打断，下一首按新顺序来
+  var shuffleBtn=document.getElementById('mShuffle');
+  if(shuffleBtn)shuffleBtn.onclick=function(e){
+    e.stopPropagation();
+    if(isLocal()){statusEl.textContent='正在播你上传的音乐，换一批只对忧郁歌单有效哦。';return}
+    var playing=(audio.dataset.song&&audio.dataset.song.indexOf('search:')!==0)?audio.dataset.song:null;
+    shuffleOrder();
+    if(playing){var ni=order.findIndex(function(x){return x.n===playing});cur=ni>=0?ni:0}
+    else cur=0;
+    show();
+    statusEl.textContent='歌单已换一批 🎲 排第一的是《'+order[0].n+'》，点播放就听这首。';
+  };
   async function searchAndPlay(){
     var myRun=++playSeq;
     var inp=document.getElementById('mSearchInput');if(!inp)return;
@@ -1839,7 +1919,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     var url='',t=Date.now()+Math.floor(Math.random()*99999);
     if(mode==='anime')url=innerWidth<innerHeight?'https://t.alcy.cc/ycy?_='+t:animePick(false);
     else if(mode==='animeDaily')url=innerWidth<innerHeight?'https://t.alcy.cc/ycy?_='+t:animePick(true);
-    else if(mode==='animeApi')url=(innerWidth<innerHeight?'https://t.alcy.cc/ycy?_=':'https://www.dmoe.cc/random.php?_='+t);
+    else if(mode==='animeApi')url=(innerWidth<innerHeight?'https://t.alcy.cc/ycy?_='+t:'https://www.dmoe.cc/random.php?_='+t);
     else if(mode==='scenery')url='https://www.dmoe.cc/random.php?_='+t;
     else if(mode==='picsum')url=innerWidth<innerHeight?'https://picsum.photos/seed/chuan'+t+'/900/1600':'https://picsum.photos/seed/chuan'+t+'/1600/900';
     else if(mode==='fixed')url=cfg.preset||BG_PRESETS[0].url;
@@ -1847,8 +1927,8 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     else{el.classList.remove('on');el.style.backgroundImage='';window._currentBgUrl='';return;}
     if(!url){el.classList.remove('on');return;}
     var img=new Image();
-    img.onload=function(){window._currentBgUrl=url;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+url+'")';el.classList.add('on');};
-    img.onerror=function(){var fbs=['https://t.alcy.cc/ycy?_='+Date.now(),'https://www.dmoe.cc/random.php?_='+Date.now(),'https://api.atusu.cn/dmimg.php?_='+Date.now(),'https://api.paugram.com/wallpaper/?_='+Date.now()];var i=0;var tryNext=function(){if(i>=fbs.length){el.classList.remove('on');return;}var fb=fbs[i++];var i2=new Image();i2.onload=function(){window._currentBgUrl=fb;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fb+'")';el.classList.add('on');};i2.onerror=tryNext;i2.src=fb;};tryNext();};
+    img.onload=function(){window._currentBgUrl=img.currentSrc||url;/* currentSrc 是跟完重定向后的最终直链，即屏幕上那张；记接口地址的话保存时重新请求会拿到另一张随机图 */el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+url+'")';el.classList.add('on');};
+    img.onerror=function(){var fbs=['https://t.alcy.cc/ycy?_='+Date.now(),'https://www.dmoe.cc/random.php?_='+Date.now(),'https://api.atusu.cn/dmimg.php?_='+Date.now(),'https://api.paugram.com/wallpaper/?_='+Date.now()];var i=0;var tryNext=function(){if(i>=fbs.length){el.classList.remove('on');return;}var fb=fbs[i++];var i2=new Image();i2.onload=function(){window._currentBgUrl=i2.currentSrc||fb;el.style.backgroundImage='linear-gradient(rgba(4,8,20,.42),rgba(4,8,20,.55)),url("'+fb+'")';el.classList.add('on');};i2.onerror=tryNext;i2.src=fb;};tryNext();};
     img.src=url;
   };
   applyBg();
@@ -2184,10 +2264,11 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
   setTimeout(fillStats,1500);
   var btn=document.getElementById('ssSaveBg');
   if(btn)btn.addEventListener('click',function(){
-    var url='';
+    // 优先用 _currentBgUrl：applyBg 记的是图片跟完重定向后的最终直链，就是屏幕上那张；
+    // #bgImg 的 backgroundImage 是接口地址（t.alcy.cc/ycy 等），每次请求都返回一张随机图，重新 fetch 会拿到另一张。
+    var url=window._currentBgUrl||'';
     var bgEl=document.getElementById('bgImg');
-    if(bgEl){var m=getComputedStyle(bgEl).backgroundImage.match(/url\(["']?([^"')]+)["']?\)(?!.*url\()/);if(m)url=m[1];}
-    if(!url)url=window._currentBgUrl||'';
+    if(!url&&bgEl){var m=getComputedStyle(bgEl).backgroundImage.match(/url\(["']?([^"')]+)["']?\)(?!.*url\()/);if(m)url=m[1];}
     if(!url){btn.textContent='还没加载好壁纸';setTimeout(function(){btn.textContent='💾 保存壁纸'},2000);return}
     btn.textContent='正在保存…';
     var done=function(ok){
@@ -2312,19 +2393,27 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     curBottle=b||null;
     var modal=document.getElementById('btModal');
     if(!modal)return;
-    var t=document.getElementById('btModalText'),m=document.getElementById('btModalMeta'),msg=document.getElementById('btModalMsg');
+    var title=document.getElementById('btModalTitle'),t=document.getElementById('btModalText'),m=document.getElementById('btModalMeta'),msg=document.getElementById('btModalMsg');
+    var meId='';try{meId=localStorage.getItem('chuan_member_id')||''}catch(e){}
+    var isMine=!!(b.ownerId&&meId&&b.ownerId===meId);
+    var nick=(b.nick||'').trim();
+    if(title)title.textContent=isMine?'捞到自己的瓶子！！':(nick&&nick!=='匿名'?'恭喜你捞到了'+nick+'的瓶子':'恭喜你捞到了匿名的瓶子');
     if(t)t.textContent=b.text||'';
-    if(m)m.textContent='🍾 '+(b.nick||'匿名')+' · '+fmtTime(b.createdAt);
+    if(m)m.textContent='🕐 '+fmtTime(b.createdAt);
     if(msg)msg.textContent='';
+    var rb=document.getElementById('btReplyBox');if(rb)rb.style.display='none';
+    var rt=document.getElementById('btReplyText');if(rt)rt.value='';
     var del=document.getElementById('btModalDel');
     if(del)del.style.display=isAdmin()?'':'none';
     var add=document.getElementById('btModalAdd');
-    if(add)add.style.display=b.ownerId?'':'none'; // 匿名瓶子没有身份，加不了好友
-    modal.classList.add('on');
+    if(add)add.style.display=(b.ownerId&&!isMine)?'':'none'; // 匿名瓶子没有身份、自己的瓶子不用加好友
+    var rep=document.getElementById('btModalReply');
+    if(rep){rep.style.display=(b.ownerId&&!isMine)?'':'none';rep.disabled=false;rep.textContent='💬 回复';}
+    modal.classList.add('open');
   }
   function closeBottleModal(){
     var modal=document.getElementById('btModal');
-    if(modal)modal.classList.remove('on');
+    if(modal)modal.classList.remove('open');
   }
   function loadBottleCount(){
     var el=document.getElementById('btCount');if(!el)return;
@@ -2332,6 +2421,21 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
       var n=resultOf(d).count;
       el.textContent='🌊 海里已有 '+(typeof n==='number'?n:'…')+' 只瓶子';
     }).catch(function(){el.textContent='🌊 海里已有 … 只瓶子'});
+  }
+  function loadBottleReplies(){
+    var wrap=document.getElementById('btRepliesWrap'),box=document.getElementById('btReplies');
+    if(!wrap||!box)return;
+    var tk='';try{tk=localStorage.getItem('chuan_member_token')||''}catch(e){}
+    if(!tk){wrap.style.display='none';return}
+    wrap.style.display='';
+    box.innerHTML='<div class="gb-sub">加载中…</div>';
+    callFn('/functions/listBottleReplies',{}).then(function(d){
+      var items=resultOf(d).items||[];
+      if(!items.length){box.innerHTML='<div class="gb-sub">还没有人回复你的瓶子</div>';return}
+      box.innerHTML=items.map(function(it){
+        return '<div class="gb-item"><div class="gb-head">💬 '+esc(it.fromName||'匿名')+' 回复了你的瓶子 · '+esc(fmtTime(it.createdAt))+'</div><div class="gb-text2">“'+esc(it.bottleText||'')+'”</div><div class="gb-text2">'+esc(it.text)+'</div></div>';
+      }).join('');
+    }).catch(function(){box.innerHTML='<div class="gb-sub">回复加载失败，稍后再试</div>'});
   }
   function pickBottle(){
     if(!btMsg)return;
@@ -2361,6 +2465,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
   });
   if(btPick)btPick.addEventListener('click',pickBottle);
   loadBottleCount();
+  loadBottleReplies();
   var btModal=document.getElementById('btModal');
   if(btModal){
     btModal.addEventListener('click',function(e){if(e.target===btModal)closeBottleModal()});
@@ -2399,13 +2504,53 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
       });
       setTimeout(function(){bAdd.disabled=false},1500);
     });
+    /* 回复瓶主：只有有 ownerId 且不是自己瓶子时才显示 */
+    var bRep2=document.getElementById('btModalReply');
+    if(bRep2)bRep2.addEventListener('click',function(){
+      if(!curBottle||!curBottle.ownerId)return;
+      var box=document.getElementById('btReplyBox');
+      if(box)box.style.display='';
+      var rt=document.getElementById('btReplyText');if(rt)rt.focus();
+    });
+    var bRepCancel=document.getElementById('btReplyCancel');
+    if(bRepCancel)bRepCancel.addEventListener('click',function(){
+      var box=document.getElementById('btReplyBox');if(box)box.style.display='none';
+      var rt=document.getElementById('btReplyText');if(rt)rt.value='';
+    });
+    var bRepSend=document.getElementById('btReplySend');
+    if(bRepSend)bRepSend.addEventListener('click',function(){
+      if(!curBottle||!curBottle.ownerId)return;
+      var msg=document.getElementById('btModalMsg');
+      var rt=document.getElementById('btReplyText');
+      var text=rt?(rt.value||'').trim():'';
+      if(!text){if(msg)msg.textContent='先写一句回复再发送哦';return}
+      if(text.length>300){if(msg)msg.textContent='回复最多 300 字';return}
+      if(!localStorage.getItem('chuan_member_token')){
+        if(msg)msg.textContent='回复要先登录哦';
+        if(window.chuanOpenAuth)window.chuanOpenAuth('login');
+        return;
+      }
+      bRepSend.disabled=true;
+      if(msg)msg.textContent='正在发送回复…';
+      callFn('/functions/replyBottle',{bottleId:curBottle.objectId,text:text}).then(function(){
+        if(msg)msg.textContent='✅ 已回复';
+        var box=document.getElementById('btReplyBox');if(box)box.style.display='none';
+        if(rt)rt.value='';
+        if(bRep2){bRep2.disabled=true;bRep2.textContent='已回复 ✓';}
+        loadBottleReplies();
+      }).catch(function(err){
+        if(msg)msg.textContent='发送失败：'+(err&&err.message||'请稍后再试');
+      });
+      setTimeout(function(){bRepSend.disabled=false},1500);
+    });
   }
 
   /* ---------- 头像联系方式 ---------- */
   var CONTACTS=[
     {label:'微信',value:'lhc0417OvO'},
     {label:'QQ',value:'2261363523'},
-    {label:'GitHub',value:'https://github.com/cliu20941-debug',link:true}
+    {label:'GitHub',value:'https://github.com/cliu20941-debug',link:true},
+    {label:'抖音',value:'https://www.douyin.com/search/lhc090411Love',link:true}
   ];
   var cPanel=document.getElementById('contactPanel'),cHint=document.getElementById('contactHint'),cRows=document.getElementById('contactRows');
   function renderContacts(){
@@ -2436,6 +2581,330 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     else{var ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true)}catch(err){done(false)}ta.remove()}
   });
   renderContacts();
+})();
+</script>
+<script>
+// 树洞 + 聊天页面 + 交流分区收起
+(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function fmtTime(iso){try{var d=new Date(iso);if(isNaN(d.getTime()))return '';var p=function(n){return (n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}catch(e){return ''}}
+function callFn(path,body){
+  if(!window.chuanMemberApi) return Promise.reject(new Error('后端未就绪'));
+  return window.chuanMemberApi(path,{method:'POST',body:body||{}});
+}
+function resultOf(d){return (d&&d.result)||d||{}}
+function isNotDeployed(err){var m=(err&&err.message)||'';return m.indexOf('Invalid function')>=0||m.indexOf('后端未就绪')>=0}
+function loggedIn(){try{return !!localStorage.getItem('chuan_member_token')}catch(e){return false}}
+function avatarHtml(av){
+  if(!av)return '🌸';
+  if(/^https?:\/\//i.test(av))return '<img src="'+esc(av)+'" alt="头像" onerror="this.parentNode.textContent=\'🌸\'">';
+  return esc(av);
+}
+var BAD=['操','傻逼','妈的','滚蛋','贱人','婊子','你妈','艹','屌','加微信','加QQ','微信号','兼职赚钱','贷款','赌博','色情','嫖娼','办证','发票'];
+function hasBad(s){s=String(s||'');for(var i=0;i<BAD.length;i++){if(s.indexOf(BAD[i])>=0)return true}return false}
+
+  /* ---------- 交流分区：默认不展开，点标题展开/收起 ---------- */
+  ['bottleSection','friendSection','guestbookSection','treeholeSection'].forEach(function(id){
+    var sec=$(id);if(!sec)return;
+    sec.classList.add('talk-sec','talk-collapsed');
+    var h=sec.querySelector('h2');if(!h)return;
+    h.addEventListener('click',function(){
+      sec.classList.toggle('talk-collapsed');
+      if(window.__fixTabHeight)window.__fixTabHeight();
+    });
+  });
+
+  /* ---------- 树洞：悄悄话列表 ---------- */
+  var thList=$('thList');
+  function loadWhispers(){
+    if(!thList)return;
+    callFn('/functions/listWhispers',{}).then(function(d){
+      var items=resultOf(d).items||[];
+      if(!items.length){thList.innerHTML='<div class="gb-sub">还没有悄悄话，你来做第一条吧 ✨</div>';return}
+      thList.innerHTML=items.map(function(it){
+        return '<div class="gb-item th-item"><div class="th-text">'+esc(it.text)+'</div><div class="gb-head">🕐 '+esc(fmtTime(it.createdAt))+'</div><div class="gb-acts"><button class="gb-mini" type="button" data-th-chat="'+esc(it.objectId)+'">💬 申请聊天</button></div><div class="th-reqform" style="display:none;margin-top:8px"><input class="gb-input" type="text" maxlength="300" placeholder="附一句话打个招呼吧（对方同意前只能发这一句）" style="margin-bottom:6px"><div style="display:flex;gap:8px"><button class="gb-mini" type="button" data-th-send="'+esc(it.objectId)+'">发送申请</button><button class="gb-mini" type="button" data-th-cancel>取消</button></div></div></div>';
+      }).join('');
+    }).catch(function(err){
+      thList.innerHTML='<div class="gb-sub">'+(isNotDeployed(err)?'🌳 树洞正在上线，稍后再来看看':'悄悄话加载失败，稍后再试')+'</div>';
+    });
+  }
+  if(thList)thList.addEventListener('click',function(e){
+    var t=e.target;
+    var chatId=t.getAttribute?t.getAttribute('data-th-chat'):null;
+    var sendId=t.getAttribute?t.getAttribute('data-th-send'):null;
+    var cancel=t.getAttribute?t.getAttribute('data-th-cancel'):null;
+    if(chatId){
+      if(!loggedIn()){var m0=$('thMsg');if(m0)m0.textContent='申请聊天要先登录哦';if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}
+      var item=t.closest?t.closest('.th-item'):null;
+      if(!item)return;
+      thList.querySelectorAll('.th-reqform').forEach(function(f){f.style.display='none'});
+      var form=item.querySelector('.th-reqform');
+      if(form){form.style.display='';var inp=form.querySelector('input');if(inp)inp.focus()}
+      return;
+    }
+    if(sendId){
+      var item2=t.closest?t.closest('.th-item'):null;
+      var inp2=item2?item2.querySelector('.th-reqform input'):null;
+      var text=inp2?(inp2.value||'').trim():'';
+      var msg=$('thMsg');
+      if(!text){if(msg)msg.textContent='附一句话再发送哦';return}
+      if(text.length>300){if(msg)msg.textContent='附的话最多 300 字';return}
+      if(hasBad(text)){if(msg)msg.textContent='内容里有不合适的词，换一句吧';return}
+      t.disabled=true;
+      if(msg)msg.textContent='正在发送申请…';
+      callFn('/functions/requestChat',{whisperId:sendId,message:text}).then(function(d){
+        var r=resultOf(d);
+        if(msg)msg.textContent=r.chatId?'你们已经能聊天啦，去聊天页看看 ✨':'✅ 申请发出啦，等对方同意';
+        if(r.chatId&&typeof window.openTreeHoleChatPage==='function')window.openTreeHoleChatPage(r.chatId,'');
+        loadWhispers();
+      }).catch(function(err){if(msg)msg.textContent='发送失败：'+(err&&err.message||'请稍后再试')});
+      setTimeout(function(){t.disabled=false},1500);
+      return;
+    }
+    if(cancel!==null){
+      var item3=t.closest?t.closest('.th-item'):null;
+      var form3=item3?item3.querySelector('.th-reqform'):null;
+      if(form3)form3.style.display='none';
+      return;
+    }
+  });
+  var thPostBtn=$('thPost');
+  if(thPostBtn)thPostBtn.addEventListener('click',function(){
+    var msg=$('thMsg'),ta=$('thText');
+    if(!loggedIn()){if(msg)msg.textContent='发悄悄话要先登录哦';if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}
+    var text=ta?(ta.value||'').trim():'';
+    if(!text){if(msg)msg.textContent='先写一句悄悄话再发送哦';return}
+    if(text.length>300){if(msg)msg.textContent='悄悄话最多 300 字';return}
+    if(hasBad(text)){if(msg)msg.textContent='内容里有不合适的词，换一句吧';return}
+    thPostBtn.disabled=true;
+    if(msg)msg.textContent='正在悄悄说…';
+    callFn('/functions/postWhisper',{text:text}).then(function(){
+      if(msg)msg.textContent='✅ 悄悄话发出啦（匿名）';
+      if(ta)ta.value='';
+      loadWhispers();
+    }).catch(function(err){
+      if(msg)msg.textContent=isNotDeployed(err)?'🌳 树洞正在上线，稍后再来试试':'发送失败：'+(err&&err.message||'请稍后再试');
+    });
+    setTimeout(function(){thPostBtn.disabled=false},1500);
+  });
+  var thRefreshBtn=$('thRefresh');
+  if(thRefreshBtn)thRefreshBtn.addEventListener('click',function(){loadWhispers();loadTreeHoleChats();});
+
+  /* ---------- 树洞：收到的聊天申请 + 我的树洞聊天 ---------- */
+  var thChatsBox=$('thChats');
+  function loadTreeHoleChats(){
+    var wrap=$('thChatsWrap');
+    if(!wrap||!thChatsBox)return;
+    if(!loggedIn()){wrap.style.display='none';return}
+    wrap.style.display='';
+    thChatsBox.innerHTML='<div class="gb-sub">加载中…</div>';
+    Promise.all([
+      callFn('/functions/listChatRequests',{}).then(function(d){return resultOf(d).items||[]}).catch(function(){return []}),
+      callFn('/functions/listTreeHoleChats',{}).then(function(d){return resultOf(d).chats||[]}).catch(function(){return []})
+    ]).then(function(rs){
+      var reqs=rs[0],chats=rs[1],h='';
+      if(reqs.length){
+        h+='<div class="gb-sub" style="margin:8px 0 4px">收到的聊天申请</div>';
+        h+=reqs.map(function(it){
+          return '<div class="gb-item"><div class="gb-head">有人想和你聊聊 · '+esc(fmtTime(it.createdAt))+'</div><div class="gb-text2">悄悄话：“'+esc(it.whisperText||'')+'”</div><div class="gb-text2">对方说：'+esc(it.message||'')+'</div><div class="gb-acts"><button class="gb-mini" type="button" data-th-ok="'+esc(it.objectId)+'">同意</button><button class="gb-mini" type="button" data-th-no="'+esc(it.objectId)+'">拒绝</button></div></div>';
+        }).join('');
+      }
+      if(chats.length){
+        h+='<div class="gb-sub" style="margin:8px 0 4px">我的树洞聊天</div>';
+        h+=chats.map(function(c){
+          return '<div class="gb-item"><div class="gb-head">🌳 树洞聊天</div><div class="gb-text2">悄悄话：“'+esc(c.whisperText||'')+'”</div><div class="gb-text2">'+esc(c.lastText||'还没有消息')+'</div><div class="gb-acts"><button class="gb-mini" type="button" data-th-open="'+esc(c.chatId)+'" data-th-w="'+esc((c.whisperText||'').slice(0,60))+'">进入聊天</button></div></div>';
+        }).join('');
+      }
+      if(!h)h='<div class="gb-sub">还没有聊天申请，也没有进行中的树洞聊天</div>';
+      thChatsBox.innerHTML=h;
+    });
+  }
+  if(thChatsBox)thChatsBox.addEventListener('click',function(e){
+    var t=e.target;
+    var ok=t.getAttribute?t.getAttribute('data-th-ok'):null;
+    var no=t.getAttribute?t.getAttribute('data-th-no'):null;
+    var open=t.getAttribute?t.getAttribute('data-th-open'):null;
+    if(open){
+      var w=t.getAttribute('data-th-w')||'';
+      if(typeof window.openTreeHoleChatPage==='function')window.openTreeHoleChatPage(open,w);
+      return;
+    }
+    if(!ok&&!no)return;
+    t.disabled=true;
+    callFn('/functions/respondChatRequest',{objectId:ok||no,accept:!!ok}).then(function(d){
+      var r=resultOf(d);
+      loadTreeHoleChats();
+      if(ok&&r.chatId&&typeof window.openTreeHoleChatPage==='function')window.openTreeHoleChatPage(r.chatId,'');
+    }).catch(function(err){
+      alert('处理失败：'+(err&&err.message||'请稍后再试'));
+      loadTreeHoleChats();
+    });
+  });
+
+  /* 切到交流 Tab 时刷新树洞（switchTab 里调） */
+  window.loadTalkSections=function(){loadWhispers();loadTreeHoleChats();};
+
+  /* ---------- 聊天页面 ---------- */
+  var chatState={kind:null,peerId:null,chatId:null};
+  var chatTimer=null,convRows=[];
+  function stopChatPoll(){if(chatTimer){clearInterval(chatTimer);chatTimer=null}}
+  function closeChatPage(){
+    var p=$('chatPage');if(p)p.classList.remove('open');
+    stopChatPoll();
+    chatState={kind:null,peerId:null,chatId:null};
+  }
+  function renderChatMsgs(items,forceScroll){
+    var box=$('chatMsgs');if(!box)return;
+    var nearBottom=forceScroll||(box.scrollHeight-box.scrollTop-box.clientHeight<80);
+    if(!items.length){box.innerHTML='<div class="gb-sub">还没有消息，打个招呼吧 ✨</div>';return}
+    box.innerHTML=items.map(function(it){
+      var cls=it.mine?'th-chat-mine':'th-chat-theirs';
+      return '<div class="'+cls+'"><span class="th-bubble">'+esc(it.text)+'</span><div class="chat-time">'+esc(fmtTime(it.createdAt))+'</div></div>';
+    }).join('');
+    if(nearBottom)box.scrollTop=box.scrollHeight;
+  }
+  function renderConvList(friends,thChats){
+    var box=$('chatConvList');if(!box)return;
+    var rows=[];
+    (friends||[]).forEach(function(c){rows.push({kind:'friend',peerId:c.peerId,name:c.displayName||c.username||'好友',avatar:c.avatar||'',last:c.lastText||'',at:c.lastAt||'',sub:''})});
+    (thChats||[]).forEach(function(c){rows.push({kind:'treehole',chatId:c.chatId,name:'树洞聊天',avatar:'🌳',last:c.lastText||'',at:c.lastAt||'',sub:c.whisperText||''})});
+    rows.sort(function(a,b){return (b.at||'').localeCompare(a.at||'')});
+    convRows=rows;
+    if(!rows.length){box.innerHTML='<div class="gb-sub">还没有聊天，去好友里点“聊天”或在树洞申请聊天吧 ✨</div>';return}
+    box.innerHTML=rows.map(function(r,i){
+      var av=r.kind==='friend'?avatarHtml(r.avatar):'🌳';
+      var sub=r.kind==='friend'?esc(r.last||'还没有消息'):('“'+esc((r.sub||'').slice(0,20))+'” · '+esc(r.last||'还没有消息'));
+      return '<button class="chat-conv" type="button" data-conv="'+i+'"><span class="fr-av">'+av+'</span><span class="fr-name">'+esc(r.name)+'<small>'+sub+'</small></span></button>';
+    }).join('');
+  }
+  function loadConvList(){
+    var box=$('chatConvList');if(!box)return;
+    if(!loggedIn()){box.innerHTML='<div class="gb-sub">登录后才能看聊天哦</div>';return}
+    box.innerHTML='<div class="gb-sub">会话加载中…</div>';
+    Promise.all([
+      callFn('/functions/listConversations',{}).then(function(d){return resultOf(d).conversations||[]}).catch(function(){return []}),
+      callFn('/functions/listTreeHoleChats',{}).then(function(d){return resultOf(d).chats||[]}).catch(function(){return []})
+    ]).then(function(rs){renderConvList(rs[0],rs[1])});
+  }
+  function showConvList(){
+    chatState={kind:null,peerId:null,chatId:null};
+    stopChatPoll();
+    var back=$('chatBack');if(back)back.style.display='none';
+    var list=$('chatConvList');if(list)list.style.display='';
+    var msgs=$('chatMsgs');if(msgs)msgs.style.display='none';
+    var row=$('chatInputRow');if(row)row.style.display='none';
+    var t=$('chatTitle');if(t)t.textContent='💬 聊天';
+    var s=$('chatSub');if(s)s.textContent='点一个会话继续聊';
+    var m=$('chatMsg');if(m)m.textContent='';
+    loadConvList();
+  }
+  function openConvView(title,sub){
+    var p=$('chatPage');if(p)p.classList.add('open');
+    var back=$('chatBack');if(back)back.style.display='';
+    var list=$('chatConvList');if(list)list.style.display='none';
+    var msgs=$('chatMsgs');if(msgs)msgs.style.display='';
+    var row=$('chatInputRow');if(row)row.style.display='';
+    var t=$('chatTitle');if(t)t.textContent=title;
+    var s=$('chatSub');if(s)s.textContent=sub||'';
+    var m=$('chatMsg');if(m)m.textContent='';
+    var inp=$('chatInput');if(inp)inp.value='';
+  }
+  function loadFriendMsgs(quiet){
+    var box=$('chatMsgs');
+    if(!quiet&&box)box.innerHTML='<div class="gb-sub">消息加载中…</div>';
+    callFn('/functions/listChatMessages',{peerId:chatState.peerId}).then(function(d){
+      if(chatState.kind!=='friend')return;
+      var r=resultOf(d);
+      var p=r.peer||{};
+      var t=$('chatTitle');if(t)t.textContent='💬 '+(p.displayName||p.username||'好友');
+      renderChatMsgs(r.items||[],!quiet);
+    }).catch(function(err){
+      if(!quiet&&box)box.innerHTML='<div class="gb-sub">'+(isNotDeployed(err)?'💬 聊天正在上线，稍后再来看看':'加载失败：'+esc(err&&err.message||'请稍后再试'))+'</div>';
+    });
+  }
+  function loadTreeHoleMsgs(quiet){
+    var box=$('chatMsgs');
+    if(!quiet&&box)box.innerHTML='<div class="gb-sub">消息加载中…</div>';
+    callFn('/functions/listTreeHoleMessages',{chatId:chatState.chatId}).then(function(d){
+      if(chatState.kind!=='treehole')return;
+      renderChatMsgs(resultOf(d).items||[],!quiet);
+    }).catch(function(err){
+      if(!quiet&&box)box.innerHTML='<div class="gb-sub">'+(isNotDeployed(err)?'💬 聊天正在上线，稍后再来看看':'加载失败：'+esc(err&&err.message||'请稍后再试'))+'</div>';
+    });
+  }
+  function startChatPoll(){
+    stopChatPoll();
+    chatTimer=setInterval(function(){
+      var p=$('chatPage');
+      if(!p||!p.classList.contains('open')){stopChatPoll();return}
+      if(chatState.kind==='friend')loadFriendMsgs(true);
+      else if(chatState.kind==='treehole')loadTreeHoleMsgs(true);
+    },10000);
+  }
+  function sendChat(){
+    var inp=$('chatInput'),msg=$('chatMsg'),btn=$('chatSend');
+    if(!inp)return;
+    var text=(inp.value||'').trim();
+    if(!text){if(msg)msg.textContent='先写点什么再发送哦';return}
+    if(text.length>500){if(msg)msg.textContent='消息最多 500 字';return}
+    if(chatState.kind==='friend'){
+      if(!chatState.peerId)return;
+      if(btn)btn.disabled=true;
+      if(msg)msg.textContent='正在发送…';
+      callFn('/functions/sendChatMessage',{toUserId:chatState.peerId,text:text}).then(function(){
+        inp.value='';if(msg)msg.textContent='';loadFriendMsgs();
+      }).catch(function(err){if(msg)msg.textContent='发送失败：'+(err&&err.message||'请稍后再试')});
+      setTimeout(function(){if(btn)btn.disabled=false},1200);
+    }else if(chatState.kind==='treehole'){
+      if(!chatState.chatId)return;
+      if(btn)btn.disabled=true;
+      if(msg)msg.textContent='正在发送…';
+      callFn('/functions/sendTreeHoleMessage',{chatId:chatState.chatId,text:text}).then(function(){
+        inp.value='';if(msg)msg.textContent='';loadTreeHoleMsgs();
+      }).catch(function(err){if(msg)msg.textContent='发送失败：'+(err&&err.message||'请稍后再试')});
+      setTimeout(function(){if(btn)btn.disabled=false},1200);
+    }
+  }
+  window.openChatPage=function(){
+    if(!loggedIn()){if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}
+    showConvList();
+    var p=$('chatPage');if(p)p.classList.add('open');
+  };
+  window.openFriendChatPage=function(userId){
+    if(!loggedIn()){if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}
+    chatState={kind:'friend',peerId:userId,chatId:null};
+    openConvView('💬 聊天','正在加载…');
+    loadFriendMsgs();
+    startChatPoll();
+  };
+  window.openTreeHoleChatPage=function(chatId,whisperText){
+    if(!loggedIn()){if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}
+    chatState={kind:'treehole',peerId:null,chatId:chatId};
+    openConvView('🌳 树洞聊天',whisperText?('悄悄话：“'+whisperText.slice(0,30)+'”'):'匿名聊天，对方不知道你是谁');
+    loadTreeHoleMsgs();
+    startChatPoll();
+  };
+  var chatCloseBtn=$('chatClose');
+  if(chatCloseBtn)chatCloseBtn.addEventListener('click',closeChatPage);
+  var talkChatBtn=$('talkChatBtn');
+  if(talkChatBtn)talkChatBtn.addEventListener('click',function(){if(typeof window.openChatPage==='function')window.openChatPage()});
+  var chatBackBtn=$('chatBack');
+  if(chatBackBtn)chatBackBtn.addEventListener('click',function(){showConvList()});
+  var chatSendBtn=$('chatSend');
+  if(chatSendBtn)chatSendBtn.addEventListener('click',sendChat);
+  var chatInp=$('chatInput');
+  if(chatInp)chatInp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendChat()}});
+  var convListBox=$('chatConvList');
+  if(convListBox)convListBox.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-conv]'):null;
+    if(!t)return;
+    var r=convRows[+t.getAttribute('data-conv')];
+    if(!r)return;
+    if(r.kind==='friend')window.openFriendChatPage(r.peerId);
+    else window.openTreeHoleChatPage(r.chatId,r.sub||'');
+  });
 })();
 </script>
 <div id="proAdmin" style="display:none;position:fixed;inset:5%;z-index:9999;background:rgba(255,255,255,.55);color:#1c1917;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:20px;overflow:auto;backdrop-filter:none"><h2>高级管理台</h2><p>Ctrl+K搜索 · 收藏/最近访问在浏览器本地 · 数据可导出导入</p><button onclick="exportData()">导出JSON</button> <button onclick="importData()">导入JSON</button> <button onclick="localStorage.clear();location.reload()">恢复默认</button> <button onclick="document.getElementById('proAdmin').style.display='none'">关闭</button><textarea id="adminData" style="width:100%;height:40%;margin-top:12px"></textarea></div>
@@ -2515,34 +2984,30 @@ document.querySelectorAll('.card .ico').forEach(function(el){
 });
 /* Bento / 状态卡 / 壁纸取色 */
 var wrap=document.querySelector('.wrap'),wenan=$('wenanSection');
-// 状态卡做成可复用的片段：主页文案区上面一张，我的 Tab 顶上一张，两张内容同步更新
+// 状态卡只放主页文案区上面一张；“我的”里的状态/壁纸取色/快捷入口都删掉了（2026-12-31）
 var statusCardHtml='<div class="bento-card"><h3 class="st-title">✨ 你的状态</h3><div class="bento-big st-clock">--:--</div><div class="bento-sub st-date"></div><div class="bento-sub st-login"></div><div class="bento-sub st-fx"></div><div class="bento-sub"><span class="status-dot"></span><span class="st-net">在线</span> · <span class="st-battery">电量读取中</span></div></div>';
-if(wrap&&wenan&&!$('bento')){
- var b=document.createElement('section');b.id='bento';b.setAttribute('aria-label','状态与快捷入口');
- b.innerHTML=statusCardHtml
- +'<div class="bento-card"><h3>🎨 壁纸取色</h3><div class="bento-sub" id="paletteMsg">自动跟随当前壁纸，也可以点色块换氛围。</div><div class="swatch-row">'
- +[['#7dd3fc','#a78bfa'],['#f9a8d4','#fda4af'],['#86efac','#5eead4'],['#fde68a','#fca5a5'],['#c4b5fd','#93c5fd']].map(function(c){return '<button class="swatch" aria-label="换氛围色" data-a="'+c[0]+'" data-b="'+c[1]+'" style="background:linear-gradient(145deg,'+c[0]+','+c[1]+')"></button>'}).join('')
- +'</div><div class="bento-actions"><button id="bentoWall">换一张壁纸</button></div></div>'
- +'<div class="bento-card"><h3>⌘ 快捷入口</h3><div class="bento-sub">Ctrl / ⌘ + K 搜全部工具，也可以点下面打开。</div><div class="bento-actions"><button id="bentoCmd">打开命令面板</button><button id="bentoMusic">音乐小球</button><button id="bentoTop">回到顶部</button></div></div>';
- var slot=document.getElementById('meStatusSlot');
- if(slot){slot.appendChild(b);
-  // 主页文案区上面再放一张状态卡（我的 Tab 那张留着不动）
-  if(!$('bentoHome')){var hb=document.createElement('section');hb.id='bentoHome';hb.setAttribute('aria-label','你的状态');hb.innerHTML=statusCardHtml;wenan.parentNode.insertBefore(hb,wenan);}
- }else wenan.parentNode.insertBefore(b,wenan);
+if(wrap&&wenan&&!$('bentoHome')){
+ var hb=document.createElement('section');hb.id='bentoHome';hb.setAttribute('aria-label','你的状态');hb.innerHTML=statusCardHtml;wenan.parentNode.insertBefore(hb,wenan);
+}
+function getFestival(d){
+ var m=d.getMonth()+1,day=d.getDate(),y=d.getFullYear();
+ var solar={'1-1':'元旦','2-14':'情人节','3-8':'妇女节','4-1':'愚人节','5-1':'劳动节','5-4':'青年节','6-1':'儿童节','7-1':'建党节','8-1':'建军节','9-10':'教师节','10-1':'国庆节','10-31':'万圣节','11-11':'光棍节','12-24':'平安夜','12-25':'圣诞节','12-31':'跨年夜'};
+ var lunar={'2026-2-16':'除夕','2026-2-17':'春节','2026-3-3':'元宵节','2026-4-5':'清明节','2026-6-19':'端午节','2026-8-19':'七夕','2026-9-25':'中秋节','2026-10-18':'重阳节','2027-2-5':'除夕','2027-2-6':'春节','2027-2-20':'元宵节','2027-4-5':'清明节','2027-6-9':'端午节','2027-8-8':'七夕','2027-9-15':'中秋节','2027-10-8':'重阳节'};
+ return lunar[y+'-'+m+'-'+day]||solar[m+'-'+day]||'';
 }
 function tick(){
  var d=new Date();
  var clocks=document.querySelectorAll('.st-clock');if(!clocks.length)return;
  var tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
  var h=d.getHours(),g=h<6?'夜深了，慢慢来':h<12?'早上好，今天也热爱生活':h<18?'下午好，愿你顺顺利利':'晚上好，辛苦啦';
- var dt=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];
+ var dt=g+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];var fv=getFestival(d);if(fv)dt+=' · 今天是'+fv;
  var who=localStorage.getItem('chuan_member_name')||'';
  var net=navigator.onLine?('在线'+(navigator.connection&&navigator.connection.effectiveType?' · '+navigator.connection.effectiveType.toUpperCase():'')):'离线';
  clocks.forEach(function(c){c.textContent=tm});
  document.querySelectorAll('.st-date').forEach(function(e){e.textContent=dt});
  document.querySelectorAll('.st-title').forEach(function(e){e.textContent=who?('✨ '+who+'的状态'):'✨ 你的状态'});
  document.querySelectorAll('.st-login').forEach(function(e){e.textContent=who?('已登录：'+who+' · 在线'):''});
- if(window.ChuanFxLabel)document.querySelectorAll('.st-fx').forEach(function(e){e.textContent='特效：'+window.ChuanFxLabel+' · 每次进来换一种'});
+ document.querySelectorAll('.st-fx').forEach(function(e){e.style.display='none'});
  document.querySelectorAll('.st-net').forEach(function(e){e.textContent=net});
 }
 tick();setInterval(tick,10000);addEventListener('online',tick);addEventListener('offline',tick);
@@ -2851,9 +3316,18 @@ setInterval(function(){var ov=$('adminOverlay');if(ov&&ov.classList.contains('op
 </nav>
 <div class="bt-modal" id="btModal"><div class="bt-box">
   <div style="font-size:26px">🍾</div>
+  <div class="bt-title" id="btModalTitle"></div>
   <div class="bt-big" id="btModalText"></div>
   <div class="bt-meta" id="btModalMeta"></div>
+  <div id="btReplyBox" style="display:none;margin-top:4px">
+    <textarea class="gb-text" id="btReplyText" maxlength="300" placeholder="回一句悄悄话给瓶主…（最多 300 字）"></textarea>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:8px">
+      <button class="gb-btn" id="btReplySend" type="button">发送回复</button>
+      <button class="gb-btn ghost" id="btReplyCancel" type="button">取消</button>
+    </div>
+  </div>
   <div class="bt-btns">
+    <button class="gb-btn" id="btModalReply" type="button">💬 回复</button>
     <button class="gb-btn" id="btModalAdd" type="button">＋ 加好友</button>
     <button class="gb-btn ghost" id="btModalAgain" type="button">再捞一个</button>
     <button class="gb-btn ghost" id="btModalClose" type="button">关闭</button>
@@ -2861,6 +3335,21 @@ setInterval(function(){var ov=$('adminOverlay');if(ov&&ov.classList.contains('op
   <div class="bt-links"><button class="gb-mini" id="btModalReport" type="button">举报</button><button class="gb-mini" id="btModalDel" type="button" style="display:none">删除</button></div>
   <div class="gb-msg" id="btModalMsg"></div>
 </div></div>
+<!-- 聊天页面：全屏浮层，好友聊天和树洞聊天都在这儿 -->
+<div class="chat-page" id="chatPage">
+  <div class="chat-head">
+    <button class="gb-mini" id="chatBack" type="button" style="display:none">‹ 返回</button>
+    <div class="chat-title-wrap"><div class="chat-title" id="chatTitle">💬 聊天</div><div class="chat-sub" id="chatSub">点一个会话继续聊</div></div>
+    <button class="gb-mini" id="chatClose" type="button">关闭</button>
+  </div>
+  <div class="chat-list" id="chatConvList"><div class="gb-sub">会话加载中…</div></div>
+  <div class="chat-msgs" id="chatMsgs" style="display:none"></div>
+  <div class="chat-input-row" id="chatInputRow" style="display:none">
+    <input class="gb-input" id="chatInput" type="text" maxlength="500" placeholder="说点什么…" style="flex:1;min-width:0">
+    <button class="gb-btn" id="chatSend" type="button">发送</button>
+  </div>
+  <div class="gb-msg" id="chatMsg" style="padding:0 16px 12px"></div>
+</div>
 <div class="hm-form" id="hmFormModal"><div class="box">
   <h3 id="hmFormTitle">＋ 添加足迹</h3>
   <form id="hmFpForm" onsubmit="return false">
@@ -2948,9 +3437,10 @@ function switchTab(i,scrollTop){
   try{localStorage.setItem('chuan_tab',TABS[cur])}catch(e){}
   fixTabHeight();
   if(scrollTop!==false)window.scrollTo(0,0);
+  if(scrollTop!==false)setTimeout(function(){window.scrollTo(0,0)},380); // 高度过渡落稳后再定一次位，避免“我的”差一屏
   if((TABS[cur]==='home'||TABS[cur]==='me')&&window.__hmResize)window.__hmResize();
-  if(TABS[cur]==='talk')loadFriends();
-  if(TABS[cur]==='about'&&typeof loadAbout==='function')loadAbout();
+  if(TABS[cur]==='talk'){loadFriends();if(typeof loadTalkSections==='function')loadTalkSections();}
+  if(TABS[cur]==='about'&&typeof loadAbout==='function'){loadAbout();var ab=$('aboutSection');if(ab){ab.classList.remove('about-open');void ab.offsetWidth;ab.classList.add('about-open');}}
   if(TABS[cur]==='me')renderMe();
 }
 window.switchTab=function(i){switchTab(i)};
@@ -3097,6 +3587,56 @@ if(meSaveBtn)meSaveBtn.onclick=function(){
   });
   setTimeout(function(){meSaveBtn.disabled=false},1500);
 };
+// 从相册选一张换头像：前端先压到 512px 以内转 JPEG，再用会员身份传到后端
+var meAvFile=$('meAvatarFile'),meAvBtn=$('meAvatarUploadBtn'),meAvMsg=$('meAvatarMsg');
+function uploadMemberFile(blob,name){
+  var cfg=window.CHUAN_BACKEND||{};
+  var tk='';try{tk=localStorage.getItem('chuan_member_token')||''}catch(e){}
+  return fetch((cfg.serverURL||'https://parseapi.back4app.com')+'/files/'+encodeURIComponent(name),{method:'POST',headers:{'X-Parse-Application-Id':cfg.appId||'','X-Parse-Javascript-Key':cfg.jsKey||'','X-Parse-Session-Token':tk,'Content-Type':blob.type||'image/jpeg'},body:blob}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'上传失败');return d})});
+}
+function compressAvatar(file){
+  return new Promise(function(res,rej){
+    var img=new Image();
+    img.onload=function(){
+      var w=img.width,h=img.height,sc=Math.min(1,512/Math.max(w,h));
+      var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*sc));cv.height=Math.max(1,Math.round(h*sc));
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      cv.toBlob(function(b){if(b)res(b);else rej(new Error('图片处理失败'))},'image/jpeg',0.85);
+    };
+    img.onerror=function(){rej(new Error('这张图打不开，换一张试试'))};
+    img.src=URL.createObjectURL(file);
+  });
+}
+if(meAvBtn&&meAvFile)meAvBtn.onclick=function(){meAvFile.click()};
+if(meAvFile)meAvFile.addEventListener('change',function(){
+  var f=meAvFile.files&&meAvFile.files[0];
+  if(!f)return;
+  meAvFile.value='';
+  if(!f.type||f.type.indexOf('image/')!==0){if(meAvMsg)meAvMsg.textContent='选一张图片哦';return}
+  if(!loggedIn()){if(meAvMsg)meAvMsg.textContent='换头像要先登录哦';if(window.chuanOpenAuth)window.chuanOpenAuth('login');return}
+  if(meAvMsg)meAvMsg.textContent='正在处理图片…';
+  compressAvatar(f).then(function(blob){
+    if(meAvMsg)meAvMsg.textContent='正在上传头像…';
+    return uploadMemberFile(blob,'avatar-'+Date.now()+'.jpg');
+  }).then(function(up){
+    var url=up.url||'';
+    if(!url)throw new Error('上传失败');
+    var dn=$('meDisplayName'),bi=$('meBioInput');
+    var name=dn?dn.value.trim():'',bio=bi?bi.value.trim():'';
+    if(!name){if(meAvMsg)meAvMsg.textContent='先填一下名字再换头像哦';return}
+    return callFn('/functions/updateProfile',{displayName:name,avatar:url,bio:bio}).then(function(){
+      meAvatarUrl=url;meAvatarSel='';
+      var avEl=$('meAvatar');if(avEl)avEl.innerHTML=avatarHtml(url);
+      var au=$('meAvatarUrl');if(au)au.value=url;
+      renderAvPicks();
+      if(meAvMsg)meAvMsg.textContent='✅ 头像换好啦';
+      renderMe();
+      if(window.__fixTabHeight)window.__fixTabHeight();
+    });
+  }).catch(function(err){
+    if(meAvMsg)meAvMsg.textContent='换头像失败：'+(err&&err.message||'请稍后再试');
+  });
+});
 // 网站版本：GitHub 最新提交；拿不到就显示当天日期版
 (function(){
   var el=$('meVersion');if(!el)return;
@@ -3137,10 +3677,16 @@ function loadFriends(){
     if(!list.length){ls.innerHTML='<div class="gb-sub">还没有好友，去漂流瓶里捞一个认识一下吧 ✨</div>';return}
     ls.innerHTML=list.map(function(f){
       var nm=f.displayName||f.username||'匿名';
-      return '<div class="fr-item"><span class="fr-av">'+avatarHtml(f.avatar)+'</span><span class="fr-name">'+esc(nm)+'<small>'+esc(f.username||'')+'</small></span></div>';
+      return '<div class="fr-item"><span class="fr-av">'+avatarHtml(f.avatar)+'</span><span class="fr-name">'+esc(nm)+'<small>'+esc(f.username||'')+'</small></span><button class="gb-mini" type="button" data-fr-chat="'+esc(f.userId)+'">💬 聊天</button></div>';
     }).join('');
   }).catch(function(){if(ls)ls.innerHTML='<div class="gb-sub">好友列表加载失败，稍后再试</div>'});
 }
+var frListBox=$('frList');
+if(frListBox)frListBox.addEventListener('click',function(e){
+  var t=e.target,chat=t.getAttribute?t.getAttribute('data-fr-chat'):null;
+  if(!chat)return;
+  if(typeof openFriendChatPage==='function')openFriendChatPage(chat);
+});
 var frLoginBtn=$('frLoginBtn');
 if(frLoginBtn)frLoginBtn.onclick=function(){if(window.chuanOpenAuth)window.chuanOpenAuth('login')};
 var frReqBox=$('frRequests');
@@ -3247,7 +3793,7 @@ function loadLocal(){try{return JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]'
 function saveLocal(list){try{localStorage.setItem(LOCAL_KEY,JSON.stringify(list))}catch(e){}}
 
 var entries=[];
-var chart=null, geoJson=null, echartsOK=false;
+var leafletMap=null, leafletRoute=null, leafletReady=false, leafletMarkers=[], replayTimer=null;
 function myId(){try{return localStorage.getItem('chuan_member_id')||''}catch(e){return ''}}
 function myName(){try{return localStorage.getItem('chuan_member_name')||''}catch(e){return ''}}
 function loggedIn(){try{return !!localStorage.getItem('chuan_member_token')}catch(e){return false}}
@@ -3333,25 +3879,28 @@ function loadScript(src){
     var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error(src))};document.head.appendChild(s);
   });
 }
-function loadECharts(){
-  if(window.echarts)return Promise.resolve();
-  var cdns=[
-    'https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js',
-    'https://unpkg.com/echarts@5.6.0/dist/echarts.min.js',
-    'https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js'
-  ];
-  var p=Promise.reject();
-  cdns.forEach(function(u){p=p.catch(function(){return loadScript(u)})});
-  return p.then(function(){echartsOK=!!window.echarts});
+function loadCSS(href){
+  return new Promise(function(res,rej){
+    var l=document.createElement('link');l.rel='stylesheet';l.href=href;l.onload=res;l.onerror=function(){rej(new Error(href))};document.head.appendChild(l);
+  });
 }
-function loadGeo(){
-  var urls=[
-    'https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json',
-    'https://geo.datav.aliyun.com/areas_v3/bound/100000.json'
+function loadLeaflet(){
+  if(window.L)return Promise.resolve();
+  var cssUrls=[
+    'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
+    'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
   ];
-  var p=Promise.reject();
-  urls.forEach(function(u){p=p.catch(function(){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()})})});
-  return p;
+  var jsUrls=[
+    'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
+    'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
+  ];
+  var pc=Promise.reject();
+  cssUrls.forEach(function(u){pc=pc.catch(function(){return loadCSS(u)})});
+  return pc.catch(function(){return Promise.resolve()}).then(function(){
+    var pj=Promise.reject();
+    jsUrls.forEach(function(u){pj=pj.catch(function(){return loadScript(u)})});
+    return pj.then(function(){leafletReady=!!window.L});
+  });
 }
 function cityAgg(){
   var m={};
@@ -3378,57 +3927,58 @@ function routeCoords(){
   });
   return pts;
 }
-function buildOption(){
-  var cities=cityAgg();
-  var route=routeCoords();
-  var regions=[];
-  if(geoJson){
-    var provs={};entries.forEach(function(e){if(e.province)provs[e.province]=1});
-    Object.keys(provs).forEach(function(p){
-      var f=geoJson.features.find(function(ft){return ft.properties&&ft.properties.name&&ft.properties.name.indexOf(p)===0});
-      if(f)regions.push({name:f.properties.name,itemStyle:{areaColor:'rgba(64,158,255,.45)'}});
-    });
+function buildLeaflet(){
+  if(!leafletMap||!window.L)return;
+  leafletMarkers.forEach(function(mk){leafletMap.removeLayer(mk)});leafletMarkers=[];
+  if(leafletRoute){leafletMap.removeLayer(leafletRoute);leafletRoute=null;}
+  var cities=cityAgg(),route=routeCoords();
+  if(route.length>1){
+    leafletRoute=window.L.polyline(route.map(function(c){return [c[1],c[0]]}),{color:'#ffd166',weight:3,opacity:.85}).addTo(leafletMap);
   }
-  var lines=route.length>1?[{coords:route}]:[];
-  return {
-    tooltip:{trigger:'item',formatter:function(p){
-      if(p.seriesType==='scatter')return p.data.name+' · '+p.data.province+'<br>到访 '+p.data.count+' 次 · 最近 '+p.data.last;
-      return p.name||'';
-    }},
-    geo:{map:'china',roam:true,scaleLimit:{min:.8,max:6},label:{show:false},
-      itemStyle:{areaColor:'rgba(255,255,255,.07)',borderColor:'rgba(255,255,255,.4)'},
-      emphasis:{label:{show:false},itemStyle:{areaColor:'rgba(64,158,255,.35)'}},
-      regions:regions},
-    series:[
-      {type:'lines',coordinateSystem:'geo',zlevel:2,polyline:false,
-        effect:{show:true,period:6,trailLength:.4,symbol:'circle',symbolSize:6,color:'#ffd166'},
-        lineStyle:{color:'rgba(255,209,102,.55)',width:2,curveness:.15},
-        data:lines},
-      {type:'effectScatter',coordinateSystem:'geo',zlevel:3,rippleEffect:{brushType:'stroke',scale:2.6},
-        label:{show:true,formatter:'{b}',position:'right',color:'#fff',fontSize:12,textBorderColor:'rgba(0,0,0,.6)',textBorderWidth:2},
-        symbolSize:function(v,d){return 8+Math.min(d.data.count,5)*2},
-        itemStyle:{color:'#ff5d8f',shadowBlur:8,shadowColor:'#ff5d8f'},
-        data:cities.map(function(c){return {name:c.name,province:c.province,count:c.count,last:c.last,value:c.coord.concat([c.count])}})}
-    ]
-  };
+  cities.forEach(function(c){
+    var mk=window.L.circleMarker([c.coord[1],c.coord[0]],{radius:8+Math.min(c.count,5)*2,color:'#fff',weight:2,fillColor:'#ff5d8f',fillOpacity:.92});
+    mk.bindPopup('<b>'+esc(c.name)+'</b>'+(c.province?' · '+esc(c.province):'')+'<br>到访 '+c.count+' 次 · 最近 '+esc(c.last||''));
+    mk.on('click',function(){showCity(c.name)});
+    mk.addTo(leafletMap);leafletMarkers.push(mk);
+  });
+  if(cities.length){
+    leafletMap.fitBounds(window.L.latLngBounds(cities.map(function(c){return [c.coord[1],c.coord[0]]})).pad(0.35));
+  }else{
+    leafletMap.setView([34.5,108.9],4);
+  }
+}
+/* 重播路线动画：一个小亮点沿着路线走一遍 */
+function replayRoute(){
+  if(!leafletMap||!window.L)return;
+  var route=routeCoords();
+  if(route.length<2){refreshMap();return}
+  refreshMap();
+  var pts=route.map(function(c){return [c[1],c[0]]});
+  var dot=window.L.circleMarker(pts[0],{radius:7,color:'#ffd166',weight:2,fillColor:'#ffd166',fillOpacity:.95}).addTo(leafletMap);
+  var i=0,steps=60,total=pts.length-1;
+  if(replayTimer)clearInterval(replayTimer);
+  replayTimer=setInterval(function(){
+    i++;
+    var t=i/steps*total,idx=Math.min(Math.floor(t),total-1),f=t-idx;
+    var a=pts[idx],b=pts[idx+1];
+    dot.setLatLng([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);
+    if(i>=steps){clearInterval(replayTimer);replayTimer=null;setTimeout(function(){if(leafletMap)leafletMap.removeLayer(dot)},600);}
+  },33);
 }
 function initMap(){
   var msg=$('hmMapMsg'),mapEl=$('hmMap');
   if(!mapEl)return;
-  if(!echartsOK){if(msg){msg.style.display='block';msg.textContent='地图组件没加载出来（网络可能打不开 CDN），时间轴和统计在下面还能看，刷新再试试。';}return}
-  loadGeo().then(function(g){
-    geoJson=g;echarts.registerMap('china',g);
-    chart=echarts.init(mapEl);
-    chart.setOption(buildOption());
-    chart.on('click',function(p){if(p.seriesType==='effectScatter')showCity(p.data.name)});
-    addEventListener('resize',function(){if(chart)chart.resize()});
-  }).catch(function(){
-    if(msg){msg.style.display='block';msg.textContent='中国地图数据没加载出来（地图源暂时打不开），时间轴和统计在下面还能看，刷新再试试。';}
-  });
+  if(!leafletReady||!window.L){if(msg){msg.style.display='block';msg.textContent='地图组件没加载出来（网络可能打不开 CDN），时间轴和统计在下面还能看，刷新再试试。';}return}
+  if(leafletMap){buildLeaflet();return}
+  leafletMap=window.L.map(mapEl,{scrollWheelZoom:true});
+  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(leafletMap);
+  leafletMap.setView([34.5,108.9],4);
+  buildLeaflet();
+  addEventListener('resize',function(){if(leafletMap)leafletMap.invalidateSize()});
 }
-function refreshMap(){if(chart)chart.setOption(buildOption(),true)}
-window.__hmResize=function(){if(chart)chart.resize()};
-var rb=$('hmReplay');if(rb)rb.onclick=function(){refreshMap()};
+function refreshMap(){if(leafletMap)buildLeaflet()}
+window.__hmResize=function(){if(leafletMap)leafletMap.invalidateSize()};
+var rb=$('hmReplay');if(rb)rb.onclick=function(){replayRoute()};
 
 /* ---------- 城市详情 ---------- */
 function showCity(city){
@@ -3543,15 +4093,15 @@ function renderAll(){
   if(addBtn)addBtn.style.display=loggedIn()?'':'none';
   renderStats();
   renderTimeline();
-  if(chart)refreshMap();
-  else if(echartsOK)initMap();
+  if(leafletMap)refreshMap();
+  else if(leafletReady)initMap();
   if(window.__fixTabHeight)window.__fixTabHeight();
 }
 window.__hmRefresh=function(){loadData()};
 
 loadData();
-loadECharts().then(function(){if(!chart)initMap()}).catch(function(){
-  echartsOK=false;
+loadLeaflet().then(function(){if(!leafletMap)initMap()}).catch(function(){
+  leafletReady=false;
   var m=$('hmMapMsg');if(m){m.style.display='block';m.textContent='地图组件没加载出来（网络可能打不开 CDN），时间轴和统计在下面还能看，刷新再试试。';}
 });
 })();
