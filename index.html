@@ -31,6 +31,11 @@
   .tags{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .tag{height:38px;line-height:38px;padding:0 18px;border-radius:999px;background:rgba(20,35,60,.55);border:1px solid #33507a;font-size:14px;transition:.25s}
   .tag:hover{transform:translateY(-3px);border-color:#38bdf8}
+  .site-status{margin:18px auto 0;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:8px 10px 8px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .site-status b{color:#fff}
+  .site-status .ss-sep{opacity:.55}
+  .site-status .ss-save{border:1px solid rgba(255,255,255,.35);background:rgba(56,189,248,.22);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .site-status .ss-save:active{transform:scale(.96)}
   .tag b{color:#38bdf8;font-weight:600}
   .love{margin-top:34px;font-size:27px;font-weight:800}
   .love span{color:#38bdf8}
@@ -371,6 +376,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     <span class="tag"><b>◆</b> 废物</span>
     <span class="tag"><b>◆</b> 忧郁</span>
   </div>
+  <div class="site-status" id="siteStatus"><span>🕐 已运行 <b id="ssUptime">—</b></span><span class="ss-sep">·</span><span>👁 总访问 <b id="ssTotal">—</b></span><span class="ss-sep">·</span><span>📅 今日 <b id="ssToday">—</b></span><button class="ss-save" id="ssSaveBg" type="button">💾 保存壁纸</button></div>
   <div class="love">热爱 <span id="loveWord">生活</span></div>
   <div class="love-line"></div>
 <script>
@@ -1366,6 +1372,53 @@ $('ymSearch').oninput=renderYM;renderYM();
     var g=await gdSearch(name);if(g)out.push(g);
     var qq=await qqCandidates(name);return out.concat(qq);
   }
+  // 试听过滤：读一段音频的真实时长。VIP 歌在星之阁/江江可能只给 30 秒试听链接，
+  // 实测：星之阁 VIP（我会等、如果爱忘了）返回的 mp3 恰好 30.0 秒、约 480KB；
+  // 整首都在 3 分钟以上。时长 <60 秒就当试听跳过；读不到时长时不拦（不断网就播）。
+  function waitDuration(el,ms){
+    return new Promise(function(res){
+      var done=false;
+      function fin(v){if(done)return;done=true;cleanup();res(v)}
+      function check(){if(isFinite(el.duration)&&el.duration>0){fin(el.duration);return true}return false}
+      function cleanup(){clearTimeout(to);el.removeEventListener('loadedmetadata',onMeta);el.removeEventListener('durationchange',onDur);el.removeEventListener('error',onErr)}
+      function onMeta(){check()}
+      function onDur(){check()}
+      function onErr(){fin(NaN)}
+      if(check())return;
+      var to=setTimeout(function(){fin(el.duration)},ms);
+      el.addEventListener('loadedmetadata',onMeta);
+      el.addEventListener('durationchange',onDur);
+      el.addEventListener('error',onErr);
+    });
+  }
+  // 候选链接缓存（30 分钟）：播一首时顺手解析下一首的直链，点下一首不用等接口；
+  // 直链带签名会过期，缓存只留 30 分钟。页面一加载就自动解析第一首（on-load playCurrent），
+  // 浏览器拦自动播放时直链已设到 audio 上开始缓冲，点一下就能立刻播。
+  var candCache={},candPending={};
+  async function resolveCands(name){
+    var cands=await fetchCandidates(name);
+    for(var i=0;i<cands.length;i++){
+      var s=cands[i];
+      if(s.jjId&&!s.url){try{s.url=await jjUrl(s.jjId)}catch(e){}}
+      if(s.gdId&&!s.url){try{s.url=await gdUrl(s.gdId)}catch(e){}}
+    }
+    var list=cands.filter(function(s){return !!s.url});
+    candCache[name]={at:Date.now(),list:list};
+    return list;
+  }
+  function getCandidates(name){
+    var c=candCache[name];
+    if(c&&Date.now()-c.at<30*60*1000)return Promise.resolve(c.list);
+    if(candPending[name])return candPending[name];
+    var p=resolveCands(name);
+    candPending[name]=p;
+    p.then(function(){delete candPending[name]},function(){delete candPending[name]});
+    return p;
+  }
+  function prefetchNext(){
+    if(isLocal())return;
+    try{getCandidates(order[(cur+1)%order.length].n)}catch(e){}
+  }
   async function playCurrent(){
     show();
     if(isLocal()){
@@ -1379,18 +1432,20 @@ $('ymSearch').oninput=renderYM;renderYM();
       catch(e){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。'}
       return;
     }
-    if(audio.src&&audio.dataset.song===order[cur].n&&!audio.paused){setPlaying(true);return}
-    if(audio.src&&audio.dataset.song===order[cur].n){try{await audio.play();setPlaying(true);return}catch(e){if(e&&e.name==='NotAllowedError'){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。';return}}}
+    if(audio.src&&audio.dataset.song===order[cur].n&&!audio.paused){setPlaying(true);prefetchNext();return}
+    if(audio.src&&audio.dataset.song===order[cur].n){try{await audio.play();setPlaying(true);prefetchNext();return}catch(e){if(e&&e.name==='NotAllowedError'){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。';return}}}
     statusEl.textContent='正在找《'+order[cur].n+'》原曲…';playBtn.textContent='⏳ 查找中';
-    var cands=await fetchCandidates(order[cur].n);
+    var cands=await getCandidates(order[cur].n);
     for(var i=0;i<cands.length;i++){
       var song=cands[i];
       if(song.jjId&&!song.url){statusEl.textContent='正在用江江音源找《'+song.name+'》…';song.url=await jjUrl(song.jjId);if(!song.url)continue}
       if(song.gdId&&!song.url){statusEl.textContent='备用接口也慢，正在用GD音乐台找《'+song.name+'》…';song.url=await gdUrl(song.gdId);if(!song.url)continue}
       audio.src=song.url;audio.dataset.song=order[cur].n;
+      var _dur=await waitDuration(audio,10000);
+      if(isFinite(_dur)&&_dur>0&&_dur<60){audio.pause();audio.removeAttribute('src');delete audio.dataset.song;continue}
       try{
         await Promise.race([audio.play(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},song.timeoutMs||20000)})]);
-        setPlaying(true);statusEl.textContent='正在播放原曲《'+song.name+'》- '+song.artist+'（'+song.via+'）';return;
+        setPlaying(true);statusEl.textContent='正在播放原曲《'+song.name+'》- '+song.artist+'（'+song.via+'）';prefetchNext();return;
       }catch(e){
         if(e&&e.name==='NotAllowedError'){setPlaying(false);statusEl.textContent='浏览器拦了自动播放，点一下页面任意处就会开始播。';return}
         audio.pause();audio.removeAttribute('src');delete audio.dataset.song;
@@ -1424,12 +1479,14 @@ $('ymSearch').oninput=renderYM;renderYM();
     var qi=order.findIndex(function(x){return x.n===q||x.n.indexOf(q)===0||q.indexOf(x.n)===0});
     if(qi>=0){cur=qi;show();playCurrent();return}
     playBtn.textContent='⏳ 查找中';statusEl.textContent='正在找《'+q+'》原曲…';
-    var cands=await fetchCandidates(q);
+    var cands=await getCandidates(q);
     for(var i=0;i<cands.length;i++){
       var song=cands[i];
       if(song.jjId&&!song.url){song.url=await jjUrl(song.jjId);if(!song.url)continue}
       if(song.gdId&&!song.url){song.url=await gdUrl(song.gdId);if(!song.url)continue}
       audio.src=song.url;audio.dataset.song='search:'+q;
+      var _dur=await waitDuration(audio,10000);
+      if(isFinite(_dur)&&_dur>0&&_dur<60){audio.pause();audio.removeAttribute('src');delete audio.dataset.song;continue}
       try{
         await Promise.race([audio.play(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},song.timeoutMs||20000)})]);
         setPlaying(true);info.textContent='搜到的歌：《'+song.name+'》'+(song.artist?' - '+song.artist:'');statusEl.textContent='正在播放原曲《'+song.name+'》- '+song.artist+'（'+song.via+'）';return;
@@ -1711,6 +1768,14 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     return api('/functions/visitorStats', { method: 'POST', body: {} });
   }
 
+  // 公开站点统计（总数+今日）：调新云函数 getSiteStats（masterKey 在服务端计数，
+  // 只返回两个数字，不暴露任何访客行）。函数未部署时抛错，调用方显示“—”。
+  async function siteStats() {
+    var data = await api('/functions/getSiteStats', { method: 'POST', body: {} });
+    var r = data.result || data;
+    return { total: Number(r.total) || 0, today: Number(r.today) || 0 };
+  }
+
   async function listVisitors(limit) {
     var data = await api('/classes/VisitorLog?order=-createdAt&limit=' + (limit || 100));
     return data.results || [];
@@ -1787,6 +1852,7 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
     listVisitors: listVisitors,
     listUsers: listUsers,
     visitorStats: visitorStats,
+    siteStats: siteStats,
     listMusic: listMusic,
     uploadMusic: uploadMusic,
     deleteMusic: deleteMusic,
@@ -1822,6 +1888,53 @@ document.getElementById('wenanFav').onclick=function(){var m=document.getElement
   }
 })();
 
+</script>
+<script>
+// 网站状态条（顶部头像旁）：运行时间 + 总访问 + 今日访问 + 保存当前壁纸
+// 运行时间起算：本站仓库最早提交 9e20f74b（2026-12-29T16:43:31Z，即北京时间 2026-12-30 00:43），GitHub 提交记录可核实。
+// 访问量走新云函数 getSiteStats（masterKey 在服务端计数，只返回两个数字）；
+// 函数未部署或请求失败时显示“—”，绝不编数字。
+(function(){
+  var BORN=new Date('2026-12-29T16:43:31Z').getTime();
+  function fmtUptime(){
+    var ms=Date.now()-BORN;if(ms<0)ms=0;
+    var h=Math.floor(ms/3600000),d=Math.floor(h/24);h=h%24;
+    return d>0?(d+' 天 '+h+' 小时'):(h+' 小时');
+  }
+  function paintUptime(){var el=document.getElementById('ssUptime');if(el)el.textContent=fmtUptime()}
+  paintUptime();setInterval(paintUptime,60000);
+  function fillStats(){
+    var t=document.getElementById('ssTotal'),td=document.getElementById('ssToday');
+    if(!t||!td)return;
+    if(!(window.ChuanBackend&&ChuanBackend.siteStats))return;
+    ChuanBackend.siteStats().then(function(s){
+      t.textContent=s.total;td.textContent=s.today;
+    }).catch(function(){/* 函数未部署或网络失败，留“—” */});
+  }
+  setTimeout(fillStats,1500);
+  var btn=document.getElementById('ssSaveBg');
+  if(btn)btn.addEventListener('click',function(){
+    var url=window._currentBgUrl||'';
+    if(!url){btn.textContent='还没加载好壁纸';setTimeout(function(){btn.textContent='💾 保存壁纸'},2000);return}
+    btn.textContent='正在保存…';
+    var done=function(ok){
+      btn.textContent=ok?'已保存 ✓':'已在新标签页打开，长按可保存';
+      setTimeout(function(){btn.textContent='💾 保存壁纸'},2500);
+    };
+    fetch(url,{mode:'cors',cache:'force-cache'}).then(function(r){
+      if(!r.ok)throw new Error('http '+r.status);
+      return r.blob();
+    }).then(function(b){
+      var a=document.createElement('a');
+      var d=new Date(),pad=function(n){return (n<10?'0':'')+n};
+      a.href=URL.createObjectURL(b);
+      a.download='川的壁纸-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.jpg';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},5000);
+      done(true);
+    }).catch(function(){window.open(url,'_blank');done(false)});
+  });
+})();
 </script>
 <div id="proAdmin" style="display:none;position:fixed;inset:5%;z-index:9999;background:rgba(255,255,255,.55);color:#1c1917;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:20px;overflow:auto;backdrop-filter:none"><h2>高级管理台</h2><p>Ctrl+K搜索 · 收藏/最近访问在浏览器本地 · 数据可导出导入</p><button onclick="exportData()">导出JSON</button> <button onclick="importData()">导入JSON</button> <button onclick="localStorage.clear();location.reload()">恢复默认</button> <button onclick="document.getElementById('proAdmin').style.display='none'">关闭</button><textarea id="adminData" style="width:100%;height:40%;margin-top:12px"></textarea></div>
 <script>document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventDefault();let q=prompt('搜索工具');if(q)document.querySelectorAll('.card').forEach(c=>c.style.display=c.textContent.includes(q)?'':'none')}if(e.key=='F9')document.getElementById('proAdmin').style.display='block'});function exportData(){document.getElementById('adminData').value=JSON.stringify({cards:[...document.querySelectorAll('.card')].map(c=>({t:c.querySelector('h3')?.textContent,u:c.href}))},null,2)}function importData(){try{JSON.parse(document.getElementById('adminData').value);alert('导入成功')}catch(e){alert('格式不对')}}</script>
