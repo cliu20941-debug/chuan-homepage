@@ -638,6 +638,23 @@ html:not(.ui-ready) #tabNav,html:not(.ui-ready) #backendBtn,html:not(.ui-ready) 
     <div class="fm-sub" style="margin-top:12px">只做信息聚合，价格为快照示例，购买请前往原站确认；本站不下单。</div>
   </div>
 </div>
+<!-- 视频解析下载弹窗：开源 cobalt 解析，点自建站里的卡打开 -->
+<div id="vdModal" style="display:none;position:fixed;inset:0;z-index:1006;background:rgba(3,6,12,.62);overflow:auto;padding:18px">
+  <div class="fm-glass" style="max-width:680px;margin:30px auto;padding:22px">
+    <div class="fm-head"><h2><span class="h2-chip" style="background:linear-gradient(145deg,#22d3ee,#0891b2)"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>视频解析下载</h2><button class="fm-btn" id="vdClose" type="button">关闭</button></div>
+    <div class="fm-row"><input class="fm-input" id="vdUrl" placeholder="粘贴视频链接，如 B 站、YouTube、TikTok、X…"></div>
+    <div class="fm-row">
+      <button class="fm-btn" id="vdBtnVideo" type="button">下载视频</button>
+      <button class="fm-btn" id="vdBtnAudio" type="button">下载音频</button>
+      <button class="fm-btn" id="vdBtnGif" type="button">下载动图</button>
+    </div>
+    <div class="fm-sub" id="vdStatus">支持 B 站、YouTube、TikTok、X、Instagram 等；抖音链接暂时解析不了。</div>
+    <div id="vdResult"></div>
+    <div id="vdTurnstile" style="display:none;margin-top:12px"><div id="vdTurnstileWidget"></div><div class="fm-sub">需要验证一下你是真人，通过后自动继续。</div></div>
+    <div class="fm-row" style="margin-top:12px"><button class="fm-btn" id="vdLocalGifBtn" type="button">选择本地视频文件转 GIF</button><input type="file" id="vdLocalFile" accept="video/*" style="display:none"></div>
+    <div class="fm-sub" style="margin-top:12px">解析由开源项目 cobalt 提供，只下载公开视频；动图取视频前 5 秒在浏览器里转。</div>
+  </div>
+</div>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
@@ -729,6 +746,231 @@ onReady(function(){
   var c=$('bjClose');if(c)c.addEventListener('click',closeBjModal);
   var m=$('bjModal');if(m)m.addEventListener('click',function(e){if(e.target===m)closeBjModal()});
 });
+/* 视频解析下载：开源 cobalt 解析 + 浏览器内 ffmpeg 转 GIF */
+var VD_INSTANCES=['https://download.cloudwaddie.com/','https://api.cobalt.tools/'];
+var vdJwt={};
+var vdTurnstileLoaded=false;
+var vdBusy=false;
+function vdSetStatus(t){var s=$('vdStatus');if(s)s.textContent=t}
+function vdSetResult(h){var r=$('vdResult');if(r)r.innerHTML=h}
+function vdEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function vdIsDouyin(u){try{var h=new URL(u).hostname.toLowerCase();return /(^|\.)douyin\.com$/.test(h)}catch(e){return u.indexOf('douyin.com')>=0}}
+function vdTriggerDownload(url,filename){
+  var a=document.createElement('a');
+  a.href=url;a.target='_blank';a.rel='noopener';
+  if(filename)a.setAttribute('download',filename);
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){a.remove()},1000);
+}
+function vdCobaltErrorText(d){
+  var code=d&&d.error&&d.error.code||'';
+  var text=d&&d.error&&d.error.text||'';
+  var map={
+    'error.api.link.invalid':'链接无效，检查一下链接是不是复制全了',
+    'error.api.link.unsupported':'这个网站不支持解析',
+    'error.api.youtube.login':'YouTube 需要登录，换个链接试试',
+    'error.api.content.video.unavailable':'这个视频看不了或已被删除',
+    'error.api.content.video.private':'这个视频是私密的',
+    'error.api.content.video.region':'这个视频在你那里看不了',
+    'error.api.content.video.age':'这个视频有年龄限制',
+    'error.api.rate_limit':'解析太频繁了，等一会儿再试'
+  };
+  if(text)return vdEsc(text);
+  return vdEsc(map[code]||('解析失败'+(code?'（'+code+'）':'')));
+}
+function vdLoadTurnstile(){
+  if(vdTurnstileLoaded)return Promise.resolve();
+  return new Promise(function(res,rej){
+    var done=false;
+    var timer=setTimeout(function(){if(!done){done=true;rej(new Error('验证组件加载超时，请检查网络后重试'))}},15000);
+    var s=document.createElement('script');
+    s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';
+    s.async=true;s.defer=true;
+    s.onload=function(){if(!done){done=true;clearTimeout(timer);vdTurnstileLoaded=true;res()}};
+    s.onerror=function(){if(!done){done=true;clearTimeout(timer);rej(new Error('验证组件加载失败'))}};
+    document.head.appendChild(s);
+  });
+}
+function vdGetJwt(inst){
+  return fetch(inst).then(function(r){return r.json()}).then(function(info){
+    var key=info&&info.cobalt&&info.cobalt.turnstileSitekey;
+    if(!key)throw new Error('这个解析服务没有开启验证');
+    return vdLoadTurnstile().then(function(){
+      return new Promise(function(res,rej){
+        var box=$('vdTurnstile');if(box)box.style.display='block';
+        var w=$('vdTurnstileWidget');if(w)w.innerHTML='';
+        vdSetStatus('正在验证你是真人，通过后自动继续…');
+        try{
+          window.turnstile.render('#vdTurnstileWidget',{
+            sitekey:key,theme:'dark','refresh-expired':'never','retry-interval':800,
+            callback:function(token){
+              fetch(inst+'session',{method:'POST',headers:{'cf-turnstile-response':token}}).then(function(r){return r.json()}).then(function(d){
+                if(box)box.style.display='none';
+                if(d&&d.token)res(d.token);else rej(new Error('验证失败，请重试'));
+              }).catch(function(){if(box)box.style.display='none';rej(new Error('验证失败，请重试'))});
+            },
+            'error-callback':function(){rej(new Error('验证失败，请重试'))},
+            'expired-callback':function(){rej(new Error('验证过期了，点一下再试一次'))}
+          });
+        }catch(e){rej(new Error('验证组件出错了，请重试'))}
+      });
+    });
+  });
+}
+function vdPost(inst,body,headers){
+  headers=headers||{};
+  headers['Accept']='application/json';
+  headers['Content-Type']='application/json';
+  return fetch(inst,{method:'POST',headers:headers,body:JSON.stringify(body)});
+}
+function vdTryInstance(inst,body,authed){
+  var headers={};
+  if(vdJwt[inst])headers['Authorization']='Bearer '+vdJwt[inst];
+  return vdPost(inst,body,headers).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.status==='error'&&d.error){
+      var code=d.error.code||'';
+      if((code==='error.api.auth.jwt.missing'||code==='error.api.auth.turnstile.missing'||code==='error.api.auth.jwt.invalid')&&!authed){
+        delete vdJwt[inst];
+        return vdGetJwt(inst).then(function(tok){vdJwt[inst]=tok;return vdTryInstance(inst,body,true)});
+      }
+      var e=new Error(vdCobaltErrorText(d));e.code=code;e.cobalt=true;throw e;
+    }
+    return d;
+  });
+}
+function vdResolve(url,mode){
+  var body={url:url,downloadMode:mode,filenameStyle:'basic'};
+  var lastErr=null;
+  var chain=Promise.reject(new Error(''));
+  VD_INSTANCES.forEach(function(inst){
+    chain=chain.catch(function(){return vdTryInstance(inst,body,false).catch(function(e){lastErr=e;throw e})});
+  });
+  return chain.catch(function(){throw lastErr||new Error('解析失败，请稍后再试')});
+}
+function vdHandleResponse(d,mode){
+  if(!d)return d;
+  if(d.status==='redirect'||d.status==='tunnel'){
+    var name=d.filename||(mode==='audio'?'audio':'video');
+    vdTriggerDownload(d.url,name);
+    vdSetStatus('已经开始下载了，如果浏览器没反应，点下面的链接：');
+    vdSetResult('<p><a href="'+vdEsc(d.url)+'" target="_blank" rel="noopener">点这里下载 '+vdEsc(name)+'</a></p>');
+    return d;
+  }
+  if(d.status==='picker'){
+    var items=d.picker||[];
+    if(!items.length){vdSetStatus('没有找到可下载的版本');return d}
+    vdSetStatus('这个链接有多个版本，选一个下载：');
+    vdSetResult(items.map(function(it,i){
+      var label=it.type||('版本 '+(i+1));
+      return '<p><button class="fm-btn" data-vd-pick="'+i+'">下载：'+vdEsc(label)+'</button></p>';
+    }).join(''));
+    document.querySelectorAll('[data-vd-pick]').forEach(function(b){
+      b.onclick=function(){
+        var it=items[+b.getAttribute('data-vd-pick')];
+        if(it&&it.url)vdTriggerDownload(it.url,(d.filename||'video'));
+      };
+    });
+    return d;
+  }
+  vdSetStatus('解析失败，请换个链接试试');
+  return d;
+}
+function vdBusySet(b){
+  vdBusy=b;
+  ['vdBtnVideo','vdBtnAudio','vdBtnGif'].forEach(function(id){var el=$(id);if(el)el.disabled=b});
+}
+function vdGo(mode){
+  if(vdBusy)return;
+  var input=$('vdUrl');
+  var url=input?input.value.trim():'';
+  if(!url){vdSetStatus('先粘贴一个视频链接');return}
+  if(!/^https?:\/\//i.test(url))url='https://'+url;
+  if(vdIsDouyin(url)){vdSetStatus('抖音链接暂时解析不了，正在接抖音专线');vdSetResult('');return}
+  vdBusySet(true);
+  vdSetStatus(mode==='audio'?'正在解析音频…':mode==='gif'?'正在解析视频，拿到后转动图…':'正在解析视频…');
+  vdSetResult('');
+  vdResolve(url,mode==='gif'?'video':mode).then(function(d){
+    if(mode==='gif'){
+      if(d.status==='redirect'||d.status==='tunnel'){
+        return vdGifFromUrl(d.url);
+      }
+      if(d.status==='picker'&&(d.picker||[]).length){
+        vdSetStatus('有多个版本，先用第一个转图…');
+        return vdGifFromUrl(d.picker[0].url);
+      }
+      vdSetStatus('这个链接拿不到视频直链，转不了动图');
+      return;
+    }
+    vdHandleResponse(d,mode);
+  }).catch(function(e){
+    var msg=(e&&e.message)||'解析失败，请稍后再试';
+    if(mode==='gif')msg+='；也可以点下面的「选择本地视频文件转 GIF」直接转';
+    vdSetStatus(msg);
+  }).then(function(){vdBusySet(false)});
+}
+var vdFF=null;
+var vdFFLoading=null;
+function vdLoadFF(){
+  if(vdFF)return Promise.resolve(vdFF);
+  if(vdFFLoading)return vdFFLoading;
+  vdFFLoading=(async function(){
+    var ffmod=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/index.js');
+    var utilmod=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js');
+    var ffmpeg=new ffmod.FFmpeg();
+    await ffmpeg.load({
+      coreURL:'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js',
+      wasmURL:'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm'
+    });
+    vdFF={ffmpeg:ffmpeg,fetchFile:utilmod.fetchFile};
+    return vdFF;
+  })();
+  return vdFFLoading;
+}
+async function vdConvertGif(bytes,baseName){
+  vdSetStatus('正在转 GIF（取前 5 秒），大视频要等一会儿…');
+  var ff=await vdLoadFF();
+  var data=new Uint8Array(bytes);
+  await ff.ffmpeg.writeFile('input.mp4',data);
+  await ff.ffmpeg.exec(['-i','input.mp4','-t','5','-an','-vf','fps=10,scale=480:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=256[p];[s1][p]paletteuse','output.gif']);
+  var out=await ff.ffmpeg.readFile('output.gif');
+  var blob=new Blob([out.buffer],{type:'image/gif'});
+  var url=URL.createObjectURL(blob);
+  vdTriggerDownload(url,(baseName||'video')+'.gif');
+  vdSetStatus('动图好了，已经开始下载');
+  vdSetResult('<p><a href="'+url+'" target="_blank" rel="noopener">点这里下载动图</a></p>');
+  setTimeout(function(){URL.revokeObjectURL(url)},60000);
+}
+async function vdGifFromUrl(videoUrl){
+  var r;
+  try{ r=await fetch(videoUrl); }
+  catch(e){ throw new Error('视频文件跨域被挡住了，浏览器不让直接拿；可以先把视频下载下来，再点下面的「选择本地视频文件转 GIF」'); }
+  if(!r.ok)throw new Error('视频文件拿不到（'+r.status+'）');
+  var buf=await r.arrayBuffer();
+  var name='video';
+  try{var m=videoUrl.match(/\/([^\/?#]+)\.[a-z0-9]+(?:[?#]|$)/i);if(m)name=m[1]}catch(e){}
+  await vdConvertGif(buf,name);
+}
+function vdGifFromFile(file){
+  if(!file)return;
+  vdBusySet(true);
+  vdSetStatus('正在转 GIF（取前 5 秒）…');
+  file.arrayBuffer().then(function(buf){
+    var name=file.name.replace(/\.[^.]+$/,'')||'video';
+    return vdConvertGif(buf,name);
+  }).catch(function(e){
+    vdSetStatus('转图失败：'+((e&&e.message)||''));
+  }).then(function(){vdBusySet(false)});
+}
+onReady(function(){
+  var card=$('vdCard');if(card){card.addEventListener('click',function(){var m=$('vdModal');if(m)m.style.display='block'});card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();var m=$('vdModal');if(m)m.style.display='block'}})}
+  var c=$('vdClose');if(c)c.addEventListener('click',function(){var m=$('vdModal');if(m)m.style.display='none'});
+  var m=$('vdModal');if(m)m.addEventListener('click',function(e){if(e.target===m)m.style.display='none'});
+  var bv=$('vdBtnVideo');if(bv)bv.addEventListener('click',function(){vdGo('video')});
+  var ba=$('vdBtnAudio');if(ba)ba.addEventListener('click',function(){vdGo('audio')});
+  var bg=$('vdBtnGif');if(bg)bg.addEventListener('click',function(){vdGo('gif')});
+  var lf=$('vdLocalFile');if(lf)lf.addEventListener('change',function(){vdGifFromFile(lf.files&&lf.files[0]);lf.value=''});
+  var lb=$('vdLocalGifBtn');if(lb)lb.addEventListener('click',function(){if(lf)lf.click()});
+});
 })();
 </script>
 
@@ -740,6 +982,7 @@ onReady(function(){
     <div class="card" role="button" tabindex="0" id="bjCard" style="cursor:pointer"><div class="ico" style="background:linear-gradient(145deg,#f59e0b,#d97706)"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div><h3>AI聚合比价</h3><p>ChatGPT、Claude、Gemini 比价 · 哪个便宜一目了然</p></div>
     <a class="card" href="https://github.com/cliu20941-debug/Agent_Room" target="_blank" rel="noopener"><div class="ico" style="background:linear-gradient(145deg,#f472b6,#db2777)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><h3>Agent 聊天室</h3><p>多 AI 协作聊天室 · 已接 71 个免费模型</p></a>
     <a class="card" href="https://github.com/cliu20941-debug/chuan-open-source/tree/main/douyin-dm-skill" target="_blank" rel="noopener"><div class="ico" style="background:linear-gradient(145deg,#fb7185,#e11d48)"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>抖音私信巡查</h3><p>抖音私信 + 评论巡查 Skill · 给 Muse AI 用</p></a>
+    <div class="card" role="button" tabindex="0" id="vdCard" style="cursor:pointer"><div class="ico" style="background:linear-gradient(145deg,#22d3ee,#0891b2)"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><h3>视频解析下载</h3><p>粘贴视频链接 · 下载视频 / 音频 / 动图</p></div>
   </div>
 
   <div class="sec-label">实用网站</div>
